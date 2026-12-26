@@ -7,6 +7,7 @@ export const SITE = {
   description:
     "Open-source AI video editor on your Claude subscription. Make launch trailers, motion graphics, sound design, captions and podcast clips by asking.",
   command: "npx launchxd",
+  macCommand: "npx launchxd@latest app",
   repo: "https://github.com/rishabh21g/launchxd",
   npm: "https://www.npmjs.com/package/launchxd",
   sponsor: "https://github.com/sponsors/rishabh21g",

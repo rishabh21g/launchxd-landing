@@ -318,9 +318,12 @@ export function Opening() {
                 </Button>
               </div>
             </div>
-            <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-              <Laptop aria-hidden className="size-4" /> Mac app coming soon
-            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+              <span className="flex items-center gap-2">
+                <Laptop aria-hidden className="size-4" /> Or get the Mac app
+              </span>
+              <Command command={SITE.macCommand} />
+            </div>
           </div>
 
           <div aria-hidden className="relative min-h-32 flex-1">

@@ -51,7 +51,7 @@ export const COMPARISONS: readonly Comparison[] = [
       { about: "Cut filler words", cells: ["Yes", "Yes", "Yes", "Yes"] },
       { about: "Motion graphics", cells: ["Designed and animated from your brief", "Clips and images from a prompt", "Templates", "Templates for titles and graphics"] },
       { about: "Join several clips", cells: ["Not yet, one video at a time", "Yes", "Yes", "Yes"] },
-      { about: "Where it runs", cells: ["Your browser, on macOS or Linux", "Desktop and web", "Windows, Mac, phone and web", "Desktop and phone"] },
+      { about: "Where it runs", cells: ["Your browser on macOS or Linux, or a Mac app", "Desktop and web", "Windows, Mac, phone and web", "Desktop and phone"] },
       { about: "Open source", cells: ["Yes, MIT", "No", "No", "No"] },
     ],
   },

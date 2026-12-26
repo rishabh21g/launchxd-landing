@@ -32,7 +32,7 @@ export const QUESTIONS = [
   },
   {
     ask: "Is there a Mac app?",
-    tell: `Not yet. Today it opens in your browser with ${SITE.command}. The same editor in its own window is coming.`,
+    tell: `Yes. Run ${SITE.macCommand} in a terminal and the same editor is put in Applications, in its own window. It is a download of about 160 MB for macOS 13 or newer, on Apple silicon or Intel. It is free and open source, and is not checked by Apple; the command checks that the download is the one that was published. Run it again to update.`,
   },
   {
     ask: "How long does an export take?",

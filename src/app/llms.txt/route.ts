@@ -17,7 +17,7 @@ export function GET() {
   const text = [
     `# ${SITE.name}`,
     `> ${SITE.description}`,
-    `Start it with \`${SITE.command}\`. It is free, open source (MIT) and needs Node.js 22 or later, FFmpeg and Claude Code, signed in.`,
+    `Start it with \`${SITE.command}\`. It is free, open source (MIT) and needs Node.js 22 or later, FFmpeg and Claude Code, signed in. On a Mac, \`${SITE.macCommand}\` installs it as an app.`,
     ...features,
     ...comparisons,
     `## Questions\n\n${QUESTIONS.map(({ ask, tell }) => `### ${ask}\n\n${tell}`).join("\n\n")}`,
