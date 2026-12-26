@@ -1,10 +1,12 @@
 "use client";
 
+import { Coffee, Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/arc/copy-button/copy-button";
 import { Cue } from "@/components/cue/cue";
+import { Button } from "@/components/ui/button";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { MOODS, SCENES, SITE, type Mood } from "@/lib/site";
 import { useScene } from "@/lib/use-scene";
@@ -37,15 +39,25 @@ export function SiteHeader({ mood: fixed }: { mood?: Mood }) {
           <Link href="/features" className="hover:underline hover:underline-offset-4">
             Features
           </Link>
-          <Link href="/compare" className="hover:underline hover:underline-offset-4">
+          <Link href="/compare" className="max-sm:hidden hover:underline hover:underline-offset-4">
             Compare
           </Link>
           <Link href="/#films" className="max-sm:hidden hover:underline hover:underline-offset-4">
             Films
           </Link>
-          <a href={SITE.repo} className="hover:underline hover:underline-offset-4">
+          <a href={SITE.repo} className="max-sm:hidden hover:underline hover:underline-offset-4">
             GitHub
           </a>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="lg" nativeButton={false} render={<a href={SITE.sponsor} role="link" aria-label="Sponsor" />}>
+              <Heart className="fill-flare text-flare" />
+              <span className="max-md:hidden">Sponsor</span>
+            </Button>
+            <Button size="lg" nativeButton={false} render={<a href={SITE.chai} role="link" aria-label="Buy me a chai" />}>
+              <Coffee />
+              <span className="max-md:hidden">Buy me a chai</span>
+            </Button>
+          </div>
         </div>
       </header>
 
