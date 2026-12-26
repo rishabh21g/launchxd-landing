@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** The command that starts everything, ready to copy. */
-export function Command({ size = "md", command = SITE.command, className }: { size?: "md" | "lg"; command?: string; className?: string }) {
+export function Command({ size = "md", command = SITE.command, iconOnly, className }: { size?: "md" | "lg"; command?: string; iconOnly?: boolean; className?: string }) {
   return (
     <div
       className={cn(
@@ -13,7 +13,7 @@ export function Command({ size = "md", command = SITE.command, className }: { si
       )}
     >
       <code className="whitespace-nowrap">{command}</code>
-      <CopyButton value={command} label="Copy" />
+      <CopyButton value={command} label="Copy" iconOnly={iconOnly} />
     </div>
   );
 }

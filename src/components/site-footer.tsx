@@ -11,8 +11,8 @@ const LINKS = [
   ["npm", SITE.npm],
   ["Releases", `${SITE.repo}/releases`],
   ["Guide", `${SITE.repo}/blob/main/docs/GUIDE.md`],
-  ["Sponsor", "https://github.com/sponsors/rishabh21g"],
-  ["Buy me a chai", "https://buymeachai.ezee.li/rishabh21g"],
+  ["Sponsor", SITE.sponsor],
+  ["Buy me a chai", SITE.chai],
 ] as const;
 
 /** The name as wide as the window, its letters rising, with Cue landing on the n. */

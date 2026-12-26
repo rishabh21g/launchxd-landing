@@ -1,12 +1,13 @@
 "use client";
 
-import { Coffee, Heart, Laptop, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import { type CSSProperties, useRef, useState } from "react";
 import { Accent, Viewfinder } from "@/components/brand";
 import { Command } from "@/components/command";
 import { Cue } from "@/components/cue/cue";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { still, video } from "@/lib/films";
 import { gsap, MOTION, ScrollTrigger, STILL, useGSAP } from "@/lib/gsap";
 import { SITE } from "@/lib/site";
@@ -304,26 +305,22 @@ export function Opening() {
             <p className="mt-4 max-w-[64ch] text-lede text-balance text-muted-foreground sm:mt-5">
               Describe it, watch it get made, and point at anything to change it. Runs on the Claude subscription you already have.
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-6">
-              <Command />
-              <div className="flex flex-wrap items-center justify-center gap-2 max-sm:w-full">
-                <a href={SITE.repo} className="mr-1 text-sm underline decoration-foreground/40 underline-offset-4 hover:decoration-flare sm:mr-3">
-                  GitHub
-                </a>
-                <Button variant="outline" nativeButton={false} render={<a href={SITE.sponsor} role="link" />}>
-                  <Heart /> Sponsor us
-                </Button>
-                <Button variant="outline" nativeButton={false} render={<a href={SITE.chai} role="link" />}>
-                  <Coffee /> Buy me a chai
-                </Button>
-              </div>
-            </div>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-              <span className="flex items-center gap-2">
-                <Laptop aria-hidden className="size-4" /> Or get the Mac app
-              </span>
-              <Command command={SITE.macCommand} />
-            </div>
+            <Tabs defaultValue="browser" className="mt-6 items-center gap-3 sm:mt-8">
+              <TabsList variant="line" aria-label="Where it runs">
+                <TabsTrigger value="browser" className="px-3">
+                  Browser
+                </TabsTrigger>
+                <TabsTrigger value="mac" className="px-3">
+                  Mac app
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="browser" keepMounted>
+                <Command iconOnly className="w-72 justify-between" />
+              </TabsContent>
+              <TabsContent value="mac" keepMounted>
+                <Command command={SITE.macCommand} iconOnly className="w-72 justify-between" />
+              </TabsContent>
+            </Tabs>
           </div>
 
           <div aria-hidden className="relative min-h-32 flex-1">
