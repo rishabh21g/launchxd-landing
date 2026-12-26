@@ -1,7 +1,11 @@
+"use client";
+
+import { useRef } from "react";
 import { Accent } from "@/components/brand";
 import { Command } from "@/components/command";
 import { ImageTrail } from "@/components/ui/image-trail";
 import { FILMS, still } from "@/lib/films";
+import { gsap, MOTION, SplitText, useGSAP } from "@/lib/gsap";
 
 const STILLS = FILMS.filter((f) => !f.square).map((f) => still(f.slug));
 const NEEDS = [
@@ -10,36 +14,63 @@ const NEEDS = [
   { name: "Claude Code, signed in", href: "https://claude.com/claude-code" },
 ];
 
-/** The command, on flare. Film stills follow the pointer across it. */
+/** The last call. The heading's lines slide together, and film stills follow the pointer behind them. */
 export function Start() {
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION, () => {
+        SplitText.create(heading.current, {
+          type: "lines",
+          autoSplit: true,
+          onSplit: ({ lines }) =>
+            gsap.from(lines, {
+              x: (i) => window.innerWidth * (i % 2 ? 0.22 : -0.22),
+              ease: "none",
+              scrollTrigger: { trigger: heading.current, start: "top bottom", end: "center 60%", scrub: 0.4 },
+            }),
+        });
+      });
+    },
+    { scope: heading },
+  );
+
   return (
-    <section id="start" className="bg-flare text-ink">
+    <section id="start" className="ground-ink flex min-h-svh flex-col">
       <ImageTrail
         images={STILLS}
-        threshold={140}
-        maxItems={6}
-        rotationRange={16}
-        overlayClassName="z-0 [mask-image:linear-gradient(to_right,transparent_58%,black_68%)] motion-reduce:hidden pointer-coarse:hidden"
-        imageClassName="aspect-video w-64 shadow-none"
+        threshold={120}
+        maxItems={7}
+        rotationRange={18}
+        className="flex flex-1 flex-col justify-end"
+        overlayClassName="z-0 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_85%,transparent)] motion-reduce:hidden pointer-coarse:hidden"
+        imageClassName="aspect-video w-72 opacity-50 shadow-none"
       >
-        <div className="gutter pointer-events-none relative z-10 mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-center py-32">
-          <h2 className="max-w-[12ch] text-display font-medium">
+        <div className="gutter relative z-10 pt-32 pb-10 sm:pt-44 sm:pb-14">
+          <h2 ref={heading} className="mx-auto max-w-[100rem] text-[clamp(3.25rem,11vw,11rem)] leading-[0.94] font-medium tracking-[-0.045em]">
             Your next launch is one <Accent>line</Accent> away
           </h2>
-          <Command size="lg" className="pointer-events-auto mt-12 self-start border-transparent bg-ink" />
-          <p className="mt-8 max-w-[56ch] text-lede">
-            It installs the agents and opens the studio in your browser. LaunchXd is free and open source; your own Claude plan does the work.
-          </p>
-          <p className="pointer-events-auto mt-4 flex flex-wrap gap-x-5 gap-y-1 self-start text-base">
-            <span>You need</span>
-            {NEEDS.map((need) => (
-              <a key={need.name} href={need.href} className="underline underline-offset-4 hover:decoration-2">
-                {need.name}
-              </a>
-            ))}
-          </p>
         </div>
       </ImageTrail>
+      <div className="gutter pb-28 sm:pb-32">
+        <div className="mx-auto flex max-w-[100rem] flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-14">
+          <Command size="lg" className="shrink-0" />
+          <div>
+            <p className="max-w-[60ch] text-lede">
+              It installs the agents and opens the studio in your browser. LaunchXd is free and open source; your own Claude plan does the work.
+            </p>
+            <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-muted-foreground">
+              <span>You need</span>
+              {NEEDS.map((need) => (
+                <a key={need.name} href={need.href} className="text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-flare">
+                  {need.name}
+                </a>
+              ))}
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

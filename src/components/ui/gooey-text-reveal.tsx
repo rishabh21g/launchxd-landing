@@ -130,6 +130,7 @@ export const GooeyTextReveal = React.forwardRef<
       let animationFrame = 0;
       let measuredWidth = container.getBoundingClientRect().width;
       let disposed = false;
+      let done = false; // changed from the original: a finished reveal is not built again, or its own change of width restarts it
 
       const revert = () => {
         tween?.scrollTrigger?.kill();
@@ -141,7 +142,7 @@ export const GooeyTextReveal = React.forwardRef<
       };
 
       const build = () => {
-        if (disposed) return;
+        if (disposed || done) return;
         revert();
 
         const layers: HTMLElement[] = [];
@@ -176,7 +177,10 @@ export const GooeyTextReveal = React.forwardRef<
           stagger,
           onComplete: () => {
             // changed from the original: the filter roughens the edges of still type, so it goes when the reveal is over
-            if (mode !== "scrub") revert();
+            if (mode !== "scrub") {
+              done = once;
+              revert();
+            }
             onComplete?.();
           },
         };

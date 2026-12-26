@@ -1,38 +1,33 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { Agents } from "@/components/sections/agents";
 import { Cut } from "@/components/sections/cut";
 import { Films } from "@/components/sections/films";
+import { Making } from "@/components/sections/making";
 import { Opening } from "@/components/sections/opening";
 import { Point } from "@/components/sections/point";
 import { Questions } from "@/components/sections/questions";
 import { Start } from "@/components/sections/start";
-import { Studio } from "@/components/sections/studio";
+import { Story } from "@/components/sections/story";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TimelineNav } from "@/components/timeline-nav";
 import { InfiniteMarquee } from "@/components/wensity/infinite-marquee";
-import { SITE } from "@/lib/site";
+import { homeSchema } from "@/lib/schema";
 
 const MAKES = ["Launch trailers", "Podcast clips", "Captions", "Talking heads", "Motion graphics", "Kinetic type", "Sound design", "Filler-word cuts", "Style matching"];
 
-const APP = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: SITE.name,
-  description: SITE.description,
-  applicationCategory: "MultimediaApplication",
-  operatingSystem: "macOS, Linux",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  url: SITE.url,
-  sameAs: [SITE.repo, SITE.npm],
-};
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(APP) }} />
+      <JsonLd data={homeSchema()} />
       <SiteHeader />
       <main>
         <Opening />
+        <Story />
+        <Making />
         <InfiniteMarquee
           speed={60}
           gap="gap-14"
@@ -43,13 +38,12 @@ export default function Home() {
             </span>
           ))}
         />
-        <Point />
         <Cut />
-        <Studio />
+        <Point />
         <Films />
         <Agents />
-        <Start />
         <Questions />
+        <Start />
       </main>
       <SiteFooter />
       <TimelineNav />

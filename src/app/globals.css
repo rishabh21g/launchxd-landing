@@ -124,6 +124,71 @@
   padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
 
+/* Grounds: a section sets one, and every component in it reads the re-pointed tokens. */
+@utility ground-ink {
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: #14181b;
+  --card-foreground: var(--paper);
+  --primary: var(--flare);
+  --primary-foreground: var(--ink);
+  --secondary: #1c2125;
+  --secondary-foreground: var(--paper);
+  --muted: #1c2125;
+  --muted-foreground: #a3abb1;
+  --border: #2a3136;
+  --input: #2a3136;
+  --ring: var(--flare);
+  --surface: #14181b;
+  --surface-muted: #1c2125;
+  --text-secondary: #c9ced2;
+  --text-muted: #a3abb1;
+  background-color: var(--ink);
+  color: var(--paper);
+}
+@utility ground-paper {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: #eceff1;
+  --secondary-foreground: var(--ink);
+  --muted: #eceff1;
+  --muted-foreground: #535c62;
+  --border: #d9dee1;
+  --input: #d9dee1;
+  --ring: var(--ink);
+  --surface: #ffffff;
+  --surface-muted: #eceff1;
+  --text-secondary: #2a3136;
+  --text-muted: #535c62;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+@utility ground-flare {
+  --background: var(--flare);
+  --foreground: var(--ink);
+  --card: #ff7a55;
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: #ff7a55;
+  --secondary-foreground: var(--ink);
+  --muted: #ff7a55;
+  --muted-foreground: #35130a;
+  --border: #c93f17;
+  --input: #c93f17;
+  --ring: var(--ink);
+  --surface: #ff7a55;
+  --surface-muted: #ff8d6c;
+  --text-secondary: var(--ink);
+  --text-muted: #35130a;
+  background-color: var(--flare);
+  color: var(--ink);
+}
+
 @keyframes wensity-marquee-x {
   to {
     transform: translate3d(-50%, 0, 0);

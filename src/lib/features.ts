@@ -1,0 +1,202 @@
+export const GROUPS = [
+  { id: "make", name: "Make", line: "Start from a sentence, a link or a post." },
+  { id: "edit", name: "Edit", line: "Bring your own video." },
+  { id: "change", name: "Change", line: "Nothing is final until you say so." },
+  { id: "finish", name: "Finish", line: "Sound, checks and the file you post." },
+  { id: "run", name: "Run", line: "Your computer, your account, your agent." },
+] as const;
+export type Group = (typeof GROUPS)[number]["id"];
+
+export type Feature = {
+  slug: string;
+  group: Group;
+  name: string;
+  /** one line, for the list and the search result */
+  line: string;
+  /** what it does, in full */
+  points: string[];
+  /** something to type into the chat, or a command to run */
+  say?: string;
+  /** what it needs, or cannot do */
+  note?: string;
+  /** a film in lib/films.ts of this kind */
+  film?: string;
+};
+
+/** Everything LaunchXd can do. Facts come from its README, docs/GUIDE.md and cli/README.md; keep them in step. */
+export const FEATURES: Feature[] = [
+  {
+    slug: "launch-films",
+    group: "make",
+    name: "Launch films from a brief",
+    line: "Describe your launch and watch the film appear, scene by scene.",
+    points: ["Add your product's link, a logo and screenshots, then pick a shape and a length.", "Agents make several scenes at a time, and the film appears in the same window while they work.", "You get the film and its source, so any line, colour or move can be changed later."],
+    say: "Make a 20-second launch film for our translator. Show how one invitation changes when you write to a friend instead of a client.",
+    note: "Making a film from a brief needs Claude Code.",
+    film: "traxy",
+  },
+  {
+    slug: "inspiration",
+    group: "make",
+    name: "Start from a post you love",
+    line: "Paste a link. Its pace and look carry over, never its frames.",
+    points: ["Works with posts from YouTube, X, LinkedIn and Instagram, or a clip of your own.", "It measures the cuts, pace, colours, layout and sound, and writes them down as a style.", "The finished film is compared with the post row by row, and fails the check if a frame is a near-copy."],
+    say: "Make a launch film for our CLI in the style of this post.",
+    note: "Needs Python 3.10 or later. It never gets around a paywall, a private account or DRM.",
+    film: "homy",
+  },
+  {
+    slug: "your-pages",
+    group: "make",
+    name: "It reads your product's page",
+    line: "Put a link in the brief and the film uses your real words and pictures.",
+    points: ["The editor opens the page and gives its words, look and pictures to the agent.", "A few sites, such as X, only open in a real browser. The editor asks once before using your Chrome.", "In your Chrome it can only look and scroll. Every click and key is refused."],
+    say: "Make a film for the product on this page. Use its own screenshots.",
+    note: "Opening links in your Chrome needs the Claude extension.",
+    film: "contextdev",
+  },
+  {
+    slug: "motion-and-type",
+    group: "make",
+    name: "Motion and kinetic type",
+    line: "A library of motion pieces, measured lettering and eight compositing effects.",
+    points: ["Watch the library's pieces move, pick one, and click where it goes.", "Words are set with measured baselines and spacing, so they hold still through a cut.", "Films are built in React with Remotion, or in Python for effects-heavy work."],
+    say: "Bring the headline in word by word, on the beat.",
+    film: "escape",
+  },
+  {
+    slug: "talking-head",
+    group: "make",
+    name: "Talking-head films",
+    line: "From raw footage, a finished video, or nothing but an idea.",
+    points: ["With raw footage, it finds the story and cuts the fillers, retakes and dead air.", "With a finished video, it adds captions, words beside the speaker, number cards and cutaways.", "With nothing yet, it writes the script, a teleprompter and a shot list."],
+    say: "Turn this take into a 45-second announcement. Stay on my face for the personal lines.",
+    film: "onehand",
+  },
+  {
+    slug: "edit-it-for-me",
+    group: "edit",
+    name: "Edit it for me",
+    line: "One press for the whole edit. One undo takes it back.",
+    points: ["The agents find the story and cut it.", "They set captions, titles and zooms, then add music and sound.", "They check the result before they hand it to you."],
+    say: "/full-edit",
+    note: "Codex does the cut and the look, not the sound.",
+    film: "deepline",
+  },
+  {
+    slug: "cut-by-words",
+    group: "edit",
+    name: "Cut by the words",
+    line: "Delete a sentence and it leaves the video.",
+    points: ["Drag over words and press Delete. What is cut stays, struck through, and can come back.", "Find cuts lists every pause and filler word. Listen to any of them, then cut them together.", "Speech is written down on your computer."],
+    say: "Cut the pauses.",
+    note: "Speech is transcribed in English for now.",
+  },
+  {
+    slug: "timeline",
+    group: "edit",
+    name: "A real timeline",
+    line: "Split, trim, move and delete by hand, beside the chat.",
+    points: ["S splits at the playhead. Q and W cut off what is before or after it.", "Drag an edge back out to bring something back.", "Go on cutting while an edit runs. It waits only for an export."],
+  },
+  {
+    slug: "captions-titles-zooms",
+    group: "edit",
+    name: "Captions, titles, zooms and graphics",
+    line: "Each title, zoom and graphic is a block you can drag.",
+    points: ["Move it, trim it, and set its words, place, size and colours.", "Click a title in the film, on the timeline or in the list.", "Add a title or a zoom by hand, or ask for a graphic in the chat."],
+    say: "Zoom in when I say the price.",
+  },
+  {
+    slug: "video-from-a-post",
+    group: "edit",
+    name: "Edit the video in a post",
+    line: "Paste its link and it becomes your footage.",
+    points: ["The video is downloaded with its sound and what is said in it.", "Then edit it like any other: by asking, by its words or on the timeline."],
+    say: "Edit the video in this post.",
+    note: "Use only videos you have the right to use.",
+  },
+  {
+    slug: "point-and-say",
+    group: "change",
+    name: "Point at it, say it",
+    line: "Click anything in the film and type what should change.",
+    points: ["Click one thing, or drag a box round several.", "The agent edits the source and the picture updates. Keep the change or undo it.", "Add up to six pictures and one clip to a change, and say what they are for."],
+    say: "Drop it in like it has weight.",
+  },
+  {
+    slug: "controls",
+    group: "change",
+    name: "Controls for your own hands",
+    line: "Set colours, captions, zoom, grade and music level yourself.",
+    points: ["The film changes as you do.", "Undo takes back these changes too.", "You can work while the agent does. If you both change the same thing, yours is kept."],
+    note: "These controls are for your own videos. Films made by agents are changed by asking.",
+  },
+  {
+    slug: "styles-and-taste",
+    group: "change",
+    name: "Styles and taste",
+    line: "Save how a video looks and is cut, and use it on the next one.",
+    points: ["A style keeps colours, grade, captions, titles, zooms, music level and the fillers you cut.", "What you keep and undo turns into suggested rules, such as \"slower entrances\".", "Nothing is saved until you approve it, and it stays on your computer."],
+  },
+  {
+    slug: "sound",
+    group: "finish",
+    name: "Sound and mix",
+    line: "It decides what gets a sound, and what stays silent.",
+    points: ["Effects land on the cut and music stays under the voice.", "Loudness and peaks are set for where the film will be shown.", "It finds clipping, dead silence and clicks at cuts, in any video file."],
+    say: "The music drowns my voice. Mix it again.",
+  },
+  {
+    slug: "assets",
+    group: "finish",
+    name: "Music, fonts and photos",
+    line: "Scout finds open-licence material and keeps the credits.",
+    points: ["Fonts, icons, brand marks, photos, sound effects, music and textures.", "They come from open-source and public-domain collections.", "Every download is written into a licence record with its credits."],
+    say: "/launchxd-assets",
+  },
+  {
+    slug: "checks",
+    group: "finish",
+    name: "Checked before you see it",
+    line: "A finished edit says what was checked and what to listen for.",
+    points: ["It says whether the film builds and has type errors.", "With a reference, pace, colour, layout and sound are measured side by side.", "There is no overall score, only what matched and what did not."],
+  },
+  {
+    slug: "export",
+    group: "finish",
+    name: "Export up to 4K and 120 fps",
+    line: "Drawn sharp at full size, with motion blur.",
+    points: ["Choose the size, frame rate, quality and motion blur. Your choices are kept.", "Save it to any folder. It never replaces a video that is already there.", "Or type it, and it starts at once."],
+    say: "Export in 4K to ~/Desktop as launch",
+    note: "A long film can take many minutes.",
+  },
+  {
+    slug: "chat",
+    group: "run",
+    name: "The chat is Claude Code",
+    line: "Your skills, commands, models and web access, beside the film.",
+    points: ["Type / for every skill and command you have. Pick the mode, model and effort.", "It can run commands, search the web and use your MCP servers.", "Each film keeps one conversation, also after you close the editor."],
+    note: "It starts in Auto mode. Pick Ask first to approve its actions yourself.",
+  },
+  {
+    slug: "your-account",
+    group: "run",
+    name: "Your computer, your plan",
+    line: "No LaunchXd account and no LaunchXd server.",
+    points: ["It runs on your machine and uses the Claude plan you already have.", "More than one Claude account? Pick it at the top right.", "Codex can edit videos and films too. Switch at the top of the editor."],
+    say: "npx launchxd",
+    note: "The agent reads transcripts and may look at still frames, so those go to Anthropic or OpenAI under your own account.",
+  },
+  {
+    slug: "any-agent",
+    group: "run",
+    name: "Six agents, wherever you work",
+    line: "Call them from Claude Code, Codex, Cursor and others.",
+    points: ["Director, Inspire, Studio, Talking head, Sound and Scout.", "Call one by name, or just ask and the right one is found.", "Changes made from another terminal show up in the editor too."],
+    say: "Use $launchxd-studio to make a launch film for this app.",
+    film: "godraw",
+  },
+];
+
+export const feature = (slug: string) => FEATURES.find((f) => f.slug === slug);
