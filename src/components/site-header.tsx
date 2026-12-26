@@ -33,9 +33,12 @@ export function SiteHeader({ mood: fixed }: { mood?: Mood }) {
         <Link href="/#opening" aria-label="LaunchXd, home" className="-ml-2.5">
           <Image src="/brand/lockup-dark.svg" alt="LaunchXd" width={489} height={148} className="h-13 w-auto" unoptimized />
         </Link>
-        <div className="flex items-center gap-6 text-sm">
+        <div className="flex items-center gap-4 text-sm sm:gap-6">
           <Link href="/features" className="hover:underline hover:underline-offset-4">
             Features
+          </Link>
+          <Link href="/compare" className="hover:underline hover:underline-offset-4">
+            Compare
           </Link>
           <Link href="/#films" className="max-sm:hidden hover:underline hover:underline-offset-4">
             Films

@@ -15,6 +15,10 @@ export const QUESTIONS = [
     tell: "LaunchXd is free and open source under the MIT licence. You pay only for your own Claude or Codex plan. Films are drawn with Remotion, which is free for individuals and companies of up to three people, and paid for larger ones.",
   },
   {
+    ask: "How is it different from Descript or CapCut?",
+    tell: "All three can cut a video by its transcript. LaunchXd also designs and animates a launch film from a brief, is open source, and runs on your own Claude plan. Descript and CapCut are finished apps that join several clips, which LaunchXd cannot do yet.",
+  },
+  {
     ask: "Can I edit a video I already have?",
     tell: "Yes. Drop in one MP4, MOV, WebM or MKV of up to 4 GB. Your file is copied and never changed. Speech is written down on your computer, in English for now. Joining several clips is not possible yet.",
   },

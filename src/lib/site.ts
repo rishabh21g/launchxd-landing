@@ -41,6 +41,10 @@ export const KEYWORDS = [
   "4K video export",
   "open source video editor",
   "Codex",
+  "Descript alternative",
+  "CapCut alternative",
+  "Claude Code video skills",
+  "OrionEdits alternative",
   "LaunchXd",
 ];
 
@@ -67,6 +71,7 @@ export const SCENES: readonly { id: string; label: string; mood: Mood }[] = [
   { id: "point", label: "Point", mood: "fixing" },
   { id: "films", label: "Films", mood: "showing" },
   { id: "agents", label: "Agents", mood: "crew" },
+  { id: "compare", label: "Compare", mood: "curious" },
   { id: "questions", label: "Questions", mood: "curious" },
   { id: "start", label: "Start", mood: "ready" },
 ];

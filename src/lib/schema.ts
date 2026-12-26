@@ -44,6 +44,12 @@ export const featuresSchema = () =>
     crumbs(["Features", "/features"]),
   );
 
+export const compareSchema = ({ title, description }: { title: string; description: string }) =>
+  graph(
+    { "@type": "WebPage", name: title, description, url: `${SITE.url}/compare`, isPartOf: { "@id": ID.site }, about: { "@id": ID.app } },
+    crumbs(["Compare", "/compare"]),
+  );
+
 export const featureSchema = ({ slug, name, line, points }: Feature) =>
   graph(
     { "@type": "WebPage", name, description: [line, ...points].join(" "), url: `${SITE.url}/features/${slug}`, isPartOf: { "@id": ID.site }, about: { "@id": ID.app } },

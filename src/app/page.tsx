@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { Agents } from "@/components/sections/agents";
+import { Compare } from "@/components/sections/compare";
 import { Cut } from "@/components/sections/cut";
 import { Films } from "@/components/sections/films";
 import { Making } from "@/components/sections/making";
@@ -42,6 +43,7 @@ export default function Home() {
         <Point />
         <Films />
         <Agents />
+        <Compare />
         <Questions />
         <Start />
       </main>

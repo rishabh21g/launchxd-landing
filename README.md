@@ -21,6 +21,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the site's address when you deploy, so links in se
 |---|---|
 | `src/lib/site.ts` | title, description, keywords, links, and the sections on the timeline |
 | `src/lib/features.ts` | every feature, and the words on its page |
+| `src/lib/compare.ts` | the comparison tables, their sources and the date they were checked |
 | `src/lib/questions.ts` | the questions, also used in structured data and `llms.txt` |
 | `src/lib/schema.ts`, `src/lib/og.tsx` | structured data, and the images shown when a link is shared |
 | `src/components/cue/` | Cue and its moods |

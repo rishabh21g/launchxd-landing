@@ -1,3 +1,4 @@
+import { CHECKED, COMPARISONS } from "@/lib/compare";
 import { FEATURES, GROUPS } from "@/lib/features";
 import { QUESTIONS } from "@/lib/questions";
 import { SITE } from "@/lib/site";
@@ -8,11 +9,17 @@ export function GET() {
     const list = FEATURES.filter(({ group }) => group === id).map((f) => `- [${f.name}](${SITE.url}/features/${f.slug}): ${[f.line, ...f.points, f.note].filter(Boolean).join(" ")}`);
     return `## ${name}\n\n${list.join("\n")}`;
   });
+  const comparisons = COMPARISONS.map(({ name, products, rows }) => {
+    const row = (cells: readonly string[]) => `| ${cells.join(" | ")} |`;
+    const table = [row(["", ...products.map((p) => p.name)]), row(["---", ...products.map(() => "---")]), ...rows.map((r) => row([r.about, ...r.cells]))];
+    return `## Compared with other ${name.toLowerCase()} (${CHECKED})\n\n${table.join("\n")}\n\n${products.map((p) => `- Pick ${p.name} when: ${p.pick}`).join("\n")}`;
+  });
   const text = [
     `# ${SITE.name}`,
     `> ${SITE.description}`,
     `Start it with \`${SITE.command}\`. It is free, open source (MIT) and needs Node.js 22 or later, FFmpeg and Claude Code, signed in.`,
     ...features,
+    ...comparisons,
     `## Questions\n\n${QUESTIONS.map(({ ask, tell }) => `### ${ask}\n\n${tell}`).join("\n\n")}`,
     `## Links\n\n- [Source code](${SITE.repo})\n- [npm package](${SITE.npm})\n- [Guide](${SITE.repo}/blob/main/docs/GUIDE.md)`,
   ].join("\n\n");
