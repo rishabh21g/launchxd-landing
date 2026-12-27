@@ -23,6 +23,14 @@ export const QUESTIONS = [
     tell: "Yes. Drop in one MP4, MOV, WebM or MKV of up to 4 GB. Your file is copied and never changed. Speech is written down on your computer, in English for now. Joining several clips is not possible yet.",
   },
   {
+    ask: "Does it edit every video the same way?",
+    tell: "No. The agent first works out what your video is and who it is for, from what is said and from the caption you paste. It measures your own pace and pauses, then writes a plan with a reason for each edit. You can read that plan beside the film and ask for changes to it.",
+  },
+  {
+    ask: "Can it use 3D models?",
+    tell: "Yes. Add a GLB file from the start screen or in the chat, or let the agent look for a free one. It can turn the model, take it apart, light it and pin labels to it. Files compressed with Draco are not read yet.",
+  },
+  {
     ask: "Is my video uploaded anywhere?",
     tell: "The video file stays on your computer. To make an edit, the agent reads the transcript and may look at still frames, so those go to Anthropic or OpenAI under your own account.",
   },
