@@ -26,7 +26,7 @@ const Entry = ({ plan: { time, title, places, state } }: { plan: Plan }) => {
       <p className="truncate text-xs leading-4 font-medium">{title}</p>
       <p className="flex items-center gap-1.5 text-[11px] leading-4 text-muted-foreground">
         <span className="font-mono text-[10px]">{time}</span>
-        <span className="truncate max-@5xl:hidden">{places}</span>
+        <span className="truncate @max-5xl:hidden">{places}</span>
         <Icon className={cn("ml-auto size-3 shrink-0", state === "Time to post" && "text-foreground")} />
       </p>
     </div>
@@ -56,7 +56,7 @@ export function CalendarView() {
       title="Calendar"
       tabs={
         <span className="flex items-center gap-3">
-          <span className="flex items-center max-@3xl:hidden">
+          <span className="flex items-center @max-3xl:hidden">
             <Press icon>
               <ChevronLeft />
             </Press>
@@ -84,7 +84,7 @@ export function CalendarView() {
             </div>
           ))}
         </div>
-        <div className="flex min-w-0 flex-1 flex-col max-@2xl:hidden">
+        <div className="flex min-w-0 flex-1 flex-col @max-2xl:hidden">
           <div className="grid grid-cols-7 border-b text-xs text-muted-foreground">
             {DAYS.map((day) => (
               <span key={day} className="p-2">
@@ -107,7 +107,7 @@ export function CalendarView() {
             ))}
           </div>
         </div>
-        <div className="w-56 shrink-0 border-l max-@5xl:hidden">
+        <div className="w-56 shrink-0 border-l @max-5xl:hidden">
           <p className="flex justify-between border-b px-3 py-2 text-xs font-medium">
             No date yet <span className="text-muted-foreground">{WAITING.length}</span>
           </p>

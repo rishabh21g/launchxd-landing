@@ -18,9 +18,9 @@ export function HomeView() {
             <Press icon>
               <Plus />
             </Press>
-            <Press className="max-@2xl:hidden">LaunchXd</Press>
+            <Press className="@max-2xl:hidden">LaunchXd</Press>
             <Press className="ml-auto px-2.5">
-              <SlidersHorizontal /> <span className="max-@2xl:hidden">16:9, about 20 s</span>
+              <SlidersHorizontal /> <span className="@max-2xl:hidden">16:9, about 20 s</span>
               <span className="@2xl:hidden">Options</span>
             </Press>
             <Press face="white" className="h-9 px-4 text-sm">
@@ -29,10 +29,10 @@ export function HomeView() {
           </div>
         </div>
         <div className="mt-5 flex justify-center gap-2">
-          <Press face="fill" className="max-@2xl:hidden">
+          <Press face="fill" className="@max-2xl:hidden">
             New feature
           </Press>
-          <Press face="fill" className="max-@2xl:hidden">
+          <Press face="fill" className="@max-2xl:hidden">
             Update
           </Press>
           <Press face="fill">

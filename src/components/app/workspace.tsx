@@ -22,7 +22,7 @@ const COLOURS = [
 export function WorkspaceView() {
   return (
     <div className="flex h-full">
-      <div className="w-52 shrink-0 border-r max-@3xl:hidden">
+      <div className="w-52 shrink-0 border-r @max-3xl:hidden">
         <p className="flex h-16 items-center px-5 text-base font-medium">LaunchXd</p>
         <div className="grid gap-0.5 px-3">
           {PARTS.map(([icon, name], i) => (

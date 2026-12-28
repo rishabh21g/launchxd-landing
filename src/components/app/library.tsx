@@ -19,7 +19,7 @@ const wave = (seed: number) => Array.from({ length: BARS }, (_, i) => Math.round
 
 export function LibraryView() {
   return (
-    <Page icon="library" title="Library" tabs={<Choices all={["Pictures", "Videos", "3D", "Mockups", "Sounds", "Kept"]} now="Sounds" className="max-@2xl:-ml-1 max-@2xl:[&>*:nth-child(-n+3)]:hidden" />}>
+    <Page icon="library" title="Library" tabs={<Choices all={["Pictures", "Videos", "3D", "Mockups", "Sounds", "Kept"]} now="Sounds" className="@max-2xl:-ml-1 @max-2xl:[&>*:nth-child(-n+3)]:hidden" />}>
       <div className="mb-5 flex max-w-xl gap-2">
         <span className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg bg-fill px-3 text-xs">
           <Search className="size-4 text-muted-foreground" /> paper sliding
@@ -44,7 +44,7 @@ export function LibraryView() {
               </p>
               <p className="truncate text-xs text-muted-foreground">{from}</p>
             </div>
-            <span className="flex shrink-0 items-center max-@2xl:hidden">
+            <span className="flex shrink-0 items-center @max-2xl:hidden">
               {credit && (
                 <Press icon>
                   <Copy />

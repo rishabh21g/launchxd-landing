@@ -28,7 +28,7 @@ export function AppWindow({ view, small, className }: { view: View; small?: numb
   return (
     <Fit small={small} className={className}>
       <div className="relative flex h-full">
-        <div className="flex w-16 shrink-0 flex-col items-center gap-1 border-r pt-5 max-@3xl:hidden">
+        <div className="flex w-16 shrink-0 flex-col items-center gap-1 border-r pt-5 @max-3xl:hidden">
           <Mark className="mb-5" />
           {PLACES.map((name) => (
             <span key={name} className={cn("grid size-10 place-items-center rounded-lg", name === place && "bg-accent")}>

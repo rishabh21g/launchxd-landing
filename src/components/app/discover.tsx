@@ -33,7 +33,7 @@ export function TrendingView() {
               <p className="mt-1.5 truncate text-xs text-muted-foreground">
                 {by}, {place}
               </p>
-              <div className="mt-3 flex gap-1.5 max-@2xl:hidden">
+              <div className="mt-3 flex gap-1.5 @max-2xl:hidden">
                 <Press face="fill">Use this idea</Press>
                 <Press>Decode</Press>
               </div>
@@ -91,7 +91,7 @@ const TONES = ["bg-paper", "bg-paper/50", "bg-paper/75", "bg-paper/35", "bg-pape
 /** One pattern as it runs: how it opens, its beats in time, and what carries it. */
 export function PatternView() {
   return (
-    <Page icon="patterns" title="Discover" tabs={<Choices all={PARTS} now="Patterns" />} actions={<><Press face="fill" className="max-@2xl:hidden"><Bookmark /> Save</Press><Press face="white"><Sparkles /> Make mine</Press></>}>
+    <Page icon="patterns" title="Discover" tabs={<Choices all={PARTS} now="Patterns" />} actions={<><Press face="fill" className="@max-2xl:hidden"><Bookmark /> Save</Press><Press face="white"><Sparkles /> Make mine</Press></>}>
       <div className="grid gap-8 @5xl:grid-cols-[minmax(0,1fr)_16rem]">
         <div>
           <p className="font-serif text-3xl leading-tight tracking-[-0.01em]">One question, one take</p>
@@ -108,12 +108,12 @@ export function PatternView() {
               <p key={job} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-2 text-sm leading-6 @3xl:grid-cols-[6.5rem_6rem_minmax(0,1fr)]">
                 <span className="font-mono text-xs leading-6 text-muted-foreground">{time}</span>
                 <span className="font-medium">{job}</span>
-                <span className="text-muted-foreground max-@3xl:hidden">{how}</span>
+                <span className="text-muted-foreground @max-3xl:hidden">{how}</span>
               </p>
             ))}
           </div>
         </div>
-        <div className="grid content-start gap-5 text-sm max-@5xl:hidden">
+        <div className="grid content-start gap-5 text-sm @max-5xl:hidden">
           {[
             ["Pace", "Slow, then three quick cuts, then none."],
             ["Sound", "The room only. Music comes in on the turn."],

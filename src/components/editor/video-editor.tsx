@@ -64,7 +64,7 @@ export function VideoEditor({ className }: { className?: string }) {
           <Timeline />
           <Transport frame={246} total={600} playing={false} rail={false} />
         </div>
-        <div className={cn(PANEL, "w-76 shrink-0 p-3 max-@3xl:hidden")}>
+        <div className={cn(PANEL, "w-76 shrink-0 p-3 @max-3xl:hidden")}>
           <Choices all={["Controls", "Transcript", "Plan"]} now="Controls" />
           <div className="mt-3 grid gap-1.5">
             <Head icon={Captions}>Captions</Head>

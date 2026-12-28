@@ -21,7 +21,7 @@ export default function Home() {
     <>
       <JsonLd data={homeSchema()} />
       <SiteHeader />
-      <main>
+      <main className="overflow-x-clip">
         <Opening />
         <Making />
         <Point />

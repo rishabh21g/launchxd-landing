@@ -17,21 +17,21 @@ export const TopBar = memo(function TopBar({ name }: { name: string }) {
       <Press className="px-2">
         <ArrowLeft /> Projects
       </Press>
-      <Press icon className="max-@3xl:hidden">
+      <Press icon className="@max-3xl:hidden">
         <PanelLeft />
       </Press>
-      <Mark className="ml-1 size-5 max-@3xl:hidden" />
+      <Mark className="ml-1 size-5 @max-3xl:hidden" />
       <span className="truncate text-[15px] font-semibold tracking-[-0.03em]">{name}</span>
-      <Press className="max-@3xl:hidden">
+      <Press className="@max-3xl:hidden">
         <Plus /> New
       </Press>
-      <Press className="ml-auto max-@3xl:hidden">
+      <Press className="ml-auto @max-3xl:hidden">
         Claude Code <ChevronDown />
       </Press>
-      <Press face="white" className="max-@3xl:ml-auto">
+      <Press face="white" className="@max-3xl:ml-auto">
         <Upload /> Export
       </Press>
-      <Press icon className="max-@3xl:hidden">
+      <Press icon className="@max-3xl:hidden">
         <PanelRight />
       </Press>
     </div>
@@ -63,10 +63,10 @@ export function Transport({ frame, playing, total = FRAMES, rail = true }: { fra
           </>
         )}
       </span>
-      <span className="shrink-0 px-3 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums max-@3xl:hidden">
+      <span className="shrink-0 px-3 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums @max-3xl:hidden">
         {Math.round(frame)} / {total - 1} f
       </span>
-      <Press icon className="max-@3xl:hidden">
+      <Press icon className="@max-3xl:hidden">
         <Volume2 />
       </Press>
     </div>
@@ -119,14 +119,14 @@ export function Editor({ now, side = "film", className }: { now: Moment; side?: 
     <Desk className={className}>
       <TopBar name="Tab manager" />
       <div className="flex min-h-0 flex-1 gap-2">
-        <div className={cn(PANEL, "w-75 shrink-0 max-@3xl:w-full", side === "film" && "max-@3xl:hidden")}>
+        <div className={cn(PANEL, "w-75 shrink-0 @max-3xl:w-full", side === "film" && "@max-3xl:hidden")}>
           <Chat draft={now.draft} link={now.link} brief={now.brief} restyle={now.restyle} picked={now.picked} sweep={now.sweep} time={clock(now.frame)} />
         </div>
-        <div className={cn(PANEL, "flex flex-1 flex-col", side === "chat" && "max-@3xl:hidden")}>
+        <div className={cn(PANEL, "flex flex-1 flex-col", side === "chat" && "@max-3xl:hidden")}>
           <Viewer brief={now.brief} look={now.look} frame={now.frame} picked={now.picked} ask={now.ask} sweep={now.sweep} />
           <Transport frame={now.frame} playing={now.playing} />
         </div>
-        <div className={cn(PANEL, "w-66 shrink-0 max-@7xl:hidden")}>
+        <div className={cn(PANEL, "w-66 shrink-0 @max-7xl:hidden")}>
           <Side picked={now.picked} />
         </div>
       </div>

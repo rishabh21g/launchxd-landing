@@ -1,7 +1,11 @@
+import { Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import { LINK } from "@/components/brand";
 import { Cue } from "@/components/cue/cue";
 import { SITE } from "@/lib/site";
+
+/** The slant of the Xd in the logo. It is only used down here, so it is not loaded ahead. */
+const slanted = Source_Serif_4({ subsets: ["latin"], style: "italic", weight: "400", preload: false });
 
 const LINKS = [
   ["GitHub", SITE.repo],
@@ -18,7 +22,7 @@ function Wordmark() {
     <div className="@container">
       <div role="img" aria-label={SITE.name} className="relative text-[21cqw] leading-none whitespace-nowrap select-none">
         <div aria-hidden className="h-[0.9em] overflow-y-clip font-semibold tracking-[-0.045em]">
-          Launch<span className="font-serif text-[1.04em] font-normal tracking-[-0.03em]">Xd</span>
+          Launch<span className={`${slanted.className} text-[1.04em] tracking-[-0.03em]`}>Xd</span>
         </div>
         <Cue className="pointer-events-none absolute -top-[0.455em] left-[1.59em] block size-[1em]" />
       </div>
