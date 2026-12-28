@@ -49,7 +49,8 @@ function Flow() {
           onUpdate: () => setNow(STEPS.findLastIndex((_, i) => i === 0 || tl.time() >= startOf(i) + MOVE / 2)),
         });
         gsap.set("[data-page]:not(:first-child)", { clipPath: "inset(100% 0% 0% 0%)" });
-        gsap.set("[data-step]:not(:first-child), [data-carry]:not(:first-child)", { opacity: 0 });
+        gsap.set("[data-step]:not(:first-child)", { opacity: 0 });
+        gsap.set("[data-carry]:not(:first-child)", { yPercent: 100 });
         STEPS.forEach((_, i) => {
           const at = startOf(i);
           if (i) {
@@ -57,8 +58,8 @@ function Flow() {
               .fromTo(`[data-lens="${i}"]`, { yPercent: 12 }, { yPercent: 0 }, at)
               .fromTo(`[data-step="${i - 1}"]`, { opacity: 1, y: 0 }, { opacity: 0, y: -28, duration: MOVE / 2, ease: "power1.in" }, at)
               .fromTo(`[data-step="${i}"]`, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: MOVE / 2, ease: "power1.out" }, at + MOVE / 2)
-              .fromTo(`[data-carry="${i - 1}"]`, { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -100, duration: MOVE / 2, ease: "power1.in" }, at)
-              .fromTo(`[data-carry="${i}"]`, { opacity: 0, yPercent: 100 }, { opacity: 1, yPercent: 0, duration: MOVE / 2, ease: "power1.out" }, at + MOVE / 2);
+              .fromTo(`[data-carry="${i - 1}"]`, { yPercent: 0 }, { yPercent: -100 }, at)
+              .fromTo(`[data-carry="${i}"]`, { yPercent: 100 }, { yPercent: 0 }, at);
           }
           if (i < STEPS.length - 1) tl.fromTo(`[data-lens="${i}"]`, { scale: 1 }, { scale: zoom, duration: HOLD - MOVE - 0.2 }, at + MOVE);
         });
@@ -112,7 +113,7 @@ function Flow() {
                 </div>
               ))}
             </div>
-            <div aria-hidden className="absolute right-4 -top-5 z-10 grid h-11 overflow-hidden rounded-xl border bg-popover motion-reduce:hidden sm:right-8">
+            <div aria-hidden className="absolute right-0 -top-14 z-10 grid h-11 overflow-hidden rounded-xl border bg-popover max-lg:hidden motion-reduce:hidden">
               {STEPS.map(({ icon, carry }, i) => (
                 <span key={carry} data-carry={i} className="flex items-center gap-2.5 px-4 text-sm font-medium whitespace-nowrap [grid-area:1/1]">
                   <Art name={icon} /> {carry}
