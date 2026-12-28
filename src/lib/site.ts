@@ -53,3 +53,32 @@ export const KEYWORDS = [
   "OrionEdits alternative",
   "LaunchXd",
 ];
+
+/** What Cue, the character, can be doing. The label is what the pill says. */
+export const MOODS = {
+  asleep: "Asleep",
+  rolling: "Rolling",
+  listening: "Listening",
+  cutting: "Cutting",
+  fixing: "Fixing it",
+  showing: "Showing",
+  crew: "With the crew",
+  curious: "Curious",
+  ready: "Ready",
+} as const;
+export type Mood = keyof typeof MOODS;
+
+/** The page's scenes, in order. The timeline and Cue's mood in the pill are drawn from these. */
+export const SCENES: readonly { id: string; label: string; mood: Mood }[] = [
+  { id: "opening", label: "Opening", mood: "showing" },
+  { id: "story", label: "Story", mood: "rolling" },
+  { id: "making", label: "Making", mood: "listening" },
+  { id: "cut", label: "Cut", mood: "cutting" },
+  { id: "point", label: "Point", mood: "fixing" },
+  { id: "films", label: "Films", mood: "showing" },
+  { id: "agents", label: "Agents", mood: "crew" },
+  { id: "next", label: "Next", mood: "curious" },
+  { id: "compare", label: "Compare", mood: "curious" },
+  { id: "questions", label: "Questions", mood: "curious" },
+  { id: "start", label: "Start", mood: "ready" },
+];

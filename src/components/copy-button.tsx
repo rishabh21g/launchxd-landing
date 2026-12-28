@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type Props = { value: string; /** what it copies, for a screen reader */ of: string; variant?: "default" | "secondary"; size?: "sm" | "default" | "lg"; className?: string };
+type Props = { value: string; /** what it copies, for a screen reader */ of: string; /** what it says at rest */ label?: string; variant?: "default" | "secondary"; size?: "sm" | "default" | "lg"; className?: string };
 
 /** Copies something, and says so where the word was. Every word is laid out, so the button keeps its width. */
-export function CopyButton({ value, of, variant = "default", size = "default", className }: Props) {
+export function CopyButton({ value, of, label = "Copy", variant = "default", size = "default", className }: Props) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -24,7 +24,7 @@ export function CopyButton({ value, of, variant = "default", size = "default", c
   };
 
   const faces = [
-    { at: "idle", word: "Copy", icon: Copy },
+    { at: "idle", word: label, icon: Copy },
     { at: "copied", word: "Copied", icon: Check },
     { at: "failed", word: "Failed", icon: X },
   ] as const;

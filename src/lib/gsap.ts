@@ -2,10 +2,13 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { Flip } from "gsap/Flip";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, Flip);
 
 export const MOTION = "(prefers-reduced-motion: no-preference)";
 export const STILL = "(prefers-reduced-motion: reduce)";
 
-export { gsap, useGSAP };
+export { Flip, gsap, ScrollTrigger, SplitText, useGSAP };

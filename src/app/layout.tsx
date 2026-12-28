@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
+import { ScrollRefresh } from "@/components/scroll-refresh";
 import { KEYWORDS, SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -27,7 +28,10 @@ export const viewport: Viewport = { themeColor: "#141414", colorScheme: "dark" }
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`dark ${schibsted.variable} ${sourceSerif.variable} ${geistMono.variable} antialiased`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ScrollRefresh />
+      </body>
     </html>
   );
 }

@@ -1,15 +1,15 @@
 import { AGENTS } from "./agents";
 import { coming, RELEASED, today } from "./release";
 
-export const GROUPS = [
+const ALL_GROUPS = [
   { id: "make", name: "Make", line: "Start from a sentence, a link or a post." },
   { id: "edit", name: "Edit", line: "Bring your own video." },
   { id: "change", name: "Change", line: "Nothing is final until you say so." },
   { id: "finish", name: "Finish", line: "Sound, checks and the file you post." },
-  { id: "plan", name: "Plan", line: "Know your brand, and what to make next." },
+  { id: "plan", name: "Plan", line: "What to make next, and when it goes out." },
   { id: "run", name: "Run", line: "Your computer, your account, your agent." },
 ] as const;
-export type Group = (typeof GROUPS)[number]["id"];
+export type Group = (typeof ALL_GROUPS)[number]["id"];
 
 export type Feature = {
   slug: string;
@@ -63,7 +63,7 @@ const ALL: Feature[] = [
   },
   {
     slug: "brand-research",
-    group: "plan",
+    group: "make",
     name: "It learns your brand",
     line: "Give your website. It finds your look, your customers and your competitors.",
     points: ["It measures your colours, borders, corners and type, and collects your logos, pictures and share card.", "Then it searches the web for the problem you solve, your ideal customers, and whom you compete with.", "Every claim shows its source or says it is a guess. Change anything, and it stays changed.", "New films start with your brand in them."],
@@ -72,7 +72,7 @@ const ALL: Feature[] = [
   },
   {
     slug: "what-to-post",
-    group: "plan",
+    group: "make",
     name: "Know what to post next",
     line: "It looks at what your competitors post, and brings you ideas of your own.",
     points: ["Each idea has an opening line, the text to post, and links to what is behind it.", "Press Make this, and the brief for the film is written for you to change.", "It looks at their websites and YouTube once a day when you open LaunchXd, or when you ask."],
@@ -240,7 +240,7 @@ const ALL: Feature[] = [
     group: "run",
     name: `${RELEASED ? "Eleven" : "Eight"} agents, wherever you work`,
     line: "Call them from Claude Code, Codex, Cursor and others.",
-    points: [`${today(AGENTS).map(({ name }) => name).join(", ")}.`, "Call one by name, or just ask and the right one is found.", "Changes made from another terminal show up in the editor too."],
+    points: [`${new Intl.ListFormat("en-GB").format(today(AGENTS).map(({ name }) => name))}.`, "Call one by name, or just ask and the right one is found.", "Changes made from another terminal show up in the editor too."],
     say: "Use $launchxd-studio to make a launch film for this app.",
     film: "godraw",
   },
@@ -310,5 +310,7 @@ const ALL: Feature[] = [
 /** What is out today, and what comes with the next version. Pages, search data and counts use only the first. */
 export const FEATURES = today(ALL);
 export const COMING = coming(ALL);
+/** The groups that have something in them today. */
+export const GROUPS = ALL_GROUPS.filter(({ id }) => FEATURES.some(({ group }) => group === id));
 
 export const feature = (slug: string) => FEATURES.find((f) => f.slug === slug);

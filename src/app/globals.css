@@ -97,14 +97,14 @@
   --radius-3xl: calc(var(--radius) * 2.2);
 
   /* Headlines, set in the upright serif */
-  --text-display: clamp(2.625rem, 5.6vw, 5rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-title: clamp(2rem, 3.6vw, 3.25rem);
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.018em;
-  --text-lede: clamp(1.0625rem, 1.2vw, 1.1875rem);
-  --text-lede--line-height: 1.55;
+  --text-display: clamp(2.75rem, 7.2vw, 6.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: clamp(2.25rem, 5vw, 4.5rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.022em;
+  --text-lede: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-lede--line-height: 1.5;
 }
 
 @layer base {
@@ -114,8 +114,6 @@
   html {
     @apply bg-background font-sans;
     scroll-behavior: smooth;
-    /* the bar at the top covers this much of what a link jumps to */
-    scroll-padding-top: 4rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -139,9 +137,14 @@
 @utility gutter {
   padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
-/* Every section stands on the same ground, and space alone parts them. */
-@utility section {
-  padding-block: clamp(5rem, 10vw, 9rem);
+/* The two grounds: charcoal, and a step lighter for the sections that come out from under the rest. */
+@utility ground-ink {
+  --background: var(--ink);
+  background-color: var(--ink);
+}
+@utility ground-raised {
+  --background: color-mix(in srgb, var(--paper) 6%, var(--ink));
+  background-color: color-mix(in srgb, var(--paper) 6%, var(--ink));
 }
 @utility focus-ring {
   outline: none;
@@ -160,13 +163,13 @@
     translate: 0 var(--motion-shift);
   }
 }
-@keyframes blink {
-  0%,
-  96%,
-  100% {
-    transform: scaleY(1);
+@keyframes wensity-marquee-x {
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
-  98% {
-    transform: scaleY(0.08);
+}
+@keyframes wensity-marquee-x-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
   }
 }

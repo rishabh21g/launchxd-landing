@@ -1,14 +1,19 @@
+import type { Mood } from "./site";
+
+/** `job` is the line over the name in the credits, and `mood` what Cue does there. */
+export type Agent = { job: string; name: string; skill: string; mood: Mood; soon?: boolean };
+
 /** The crew. Each has its skill in the launchxd repo. */
-export const AGENTS: { name: string; skill: string; job: string; soon?: boolean }[] = [
-  { name: "Director", skill: "launchxd", job: "Directs and animates the film" },
-  { name: "Inspire", skill: "launchxd-inspire", job: "Studies a post you love" },
-  { name: "Studio", skill: "launchxd-studio", job: "Effects and kinetic type" },
-  { name: "Talking head", skill: "launchxd-talking-head", job: "Cuts you speaking" },
-  { name: "Colour", skill: "launchxd-color", job: "Grades the picture" },
-  { name: "Sound", skill: "launchxd-sound", job: "Effects, music and mix" },
-  { name: "Thumbnail", skill: "launchxd-thumbnail", job: "Designs the cover" },
-  { name: "Scout", skill: "launchxd-assets", job: "Finds music, fonts and photos" },
-  { name: "Posts", skill: "launchxd-posts", job: "Designs carousels and images", soon: true },
-  { name: "Decode", skill: "launchxd-decode", job: "Says why a post works", soon: true },
-  { name: "Web", skill: "launchxd-web", job: "Builds web pages in 3D", soon: true },
+export const AGENTS: Agent[] = [
+  { job: "Directed and animated by", name: "Director", skill: "launchxd", mood: "rolling" },
+  { job: "After a post you love, studied by", name: "Inspire", skill: "launchxd-inspire", mood: "curious" },
+  { job: "Effects and kinetic type by", name: "Studio", skill: "launchxd-studio", mood: "showing" },
+  { job: "Interviews cut by", name: "Talking head", skill: "launchxd-talking-head", mood: "cutting" },
+  { job: "Graded by", name: "Colour", skill: "launchxd-color", mood: "curious" },
+  { job: "Sound and mix by", name: "Sound", skill: "launchxd-sound", mood: "listening" },
+  { job: "Covers designed by", name: "Thumbnail", skill: "launchxd-thumbnail", mood: "showing" },
+  { job: "Music, fonts and photos found by", name: "Scout", skill: "launchxd-assets", mood: "fixing" },
+  { job: "Carousels and images by", name: "Posts", skill: "launchxd-posts", mood: "showing", soon: true },
+  { job: "Why it works, explained by", name: "Decode", skill: "launchxd-decode", mood: "curious", soon: true },
+  { job: "Web pages in 3D by", name: "Web", skill: "launchxd-web", mood: "rolling", soon: true },
 ];
