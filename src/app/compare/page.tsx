@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Heading, LINK } from "@/components/brand";
 import { CompareTable } from "@/components/comparison";
+import { Cue } from "@/components/cue/cue";
+import { Reveal } from "@/components/features/reveal";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { CHECKED, COMPARISONS } from "@/lib/compare";
 import { compareSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const card = {
   title: `${SITE.name} vs Descript, CapCut, Premiere and HyperFrames`,
@@ -24,42 +26,58 @@ export default function ComparePage() {
   return (
     <>
       <JsonLd data={compareSchema(card)} />
-      <SiteHeader />
-      <main className="gutter">
-        <div className="mx-auto max-w-7xl">
-          <div className="pt-[clamp(4rem,9vw,7.5rem)]">
-            <h1 className="font-serif text-display">Side by side</h1>
-            <p className="mt-5 max-w-[58ch] text-lede text-muted-foreground">
-              {SITE.name} next to other editors, agent skills and tools by small creators. The facts are from each product&apos;s own pages, read in {CHECKED}. &ldquo;Not listed&rdquo; means they do not say.
-            </p>
-          </div>
+      <SiteHeader mood="curious" />
+      <main>
+        <Reveal>
+          <section className="gutter pt-36 pb-16 sm:pb-24">
+            <div className="mx-auto flex max-w-7xl flex-col-reverse gap-10 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h1 data-title className="font-serif text-display">
+                  Side by side
+                </h1>
+                <p data-rise className="mt-7 max-w-[46ch] text-lede text-muted-foreground">
+                  {SITE.name} next to other editors, agent skills and tools by small creators. The facts are from each product&apos;s own pages, read in {CHECKED}. &ldquo;Not listed&rdquo; means they do not say.
+                </p>
+              </div>
+              <div data-pop className="shrink-0">
+                <Cue mood="curious" className="size-28 sm:size-44" />
+              </div>
+            </div>
+          </section>
 
-          {COMPARISONS.map((comparison) => (
-            <section key={comparison.id} id={comparison.id} className="pt-[clamp(4rem,8vw,7rem)]">
-              <Heading title={comparison.name} line={comparison.line} className="mb-10" />
-              <CompareTable comparison={comparison} />
-              <h3 className="mt-14 font-serif text-2xl">When to pick each</h3>
-              <dl className="mt-6 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-                {comparison.products.map(({ name, pick, sources }) => (
-                  <div key={name}>
-                    <dt className="font-medium">{name}</dt>
-                    <dd className="mt-1.5 leading-7 text-muted-foreground">{pick}</dd>
-                    <dd className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                      {sources.map(([label, url]) => (
-                        <a key={url} href={url} aria-label={`${name}: ${label}`} className={LINK}>
-                          {label}
-                        </a>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+          {COMPARISONS.map((comparison, i) => (
+            <section key={comparison.id} id={comparison.id} className={cn("gutter py-20 sm:py-28", i % 2 === 0 ? "ground-raised" : "ground-ink")}>
+              <div className="mx-auto max-w-7xl">
+                <h2 className="font-serif text-title">{comparison.name}</h2>
+                <p className="mt-4 mb-10 text-lede text-muted-foreground sm:mb-14">{comparison.line}</p>
+                <CompareTable comparison={comparison} />
+                <h3 className="mt-16 font-serif text-2xl">When to pick each</h3>
+                <dl className="mt-8 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+                  {comparison.products.map(({ name, pick, sources }) => (
+                    <div key={name}>
+                      <dt className="text-lg font-medium">{name}</dt>
+                      <dd className="mt-2 text-muted-foreground">{pick}</dd>
+                      <dd className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                        {sources.map(([label, url]) => (
+                          <a key={url} href={url} aria-label={`${name}: ${label}`} className="underline underline-offset-4">
+                            {label}
+                          </a>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </section>
           ))}
-          <p className="mt-20 text-sm text-muted-foreground">Product names belong to their owners. {SITE.name} is not affiliated with them.</p>
-        </div>
+        </Reveal>
+        <p className="gutter mt-12 text-sm text-muted-foreground">
+          <span className="mx-auto block max-w-7xl">Product names belong to their owners. {SITE.name} is not affiliated with them.</span>
+        </p>
       </main>
-      <SiteFooter />
+      <div className="pt-24">
+        <SiteFooter />
+      </div>
     </>
   );
 }

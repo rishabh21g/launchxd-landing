@@ -5,14 +5,14 @@ import { cn } from "@/lib/utils";
 
 export function CompareTable({ comparison: { name, products, rows } }: { comparison: Data }) {
   return (
-    <Table aria-label={`LaunchXd and other ${name.toLowerCase()}`} className={cn("table-fixed", products.length > 4 ? "min-w-5xl" : "min-w-3xl")}>
+    <Table aria-label={`LaunchXd and other ${name.toLowerCase()}`} className={cn("table-fixed sm:text-base", products.length > 4 ? "min-w-5xl" : "min-w-3xl")}>
       <TableHeader>
         <TableRow>
           <TableHead className="w-28 sm:w-44">
             <span className="sr-only">Compared on</span>
           </TableHead>
           {products.map((product, i) => (
-            <TableHead key={product.name} scope="col" className={cn("h-14 px-4 text-base leading-tight whitespace-normal", i === 0 && "rounded-t-xl bg-fill")}>
+            <TableHead key={product.name} scope="col" className={cn("h-16 px-4 text-lg leading-tight whitespace-normal sm:text-xl", i === 0 && "rounded-t-xl bg-fill-strong")}>
               {product.name}
             </TableHead>
           ))}
