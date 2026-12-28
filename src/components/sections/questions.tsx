@@ -21,7 +21,7 @@ export function Questions() {
       <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
         <div className="flex items-end justify-between gap-6 lg:sticky lg:top-24 lg:flex-col lg:items-start lg:gap-12 lg:self-start">
           <div>
-            <h2 className="font-serif text-title">
+            <h2 className="font-heading font-medium text-title">
               Before you roll
             </h2>
             <p className="mt-6 text-muted-foreground">

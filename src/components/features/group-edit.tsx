@@ -55,7 +55,7 @@ export function GroupEdit({ features }: { features: Feature[] }) {
           >
             <h3
               className={cn(
-                "font-serif text-title transition-colors lg:pointer-fine:max-w-[60%]",
+                "font-heading font-medium text-title transition-colors lg:pointer-fine:max-w-[60%]",
                 now !== feature.slug && "lg:pointer-fine:text-muted-foreground",
               )}
             >

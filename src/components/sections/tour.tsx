@@ -84,12 +84,12 @@ function Flow() {
       <div className="top-0 overflow-hidden motion-safe:sticky motion-safe:h-svh">
         <div className="gutter relative mx-auto flex h-full max-w-[104rem] flex-col justify-center gap-8 pt-18 pb-4 sm:gap-10 sm:pt-20 sm:pb-8 lg:grid lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-center lg:gap-14 lg:pb-24">
           <div>
-            <h2 className="font-serif text-title">{RELEASED ? "Know what to make next" : "Coming next"}</h2>
+            <h2 className="font-heading font-medium text-title">{RELEASED ? "Know what to make next" : "Coming next"}</h2>
             {!RELEASED && <p className="mt-3 max-w-[40ch] text-muted-foreground motion-safe:max-sm:hidden">These parts are being finished for the next version. You cannot use them yet.</p>}
             <div className="mt-5 grid gap-8 motion-safe:items-start motion-safe:gap-0 sm:mt-12">
               {STEPS.map(({ title, text }, i) => (
                 <div key={title} data-step={i} className="motion-safe:[grid-area:1/1]">
-                  <h3 className="font-serif text-2xl leading-tight tracking-[-0.015em] sm:text-4xl">{title}</h3>
+                  <h3 className="font-heading font-medium text-2xl leading-tight tracking-[-0.015em] sm:text-4xl">{title}</h3>
                   <p className="mt-2 max-w-[40ch] text-foreground/90 sm:mt-4 sm:text-lede">{text}</p>
                 </div>
               ))}
@@ -136,7 +136,7 @@ export function Tour() {
       <div className="gutter pt-20 pb-28 sm:pt-28 sm:pb-36">
         <div className="mx-auto max-w-7xl">
           <GooeyTextReveal mode="scroll">
-            <h2 className="font-serif text-title">{RELEASED ? "And around it" : "Also on its way"}</h2>
+            <h2 className="font-heading font-medium text-title">{RELEASED ? "And around it" : "Also on its way"}</h2>
           </GooeyTextReveal>
           <ul className="mt-12 grid gap-x-12 gap-y-16 lg:grid-cols-2">
             {REST.map((feature) => (

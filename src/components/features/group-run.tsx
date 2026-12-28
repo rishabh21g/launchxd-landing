@@ -13,7 +13,7 @@ export function GroupRun({ features }: { features: Feature[] }) {
         <li key={feature.slug} data-rise className={cn("relative grid gap-6", PLACES[i])}>
           <Frame slug={feature.slug} />
           <div>
-            <h3 className="text-[clamp(2rem,3.6vw,3.5rem)] font-serif leading-[1.04] tracking-[-0.022em]">
+            <h3 className="text-[clamp(2rem,3.6vw,3.5rem)] font-heading font-medium leading-[1.04] tracking-[-0.022em]">
               <FeatureLink feature={feature} />
             </h3>
             <p className="mt-4 max-w-[40ch] text-lede text-muted-foreground">{feature.line}</p>

@@ -55,7 +55,7 @@ export function WorkspaceView() {
           </Card>
           <Card className="p-5">
             <p className="text-sm font-medium">Type</p>
-            <p className="mt-3 font-serif text-4xl tracking-[-0.02em]">Source Serif 4</p>
+            <p className="mt-3 font-heading font-medium text-4xl tracking-[-0.02em]">Instrument Sans</p>
             <p className="mt-1 text-2xl font-medium tracking-[-0.03em]">Schibsted Grotesk</p>
             <p className="mt-2 font-mono text-sm text-muted-foreground">Geist Mono</p>
           </Card>

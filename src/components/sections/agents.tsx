@@ -16,7 +16,7 @@ const TAIL = 0.6; // and the last
 
 // Kept out of the component: the reveal splits its text again whenever it is given a new element.
 const HEADING = (
-  <h2 className="font-serif text-title">
+  <h2 className="font-heading font-medium text-title">
     {RELEASED ? "Eleven" : "Eight"} agents in the credits
   </h2>
 );
@@ -95,7 +95,7 @@ export function Agents() {
   };
 
   const job = "text-muted-foreground sm:text-lg";
-  const name = "font-serif text-[clamp(2.25rem,6vw,6rem)] leading-none tracking-[-0.025em]";
+  const name = "font-heading font-medium text-[clamp(2.25rem,6vw,6rem)] leading-none tracking-[-0.025em]";
   return (
     <section id="agents" ref={root} className="ground-ink motion-safe:h-[320svh]">
       <div className="gutter motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-clip motion-reduce:py-28">
@@ -130,7 +130,7 @@ export function Agents() {
               ))}
               <div data-credit className="origin-left">
                 <dt className={job}>Final cut by</dt>
-                <dd className="text-[clamp(5rem,13vw,12rem)] font-serif leading-[0.9] tracking-[-0.035em]">
+                <dd className="text-[clamp(5rem,13vw,12rem)] font-heading font-medium leading-[0.9] tracking-[-0.035em]">
                   You
                 </dd>
               </div>

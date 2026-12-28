@@ -35,7 +35,7 @@ export default function Home() {
           gap="gap-14"
           className="border-y py-6"
           items={MAKES.map((make) => (
-            <span key={make} className="font-serif text-2xl text-foreground/80 sm:text-3xl">
+            <span key={make} className="font-heading font-medium text-2xl text-foreground/80 sm:text-3xl">
               {make}
             </span>
           ))}

@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
+import { Geist_Mono, Instrument_Sans, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
 import { ScrollRefresh } from "@/components/scroll-refresh";
 import { KEYWORDS, SITE } from "@/lib/site";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"] });
-const sourceSerif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], axes: ["opsz"] });
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
+// only for the film whose words can be set in a serif
+const sourceSerif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin"], axes: ["opsz"], preload: false });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const card = { title: SITE.title, description: SITE.description };
@@ -27,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#141414", colorScheme: "dark" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`dark ${schibsted.variable} ${sourceSerif.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`dark ${schibsted.variable} ${instrument.variable} ${sourceSerif.variable} ${geistMono.variable} antialiased`}>
       <body>
         {children}
         <ScrollRefresh />

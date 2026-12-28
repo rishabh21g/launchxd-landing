@@ -266,7 +266,7 @@ function Timeline() {
         {CLIPS.filter((c) => c.lane === "film").map(({ id }) => (
           <Still key={id} slug={id} className={cn(film !== id && "opacity-0")} />
         ))}
-        <p style={box(3, 19.5)} className={cn("rounded-[1cqw] bg-ink px-[1.6cqw] pb-[0.8cqw] font-serif text-[6cqw] leading-[1.1] text-paper", !under("title") && "opacity-0")}>
+        <p style={box(3, 19.5)} className={cn("rounded-[1cqw] bg-ink px-[1.6cqw] pb-[0.8cqw] font-heading font-medium text-[6cqw] leading-[1.1] text-paper", !under("title") && "opacity-0")}>
           Hello
         </p>
       </div>
@@ -320,7 +320,7 @@ function Block({ clip, onChange }: { clip: Clip; onChange: (id: string, part: Pa
       <div className="relative size-full">
         <div {...control("clip")} className={cn("absolute inset-0 touch-pan-y overflow-hidden rounded-[1cqw] outline-none focus-visible:ring-3 focus-visible:ring-ring", title ? "bg-primary" : "bg-foreground")}>
           {title ? (
-            <span className="absolute top-1/2 left-[5cqw] -translate-y-1/2 font-serif text-[4.4cqw] leading-none text-primary-foreground">Hello</span>
+            <span className="absolute top-1/2 left-[5cqw] -translate-y-1/2 font-heading font-medium text-[4.4cqw] leading-none text-primary-foreground">Hello</span>
           ) : (
             <Still slug={id} className="pointer-events-none" />
           )}
@@ -371,7 +371,7 @@ function CaptionsTitlesZooms() {
         <div data-target style={{ ...box(37, 14, 16, 10), transform: "scale(1.5)" }}>
           <Viewfinder className="text-paper [--corner:3.4cqw]" />
         </div>
-        <p style={box(4, 1.5)} className="flex overflow-hidden pr-[1cqw] pb-[1cqw] font-serif text-[11cqw] leading-[1.05] tracking-[-0.03em]">
+        <p style={box(4, 1.5)} className="flex overflow-hidden pr-[1cqw] pb-[1cqw] font-heading font-medium text-[11cqw] leading-[1.05] tracking-[-0.03em]">
           {[..."Dusk"].map((letter) => (
             <span key={letter} data-letter className="inline-block">
               {letter}

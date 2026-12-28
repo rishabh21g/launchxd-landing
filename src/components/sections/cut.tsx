@@ -143,7 +143,7 @@ export function Cut() {
         <div data-middle className="mx-auto w-full max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4">
             <GooeyTextReveal mode="scroll">
-              <h2 className="font-serif text-title">
+              <h2 className="font-heading font-medium text-title">
                 Cut a video by its words
               </h2>
             </GooeyTextReveal>

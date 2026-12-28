@@ -68,7 +68,7 @@ function Sound() {
 }
 
 const FINDS: { x: number; y: number; tag: string; look: ReactNode }[] = [
-  { x: 14, y: 43, tag: "OFL", look: <span className="font-serif text-[7cqw] leading-none">Aa</span> },
+  { x: 14, y: 43, tag: "OFL", look: <span className="font-heading font-medium text-[7cqw] leading-none">Aa</span> },
   { x: 25, y: 18, tag: "CC0", look: <Music className="size-[6cqw]" /> },
   { x: 50, y: 10, tag: "CC0", look: <Still src="/twilight.webp" /> },
   { x: 75, y: 18, tag: "MIT", look: <Star className="size-[6cqw]" /> },

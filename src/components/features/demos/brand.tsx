@@ -11,7 +11,7 @@ import type { Demos } from "./types";
 /** What is found on the page: where it was, where it goes, and at which height the brackets pass it. */
 const FOUND: { from: [number, number]; to: [number, number]; look: ReactNode }[] = [
   { from: [14, 13], to: [69, 15], look: <Star className="size-[7cqw] fill-flare text-flare" /> },
-  { from: [24, 24], to: [86, 15], look: <span className="font-serif text-[8cqw] leading-none">Aa</span> },
+  { from: [24, 24], to: [86, 15], look: <span className="font-heading font-medium text-[8cqw] leading-none">Aa</span> },
   {
     from: [18, 38],
     to: [69, 31.25],

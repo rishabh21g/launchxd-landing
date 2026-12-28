@@ -130,7 +130,7 @@ function Scene() {
           <div className="grid gap-12 motion-safe:items-start motion-safe:gap-0 lg:motion-safe:items-center">
             {STEPS.map(({ title, text }, i) => (
               <div key={text} data-step={i} className="motion-safe:[grid-area:1/1]">
-                <h2 className="font-serif text-title">{title}</h2>
+                <h2 className="font-heading font-medium text-title">{title}</h2>
                 <p className="mt-3 max-w-[40ch] text-lede text-foreground/90 sm:mt-5">{text}</p>
               </div>
             ))}
@@ -169,7 +169,7 @@ export function Making() {
       <div className="gutter pt-20 pb-28 sm:pt-28 sm:pb-36">
         <div className="mx-auto max-w-7xl">
           <GooeyTextReveal mode="scroll">
-            <h2 className="max-w-[16ch] font-serif text-title">
+            <h2 className="max-w-[16ch] font-heading font-medium text-title">
               A whole studio in one window
             </h2>
           </GooeyTextReveal>

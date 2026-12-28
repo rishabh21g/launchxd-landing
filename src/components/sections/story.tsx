@@ -98,14 +98,14 @@ export function Story() {
         <div className="gutter relative text-center motion-safe:h-full motion-reduce:space-y-8 motion-reduce:pt-28">
           {LINES.map(({ text }, i) => (
             <div key={text} className="motion-safe:gutter motion-safe:pointer-events-none motion-safe:absolute motion-safe:inset-0 motion-safe:grid motion-safe:place-items-center">
-              <p data-line className={cn("mx-auto max-w-[19ch] font-serif text-display text-balance whitespace-pre-line", i > 0 && "motion-safe:opacity-0")}>
+              <p data-line className={cn("mx-auto max-w-[19ch] font-heading font-medium text-display text-balance whitespace-pre-line", i > 0 && "motion-safe:opacity-0")}>
                 {text}
               </p>
             </div>
           ))}
           <div className="flex flex-col items-center justify-center pt-20 pb-6 motion-safe:h-full motion-reduce:pb-28 lg:pb-24">
             <div ref={spot} aria-hidden className="size-[min(42svh,68vw,27rem)] shrink-0" />
-            <h2 data-last className="mt-8 font-serif text-display motion-safe:opacity-0">
+            <h2 data-last className="mt-8 font-heading font-medium text-display motion-safe:opacity-0">
               So we built you a crew.
             </h2>
             <p data-last className="mt-5 max-w-[46ch] text-lede text-pretty text-muted-foreground motion-safe:opacity-0">

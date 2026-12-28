@@ -48,7 +48,7 @@ export function Start() {
         imageClassName="aspect-video w-72 opacity-50 shadow-none"
       >
         <div className="gutter relative z-10 pt-32 pb-10 sm:pt-44 sm:pb-14">
-          <h2 ref={heading} className="mx-auto max-w-[100rem] font-serif text-[clamp(3.25rem,11vw,11rem)] leading-[0.96] tracking-[-0.03em]">
+          <h2 ref={heading} className="mx-auto max-w-[100rem] font-heading font-medium text-[clamp(3.25rem,11vw,11rem)] leading-[0.96] tracking-[-0.03em]">
             Your next launch is one line away
           </h2>
         </div>

@@ -70,7 +70,7 @@ function Made({ film }: { film: Film }) {
           </span>
         </span>
         <div>
-          <h2 className="font-serif text-title">
+          <h2 className="font-heading font-medium text-title">
             {film.name}
           </h2>
           <span className="mt-4 block text-lede text-muted-foreground">
@@ -102,7 +102,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
           <section className="gutter pt-36 pb-[calc(min(24vw,19rem)+3.5rem)] sm:pt-44">
             <div className="mx-auto flex max-w-7xl flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h1 data-title className="max-w-[13ch] font-serif text-display">
+                <h1 data-title className="max-w-[13ch] font-heading font-medium text-display">
                   {feature.name}
                 </h1>
                 <p data-rise className="mt-6 max-w-[44ch] text-lede text-muted-foreground">
@@ -146,7 +146,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
           <nav aria-label="More features" className="gutter pt-24 sm:pt-36">
             <div className="mx-auto max-w-7xl">
               <Link href={`/features/${next.slug}`} prefetch className="group flex items-center justify-between gap-6 border-y py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:py-14">
-                <span className="font-serif text-title">
+                <span className="font-heading font-medium text-title">
                   <span className="sr-only">Next: </span>
                   {next.name}
                 </span>

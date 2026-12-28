@@ -132,7 +132,7 @@ const WORKERS: { shape: ReactNode; leaves: ReactNode }[] = [
   { shape: <path d="M3 1 23 12 3 23Z" />, leaves: <Still src={still("skydive")} /> },
   { shape: <path d="M0 18a12 12 0 0 1 24 0Z" />, leaves: <Still src={still("deepline")} className="object-top" /> },
   { shape: <path d="M2 2h20v20H2Z" />, leaves: <Bars levels={[30, 65, 100, 55, 80, 25]} className="h-3/5 w-3/5 text-flare" /> },
-  { shape: <path d="M8 0h8v8h8v8h-8v8H8v-8H0V8h8Z" />, leaves: <span className="font-serif text-[6cqw] leading-none">Aa</span> },
+  { shape: <path d="M8 0h8v8h8v8h-8v8H8v-8H0V8h8Z" />, leaves: <span className="font-heading font-medium text-[6cqw] leading-none">Aa</span> },
   { shape: <path d="M12 0 24 9 19 24H5L0 9Z" />, leaves: <span className="grid size-full grid-cols-3"><i className="bg-flare" /><i className="bg-paper" /><i className="bg-ink" /></span> },
   { shape: <path d="M0 5h24v14H0Z" />, leaves: <Still src={still("homy")} /> },
 ];

@@ -9,7 +9,7 @@ export function Compare() {
       <div className="gutter">
         <div className="mx-auto max-w-7xl">
           <GooeyTextReveal mode="scroll">
-            <h2 className="font-serif text-title">
+            <h2 className="font-heading font-medium text-title">
               Side by side
             </h2>
           </GooeyTextReveal>

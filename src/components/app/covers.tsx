@@ -7,7 +7,7 @@ export const Painting = ({ focus = "50% 60%", zoom = 1 }: { focus?: string; zoom
   <Image src="/twilight.webp" alt="" fill sizes="(min-width: 1024px) 24rem, 60vw" draggable={false} className="object-cover" style={{ objectPosition: focus, transform: `scale(${zoom})`, transformOrigin: focus }} />
 );
 
-const word = "absolute font-serif leading-[0.95] tracking-[-0.02em]";
+const word = "absolute font-heading font-medium leading-[0.95] tracking-[-0.02em]";
 
 /** Covers of posts that do not exist, drawn for this page. */
 export const COVERS: Record<string, ReactNode> = {

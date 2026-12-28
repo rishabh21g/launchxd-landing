@@ -57,7 +57,7 @@ function Chip() {
   );
 
   return (
-    <span ref={chip} className="relative inline-flex h-[1.28em] overflow-hidden rounded-full bg-secondary align-middle font-sans text-[0.72em] font-medium tracking-[-0.035em] text-foreground">
+    <span ref={chip} className="relative inline-flex h-[1.28em] overflow-hidden rounded-full bg-secondary align-middle font-heading text-[0.72em] font-medium tracking-[-0.035em] text-foreground">
       {MAKES.map(({ word, crops }, i) => (
         <span key={word} data-make className={cn("flex h-full w-max shrink-0 items-center gap-[0.22em] pr-[0.42em] pl-[0.16em]", i > 0 && "invisible absolute top-0 left-0")}>
           {crops.length ? (
@@ -288,7 +288,7 @@ export function Opening() {
       <div ref={stage} className="relative overflow-hidden motion-safe:sticky motion-safe:top-0 motion-safe:h-svh">
         <div className="pointer-events-none relative z-10 flex min-h-svh flex-col motion-safe:h-svh">
           <div data-words className="gutter pointer-events-auto relative z-10 flex flex-col items-center pt-[max(6.5rem,13svh)] text-center">
-            <h1 className="font-serif text-[clamp(2.375rem,6.4vw,5.75rem)] leading-[1.1] tracking-[-0.022em]">
+            <h1 className="font-heading font-medium text-[clamp(2.375rem,6.4vw,5.75rem)] leading-[1.1] tracking-[-0.022em]">
               <span className="sr-only">
                 Your agentic AI video editor for launch trailers, motion graphics, sound design, captions, inspiration, podcast clips, kinetic type and talking heads.
               </span>

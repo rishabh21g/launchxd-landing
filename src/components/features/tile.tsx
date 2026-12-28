@@ -8,7 +8,7 @@ export function Tile({ picture, name, line }: { picture: ReactNode; name: ReactN
   return (
     <li data-rise className="relative">
       {picture}
-      <h3 className="mt-5 font-serif text-2xl leading-tight tracking-[-0.015em] sm:text-3xl">{name}</h3>
+      <h3 className="mt-5 font-heading font-medium text-2xl leading-tight tracking-[-0.015em] sm:text-3xl">{name}</h3>
       <p className="mt-2 max-w-[48ch] text-muted-foreground">{line}</p>
     </li>
   );

@@ -37,7 +37,7 @@ function WebPages() {
     <Stage build={turning}>
       <div className="absolute inset-x-[8cqw] top-[7cqw] bottom-0 overflow-hidden rounded-t-[1.6cqw] border border-b-0 bg-elevated">
         <div data-page className="absolute inset-x-[6cqw] top-[8cqw]">
-          <p className="font-serif text-[7cqw] leading-[1.05] tracking-[-0.02em]">
+          <p className="font-heading font-medium text-[7cqw] leading-[1.05] tracking-[-0.02em]">
             Packed
             <br />
             by hand.
@@ -45,7 +45,7 @@ function WebPages() {
           {[24, 20, 22].map((width) => (
             <span key={width} className="mt-[2cqw] block h-[1.2cqw] rounded-full bg-fill-press" style={{ width: cqw(width) }} />
           ))}
-          <p className="mt-[14cqw] font-serif text-[7cqw] leading-[1.05] tracking-[-0.02em]">
+          <p className="mt-[14cqw] font-heading font-medium text-[7cqw] leading-[1.05] tracking-[-0.02em]">
             Opened
             <br />
             in one pull.

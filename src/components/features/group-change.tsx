@@ -15,7 +15,7 @@ export function GroupChange({ features }: { features: Feature[] }) {
               <Frame slug={feature.slug} className={cn("rounded-none", right ? "lg:rounded-l-xl" : "lg:rounded-r-xl")} />
             </div>
             <div className="gutter">
-              <h3 className="font-serif text-title">
+              <h3 className="font-heading font-medium text-title">
                 <FeatureLink feature={feature} />
               </h3>
               <p className="mt-5 max-w-[34ch] text-lede text-muted-foreground">{feature.line}</p>

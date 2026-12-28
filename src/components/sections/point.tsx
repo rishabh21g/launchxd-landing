@@ -204,7 +204,7 @@ export function Point() {
     <section id="point" ref={root} className="ground-raised gutter relative flex min-h-svh flex-col justify-center overflow-clip py-24 lg:pt-20">
       <div className="mx-auto w-full max-w-3xl lg:max-w-[clamp(56rem,calc((100svh-21rem)*16/9+24rem),88rem)]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-          <h2 className="font-serif text-title sm:whitespace-nowrap">
+          <h2 className="font-heading font-medium text-title sm:whitespace-nowrap">
             Point at it. <br className="sm:hidden" />
             Say it.
           </h2>

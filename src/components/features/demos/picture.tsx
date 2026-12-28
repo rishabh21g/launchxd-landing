@@ -59,7 +59,7 @@ const SHAPES = [
 ];
 
 function Idea({ kind }: { kind: (typeof IDEAS)[number] }) {
-  if (kind === "word") return <span className="absolute inset-0 flex items-center justify-center bg-flare font-serif text-[9cqw] leading-none text-ink">Now</span>;
+  if (kind === "word") return <span className="absolute inset-0 flex items-center justify-center bg-flare font-heading font-medium text-[9cqw] leading-none text-ink">Now</span>;
   return <Still src={still(kind === "face" ? "onehand" : "homy")} />;
 }
 
@@ -84,7 +84,7 @@ function Thumbnails() {
         </div>
       ))}
       {SHAPES.map(({ x, w, h }) => (
-        <div key={x} data-shape className="absolute flex items-center justify-center rounded-[1.4cqw] bg-flare font-serif leading-none text-ink opacity-0" style={{ ...at(x, 31.25, w, h), fontSize: cqw(w > 30 ? 15 : w > 20 ? 8 : 6.2) }}>
+        <div key={x} data-shape className="absolute flex items-center justify-center rounded-[1.4cqw] bg-flare font-heading font-medium leading-none text-ink opacity-0" style={{ ...at(x, 31.25, w, h), fontSize: cqw(w > 30 ? 15 : w > 20 ? 8 : 6.2) }}>
           Now
         </div>
       ))}

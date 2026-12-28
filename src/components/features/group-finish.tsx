@@ -46,7 +46,7 @@ export function GroupFinish({ features }: { features: Feature[] }) {
           <div data-sheet className="ground-ink relative grid overflow-hidden rounded-xl lg:grid-cols-[2fr_3fr]">
             <Frame slug={feature.slug} className="rounded-none lg:order-2" />
             <div className="flex flex-col justify-between gap-6 p-6 sm:p-10">
-              <h3 className="text-[clamp(1.875rem,3.4vw,3.25rem)] font-serif leading-[1.04] tracking-[-0.022em]">
+              <h3 className="text-[clamp(1.875rem,3.4vw,3.25rem)] font-heading font-medium leading-[1.04] tracking-[-0.022em]">
                 <FeatureLink feature={feature} />
               </h3>
               <p className="max-w-[34ch] text-lede text-muted-foreground">{feature.line}</p>

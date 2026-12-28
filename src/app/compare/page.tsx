@@ -32,7 +32,7 @@ export default function ComparePage() {
           <section className="gutter pt-36 pb-16 sm:pb-24">
             <div className="mx-auto flex max-w-7xl flex-col-reverse gap-10 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h1 data-title className="font-serif text-display">
+                <h1 data-title className="font-heading font-medium text-display">
                   Side by side
                 </h1>
                 <p data-rise className="mt-7 max-w-[46ch] text-lede text-muted-foreground">
@@ -48,10 +48,10 @@ export default function ComparePage() {
           {COMPARISONS.map((comparison, i) => (
             <section key={comparison.id} id={comparison.id} className={cn("gutter py-20 sm:py-28", i % 2 === 0 ? "ground-raised" : "ground-ink")}>
               <div className="mx-auto max-w-7xl">
-                <h2 className="font-serif text-title">{comparison.name}</h2>
+                <h2 className="font-heading font-medium text-title">{comparison.name}</h2>
                 <p className="mt-4 mb-10 text-lede text-muted-foreground sm:mb-14">{comparison.line}</p>
                 <CompareTable comparison={comparison} />
-                <h3 className="mt-16 font-serif text-2xl">When to pick each</h3>
+                <h3 className="mt-16 font-heading font-medium text-2xl">When to pick each</h3>
                 <dl className="mt-8 grid gap-x-12 gap-y-10 sm:grid-cols-2">
                   {comparison.products.map(({ name, pick, sources }) => (
                     <div key={name}>

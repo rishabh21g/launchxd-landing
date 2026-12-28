@@ -55,7 +55,7 @@ export function VideoEditor({ className }: { className?: string }) {
           <div className="grid min-h-0 flex-1 place-items-center p-3 @3xl:p-4">
             <div className="@container relative aspect-video h-full max-w-full overflow-hidden rounded-sm">
               <Painting />
-              <p className="absolute top-[9%] left-[6%] font-serif text-[9cqw] leading-none text-paper">One lamp</p>
+              <p className="absolute top-[9%] left-[6%] font-heading font-medium text-[9cqw] leading-none text-paper">One lamp</p>
               <p className="absolute inset-x-0 bottom-[9%] text-center text-[4cqw] leading-none font-semibold text-paper">
                 and the whole room <span className="rounded-[0.6cqw] bg-paper px-[1cqw] text-ink">changes</span>
               </p>

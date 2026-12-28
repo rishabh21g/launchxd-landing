@@ -269,7 +269,7 @@ function MotionAndType() {
 
   return (
     <Stage ref={root}>
-      <p data-quiet style={box(6, 2.5)} className="font-serif text-[14cqw] leading-none tracking-[-0.03em] whitespace-nowrap">
+      <p data-quiet style={box(6, 2.5)} className="font-heading font-medium text-[14cqw] leading-none tracking-[-0.03em] whitespace-nowrap">
         <Letters text="softly," name="data-soft" />
       </p>
       <p data-then style={box(62, 8.5)} className="text-[6cqw] leading-none font-medium tracking-[-0.03em]">
@@ -351,7 +351,7 @@ function TalkingHead() {
           {words}
         </p>
       ))}
-      <p data-turn="0" style={box(52, 8)} className="font-serif text-[11cqw] leading-none tracking-[-0.03em]">
+      <p data-turn="0" style={box(52, 8)} className="font-heading font-medium text-[11cqw] leading-none tracking-[-0.03em]">
         Then
       </p>
       <p data-turn="1" style={{ ...box(51.5, 21.5), transform: "rotate(-3deg)" }} className="rounded-[1.6cqw] bg-foreground px-[2.4cqw] pt-[1cqw] pb-[2cqw] text-[15cqw] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap text-background">

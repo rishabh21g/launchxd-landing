@@ -147,7 +147,7 @@ export function Films() {
         >
           <div className="w-[78vw] shrink-0 snap-center self-center lg:w-[34rem] lg:pr-10">
             <Cue mood="showing" className="mb-8 size-28 lg:size-40" />
-            <h2 className="font-serif text-title">
+            <h2 className="font-heading font-medium text-title">
               Films it has made
             </h2>
             <p className="mt-6 max-w-[36ch] text-lede text-muted-foreground">Launch films, video edits and a few concepts we made for fun. Open one to play it.</p>
@@ -160,7 +160,7 @@ export function Films() {
           ))}
           <Link
             href="/features"
-            className="group w-[78vw] shrink-0 snap-center self-center rounded-lg font-serif text-title outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background lg:ml-16 lg:w-[44rem] lg:text-display"
+            className="group w-[78vw] shrink-0 snap-center self-center rounded-lg font-heading font-medium text-title outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background lg:ml-16 lg:w-[44rem] lg:text-display"
           >
             See everything it can do
             <ArrowRight aria-hidden className="mt-6 size-16 text-muted-foreground transition-transform duration-300 group-hover:translate-x-4 lg:size-24" />

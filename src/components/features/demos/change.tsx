@@ -143,7 +143,7 @@ function Styled({ src, className }: { src: string; className: string }) {
     <>
       <Still src={src} className={cn("contrast-125 grayscale", className)} />
       <div className="absolute inset-0 bg-flare mix-blend-multiply" />
-      <p className="absolute bottom-[2.5cqw] left-[3cqw] font-serif text-[7cqw] leading-none text-paper">Hello.</p>
+      <p className="absolute bottom-[2.5cqw] left-[3cqw] font-heading font-medium text-[7cqw] leading-none text-paper">Hello.</p>
     </>
   );
 }

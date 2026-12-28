@@ -94,7 +94,7 @@ export function PatternView() {
     <Page icon="patterns" title="Discover" tabs={<Choices all={PARTS} now="Patterns" />} actions={<><Press face="fill" className="@max-2xl:hidden"><Bookmark /> Save</Press><Press face="white"><Sparkles /> Make mine</Press></>}>
       <div className="grid gap-8 @5xl:grid-cols-[minmax(0,1fr)_16rem]">
         <div>
-          <p className="font-serif text-3xl leading-tight tracking-[-0.01em]">One question, one take</p>
+          <p className="font-heading font-medium text-3xl leading-tight tracking-[-0.01em]">One question, one take</p>
           <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
             <span className="font-medium text-foreground">Why it works.</span> It names a small daily annoyance, then answers it without a single cut.
           </p>

@@ -10,7 +10,7 @@ export function HomeView() {
   return (
     <div className="flex h-full flex-col overflow-hidden">
       <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pt-10 @2xl:px-6 @2xl:pt-[4.5rem]">
-        <p className="mb-5 text-center font-serif text-3xl leading-tight tracking-[-0.015em] @2xl:text-[2.5rem]">What are you launching?</p>
+        <p className="mb-5 text-center font-heading font-medium text-3xl leading-tight tracking-[-0.015em] @2xl:text-[2.5rem]">What are you launching?</p>
         <Choices all={["Make a film", "Edit my video"]} now="Make a film" className="mb-6 justify-center" />
         <div className="rounded-3xl bg-muted">
           <p className="min-h-24 px-6 pt-6 text-base leading-7 @2xl:min-h-27 @2xl:text-lg">A 20-second launch film for our tab manager. Open on the problem.</p>

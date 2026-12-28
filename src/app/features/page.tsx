@@ -50,7 +50,7 @@ export default function Features() {
           <section className="gutter flex min-h-[78svh] flex-col justify-end pt-36 pb-16 sm:pb-24">
             <div className="mx-auto flex w-full max-w-7xl flex-col-reverse gap-10 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h1 data-title className="max-w-[9ch] text-[clamp(3.25rem,10vw,9.5rem)] font-serif leading-[0.96] tracking-[-0.03em]">
+                <h1 data-title className="max-w-[9ch] text-[clamp(3.25rem,10vw,9.5rem)] font-heading font-medium leading-[0.96] tracking-[-0.03em]">
                   Everything it can do
                 </h1>
                 <p data-rise className="mt-7 text-lede text-muted-foreground">
@@ -73,7 +73,7 @@ export default function Features() {
                     <div className="mx-auto mb-14 flex max-w-7xl items-end justify-between gap-8 sm:mb-20">
                       <div>
                         <GooeyTextReveal mode="scroll">
-                          <h2 className="font-serif text-display">
+                          <h2 className="font-heading font-medium text-display">
                             {name}
                           </h2>
                         </GooeyTextReveal>

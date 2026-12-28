@@ -26,7 +26,7 @@ export function GroupMake({ features }: { features: Feature[] }) {
             <Frame slug={feature.slug} className="mb-6 lg:pointer-fine:hidden" />
             <h3
               className={cn(
-                "text-3xl font-serif leading-[1.08] tracking-[-0.02em] transition-colors",
+                "text-3xl font-heading font-medium leading-[1.08] tracking-[-0.02em] transition-colors",
                 now !== feature.slug && "lg:pointer-fine:text-muted-foreground",
               )}
             >
