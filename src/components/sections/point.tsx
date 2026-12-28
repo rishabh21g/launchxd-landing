@@ -3,7 +3,8 @@
 import { ArrowUp, Undo2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Heading, Viewfinder } from "@/components/brand";
+import { Viewfinder } from "@/components/brand";
+import { Cue } from "@/components/cue/cue";
 import { Button } from "@/components/ui/button";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
@@ -99,9 +100,10 @@ export function Point() {
   const root = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const finder = useRef<HTMLSpanElement>(null);
+  const cue = useRef<HTMLDivElement>(null);
   const chips = useRef<HTMLOListElement>(null);
   const act = useRef<gsap.core.Timeline | null>(null);
-  const next = useRef<{ play?: Play; was: Map<string, number> } | null>(null);
+  const next = useRef<{ play?: Play; landed: boolean; was: Map<string, number> } | null>(null);
   const [part, setPart] = useState<Part>("words");
   const [film, setFilm] = useState({ versions: [FIRST], at: 0, note: "Click the headline, the dot or the background." });
   const { look, from } = film.versions[film.at];
@@ -122,6 +124,17 @@ export function Point() {
     });
   };
 
+  // the section comes out of the dark under a curve, and goes back under another
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION, () => {
+        gsap.fromTo("[data-curve=in]", { scaleY: 1 }, { scaleY: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 8%", scrub: true } });
+        gsap.fromTo("[data-curve=out]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "bottom 80%", end: "bottom 15%", scrub: true } });
+      });
+    },
+    { scope: root },
+  );
+
   // the brackets fly to what is picked, then the change is performed
   useGSAP(
     () => {
@@ -134,6 +147,14 @@ export function Point() {
       gsap.set(scene.current.querySelectorAll("[data-word], [data-part=ball]"), { clearProps: "transform,opacity,visibility" });
       if (!moves()) return;
       if (now.play) act.current = perform(now.play, scene.current, now.was);
+      if (!now.landed) return;
+      gsap
+        .timeline({ defaults: { overwrite: "auto", transformOrigin: "50% 100%" } })
+        .to(cue.current, { scaleX: 1.12, scaleY: 0.82, duration: 0.12 })
+        .to(cue.current, { y: -26, scaleX: 0.94, scaleY: 1.08, duration: 0.24, ease: "power2.out" })
+        .to(cue.current, { y: 0, duration: 0.2, ease: "power2.in" })
+        .to(cue.current, { scaleX: 1.1, scaleY: 0.86, duration: 0.08 })
+        .to(cue.current, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "elastic.out(1, 0.45)" });
     },
     { dependencies: [part, film], scope: root },
   );
@@ -151,12 +172,12 @@ export function Point() {
     if (row) row.scrollTo({ left: row.scrollWidth, behavior: moves() ? "smooth" : "auto" });
   }, [film.versions.length]);
 
-  const cueUp = (play: Play | undefined) => {
+  const cueUp = (play: Play | undefined, landed: boolean) => {
     const words = gsap.utils.toArray<HTMLElement>(scene.current?.querySelectorAll("[data-word]") ?? []);
-    next.current = { play, was: new Map(words.map((word) => [word.dataset.word ?? "", word.getBoundingClientRect().left])) };
+    next.current = { play, landed, was: new Map(words.map((word) => [word.dataset.word ?? "", word.getBoundingClientRect().left])) };
   };
   const say = (change: Change) => {
-    cueUp(change.play);
+    cueUp(change.play, true);
     const unseen = !moves() && change.play && !change.look;
     setFilm({
       versions: [...film.versions, { name: change.name, look: { ...look, ...change.look?.(look) }, from: film.at, play: change.play }],
@@ -165,7 +186,7 @@ export function Point() {
     });
   };
   const goTo = (at: number, play?: Play) => {
-    cueUp(play);
+    cueUp(play, false);
     setFilm({ ...film, at, note: at ? `Back to version ${at + 1}. The others are kept.` : "Back to the first version. The others are kept." });
   };
 
@@ -180,13 +201,19 @@ export function Point() {
   const focus = cn("outline-none focus-visible:outline-2 focus-visible:outline-dashed", light ? "focus-visible:outline-ink" : "focus-visible:outline-paper");
 
   return (
-    <section id="point" ref={root} className="gutter section">
-      <div className="mx-auto max-w-7xl">
-        <Heading title="Point at it. Say it." line="Click any part of a film and type what should change. Try it on this one." />
+    <section id="point" ref={root} className="ground-raised gutter relative flex min-h-svh flex-col justify-center overflow-clip py-24 lg:pt-20">
+      <div className="mx-auto w-full max-w-3xl lg:max-w-[clamp(56rem,calc((100svh-21rem)*16/9+24rem),88rem)]">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+          <h2 className="font-serif text-title sm:whitespace-nowrap">
+            Point at it. <br className="sm:hidden" />
+            Say it.
+          </h2>
+          <p className="max-w-[42ch] text-lede text-muted-foreground">Every part of a film can be clicked and changed in plain words. Try it on this one.</p>
+        </div>
 
-        <div className="mt-10 grid gap-x-10 gap-y-6 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="mt-7 grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0">
-            <div className="@container relative aspect-video overflow-hidden rounded-xl bg-stage">
+            <div className="@container relative aspect-video overflow-hidden rounded-lg bg-ink">
               <div ref={scene} className="absolute inset-0">
                 <button {...pick("ground")} className={cn("absolute inset-0 cursor-pointer transition-colors duration-500 focus-visible:-outline-offset-8", focus, light ? "bg-paper" : "bg-black")}>
                   <Image
@@ -229,13 +256,13 @@ export function Point() {
               </span>
             </div>
 
-            <ol ref={chips} aria-label="Versions" className="-mx-1 mt-3 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none]">
+            <ol ref={chips} aria-label="Versions" className="-mx-1 mt-2 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none]">
               {film.versions.map((version, i) => (
                 <li key={i} className="shrink-0">
                   <Button
-                    variant="ghost"
-                    aria-pressed={i === film.at}
-                    className="pointer-coarse:h-11"
+                    size="lg"
+                    variant={i === film.at ? "default" : "secondary"}
+                    aria-current={i === film.at ? "true" : undefined}
                     onClick={() => goTo(i, version.play)}
                   >
                     <span className="font-mono text-xs">v{i + 1}</span> {version.name}
@@ -245,17 +272,25 @@ export function Point() {
             </ol>
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col justify-between gap-6 lg:pb-13">
+            <div className="flex items-center gap-4 lg:gap-5">
+              <div ref={cue} className="shrink-0">
+                <Cue mood="fixing" className="size-24 lg:size-36" />
+              </div>
+              <p role="status" className="min-h-18 content-center text-base font-medium">
+                {film.note}
+              </p>
+            </div>
             <div>
-              <p className="flex items-center justify-between text-base font-medium">
+              <p className="flex items-center justify-between text-lg font-medium">
                 {NAMES[part]}
-                <Button variant="ghost" className="pointer-coarse:h-11" disabled={!film.at} onClick={() => goTo(from)}>
+                <Button variant="ghost" size="lg" disabled={!film.at} onClick={() => goTo(from)}>
                   <Undo2 /> Undo
                 </Button>
               </p>
               <ul className="mt-2 grid gap-2">
                 {CHANGES[part].map((change) => (
-                  <li key={change.say} className="grid">
+                  <li key={change.say} className="grid lg:min-h-15">
                     <Button variant="secondary" size="say" onClick={() => say(change)}>
                       {change.say}
                       <ArrowUp className="text-muted-foreground" />
@@ -264,13 +299,20 @@ export function Point() {
                 ))}
               </ul>
             </div>
-            <p role="status" className="min-h-12 text-sm leading-6 text-muted-foreground">
-              {film.note}
-            </p>
           </div>
         </div>
       </div>
 
+      <span
+        data-curve="in"
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[30svh] origin-top [transform:scaleY(0)] rounded-[0_0_50%_50%/0_0_100%_100%] bg-ink motion-reduce:hidden lg:h-[45svh]"
+      />
+      <span
+        data-curve="out"
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[30svh] origin-bottom [transform:scaleY(0)] rounded-[50%_50%_0_0/100%_100%_0_0] bg-ink motion-reduce:hidden lg:h-[45svh]"
+      />
     </section>
   );
 }
