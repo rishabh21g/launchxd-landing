@@ -4,7 +4,7 @@ import { SITE } from "./site";
 export const QUESTIONS = [
   {
     ask: "What is LaunchXd?",
-    tell: "LaunchXd is an open-source, agentic AI video editor. You describe a launch trailer or drop in your own video, and six AI agents do the editing, motion graphics, captions and sound design on your computer. Then you click anything in the film and say what should change. It runs on the Claude subscription you already have.",
+    tell: "LaunchXd is an open-source, agentic AI video editor. You describe a launch trailer or drop in your own video, and eight AI agents do the editing, motion graphics, captions and sound design on your computer. Then you click anything in the film and say what should change. It runs on the Claude subscription you already have.",
   },
   {
     ask: "Does it really run on my Claude subscription?",
@@ -25,6 +25,14 @@ export const QUESTIONS = [
   {
     ask: "Does it edit every video the same way?",
     tell: "No. The agent first works out what your video is and who it is for, from what is said and from the caption you paste. It measures your own pace and pauses, then writes a plan with a reason for each edit. You can read that plan beside the film and ask for changes to it.",
+  },
+  {
+    ask: "Can it match my brand?",
+    tell: "Yes. Give your website, and it measures your colours, type, borders and logo, and looks up your customers and competitors on the web. New films start from that. For a video you recorded, pick one of your brand's themes and its captions, titles, colours and grade change in one click. The research uses your Claude plan and takes a few minutes.",
+  },
+  {
+    ask: "Can it tell me what to post?",
+    tell: "Yes. It reads the websites and YouTube channels of the competitors you choose, and suggests what you could post next, with an opening line, the text to post and links to what is behind each idea. X, LinkedIn and Instagram are read only if you turn that on, in your own Chrome, and those sites could limit your account for it.",
   },
   {
     ask: "Can it use 3D models?",

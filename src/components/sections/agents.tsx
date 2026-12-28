@@ -13,21 +13,23 @@ const CREDITS: { job: string; name: string; skill: string; mood: Mood }[] = [
   { job: "After a post you love, studied by", name: "Inspire", skill: "launchxd-inspire", mood: "curious" },
   { job: "Effects and kinetic type by", name: "Studio", skill: "launchxd-studio", mood: "showing" },
   { job: "Interviews cut by", name: "Talking head", skill: "launchxd-talking-head", mood: "cutting" },
+  { job: "Graded by", name: "Colour", skill: "launchxd-color", mood: "curious" },
   { job: "Sound and mix by", name: "Sound", skill: "launchxd-sound", mood: "listening" },
+  { job: "Covers designed by", name: "Thumbnail", skill: "launchxd-thumbnail", mood: "showing" },
   { job: "Music, fonts and photos found by", name: "Scout", skill: "launchxd-assets", mood: "fixing" },
 ];
-const LAST = CREDITS.length; // "You", after the six
+const LAST = CREDITS.length; // "You", after the eight
 const LEAD = 0.25; // how long the first credit holds, in credits
 const TAIL = 0.6; // and the last
 
 // Kept out of the component: the reveal splits its text again whenever it is given a new element.
 const HEADING = (
   <h2 className="text-title font-medium">
-    Six agents in the <Accent>credits</Accent>
+    Eight agents in the <Accent>credits</Accent>
   </h2>
 );
 
-/** The six agents, as the end credits of a film. Cue takes on the job of whoever is at the centre. */
+/** The eight agents, as the end credits of a film. Cue takes on the job of whoever is at the centre. */
 export function Agents() {
   const root = useRef<HTMLElement>(null);
   const list = useRef<HTMLDListElement>(null);
@@ -103,7 +105,7 @@ export function Agents() {
   const job = "text-muted-foreground sm:text-lg";
   const name = "text-[clamp(2.25rem,6vw,6rem)] leading-none font-medium tracking-[-0.035em]";
   return (
-    <section id="agents" ref={root} className="ground-ink motion-safe:h-[260svh]">
+    <section id="agents" ref={root} className="ground-ink motion-safe:h-[320svh]">
       <div className="gutter motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-clip motion-reduce:py-28">
         <div className="mx-auto grid h-full max-w-7xl grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-x-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div className="motion-safe:pt-24">

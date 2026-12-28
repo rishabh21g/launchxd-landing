@@ -125,52 +125,54 @@ function YourAccount() {
   );
 }
 
-/** Six workers, and what each leaves on its piece of the film. */
+/** Eight workers, and what each leaves on its piece of the film. */
 const WORKERS: { shape: ReactNode; leaves: ReactNode }[] = [
   { shape: <circle cx="12" cy="12" r="11" />, leaves: <span className="grid size-3/5 grid-cols-2 gap-[0.8cqw] *:rounded-[0.4cqw] *:border-2 *:border-paper"><i /><i /><i /><i /></span> },
   { shape: <path d="M12 0 24 12 12 24 0 12Z" />, leaves: <Still src="/twilight.webp" /> },
   { shape: <path d="M3 1 23 12 3 23Z" />, leaves: <Still src={still("skydive")} /> },
   { shape: <path d="M0 18a12 12 0 0 1 24 0Z" />, leaves: <Still src={still("deepline")} className="object-top" /> },
   { shape: <path d="M2 2h20v20H2Z" />, leaves: <Bars levels={[30, 65, 100, 55, 80, 25]} className="h-3/5 w-3/5 text-flare" /> },
-  { shape: <path d="M8 0h8v8h8v8h-8v8H8v-8H0V8h8Z" />, leaves: <span className="font-serif text-[7cqw] leading-none italic">Aa</span> },
+  { shape: <path d="M8 0h8v8h8v8h-8v8H8v-8H0V8h8Z" />, leaves: <span className="font-serif text-[6cqw] leading-none italic">Aa</span> },
+  { shape: <path d="M12 0 24 9 19 24H5L0 9Z" />, leaves: <span className="grid size-full grid-cols-3"><i className="bg-flare" /><i className="bg-paper" /><i className="bg-ink" /></span> },
+  { shape: <path d="M0 5h24v14H0Z" />, leaves: <Still src={still("homy")} /> },
 ];
-const place = (i: number) => 12 + i * 15.2;
+const place = (i: number) => 9.6 + i * 11.54;
 /** Odd ones work from below. */
 const side = (i: number) => (i % 2 ? -1 : 1);
 
 const working: Build = (tl) => {
   tl.set("[data-leaves]", { opacity: 0, scale: 0.4 }, 0).set("[data-head]", { x: cqw(0), opacity: 0 }, 0);
   // not in order: they work at the same time
-  [2, 0, 4, 1, 5, 3].forEach((i, turn) => {
-    const t = 0.3 + turn * 0.38;
+  [2, 0, 6, 4, 1, 7, 5, 3].forEach((i, turn) => {
+    const t = 0.3 + turn * 0.34;
     const worker = `[data-worker="${i}"]`;
     tl.to(worker, { y: cqw(side(i) * -2), duration: 0.2, ease: "power2.out" }, t)
       .to(worker, { y: cqw(side(i) * 4), duration: 0.14, ease: "power3.in" }, t + 0.2)
       .to(`[data-leaves="${i}"]`, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t + 0.34)
       .to(worker, { y: cqw(0), duration: 0.5, ease: "back.out(2)" }, t + 0.36)
       // and each turns as the finished film plays past
-      .to(worker, { rotation: 360, duration: 0.7, ease: "back.out(1.4)" }, 3.4 + i * 0.27);
+      .to(worker, { rotation: 360, duration: 0.7, ease: "back.out(1.4)" }, 3.9 + i * 0.2);
   });
-  tl.to("[data-head]", { opacity: 1, duration: 0.15 }, 3.2)
-    .to("[data-head]", { x: cqw(91), duration: 1.9, ease: "none" }, 3.25)
-    .to("[data-head]", { opacity: 0, duration: 0.2 }, 5.15)
-    .to("[data-leaves]", { opacity: 0, scale: 0.4, duration: 0.35, stagger: 0.04 }, 5.9)
+  tl.to("[data-head]", { opacity: 1, duration: 0.15 }, 3.7)
+    .to("[data-head]", { x: cqw(91), duration: 1.9, ease: "none" }, 3.75)
+    .to("[data-head]", { opacity: 0, duration: 0.2 }, 5.65)
+    .to("[data-leaves]", { opacity: 0, scale: 0.4, duration: 0.35, stagger: 0.04 }, 6.4)
     .to({}, { duration: 0.2 });
 };
 
-/** Six shapes come down on one strip of film, and each leaves its part. */
+/** Eight shapes come down on one strip of film, and each leaves its part. */
 function AnyAgent() {
   return (
     <Stage build={working}>
       <div className="ground-ink absolute rounded-[2cqw] border" style={at(50, 31.25, 94, 22)} />
       {WORKERS.map(({ shape, leaves }, i) => (
         <div key={i}>
-          <div className="absolute overflow-hidden rounded-[1cqw] bg-paper/15 text-paper" style={at(place(i), 31.25, 14, 17)}>
+          <div className="absolute overflow-hidden rounded-[1cqw] bg-paper/15 text-paper" style={at(place(i), 31.25, 10.6, 17)}>
             <div data-leaves={i} className="absolute inset-0 flex items-center justify-center">
               {leaves}
             </div>
           </div>
-          <svg data-worker={i} viewBox="0 0 24 24" className={cn("absolute", i % 3 ? "fill-foreground" : "fill-primary")} style={at(place(i), 31.25 - side(i) * 21, 10)}>
+          <svg data-worker={i} viewBox="0 0 24 24" className={cn("absolute", i % 3 ? "fill-foreground" : "fill-primary")} style={at(place(i), 31.25 - side(i) * 21, 9)}>
             {shape}
           </svg>
         </div>
