@@ -107,22 +107,25 @@ function Side({ picked }: { picked: boolean }) {
   );
 }
 
-export const Desk = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <Fit className={className}>
+export const Desk = ({ design, children, className }: { design?: { small: number; wide: number }; children: ReactNode; className?: string }) => (
+  <Fit design={design} className={className}>
     <div className="flex h-full flex-col gap-2 bg-stage p-2">{children}</div>
   </Fit>
 );
 
-/** A film that agents made, open in the editor. It only shows a moment. A phone shows one of its panels: the chat, or the film. */
-export function Editor({ now, side = "film", className }: { now: Moment; side?: "chat" | "film"; className?: string }) {
+/** The widths the editor is laid out at. A phone sees half of it at a time: the chat, or the film. */
+export const DESIGN = { small: 800, wide: 1280 };
+
+/** A film that agents made, open in the editor. It only shows a moment. */
+export function Editor({ now, className }: { now: Moment; className?: string }) {
   return (
-    <Desk className={className}>
+    <Desk design={DESIGN} className={className}>
       <TopBar name="Tab manager" />
       <div className="flex min-h-0 flex-1 gap-2">
-        <div className={cn(PANEL, "w-75 shrink-0 @max-3xl:w-full", side === "film" && "@max-3xl:hidden")}>
+        <div className={cn(PANEL, "w-75 shrink-0 max-sm:w-[calc(50%-0.25rem)]")}>
           <Chat draft={now.draft} link={now.link} brief={now.brief} restyle={now.restyle} picked={now.picked} sweep={now.sweep} time={clock(now.frame)} />
         </div>
-        <div className={cn(PANEL, "flex flex-1 flex-col", side === "chat" && "@max-3xl:hidden")}>
+        <div className={cn(PANEL, "flex flex-1 flex-col")}>
           <Viewer brief={now.brief} look={now.look} frame={now.frame} picked={now.picked} ask={now.ask} sweep={now.sweep} />
           <Transport frame={now.frame} playing={now.playing} />
         </div>

@@ -1,4 +1,4 @@
-/** What the editor shows at one moment of the scene. All of it follows from one time. */
+/** What the editor shows at one moment of the scene. All of it follows from the scroll, so it plays both ways. */
 export type Moment = {
   /** what is typed in the chat's box, and whether a post's link is added to it */
   draft: string;
@@ -32,6 +32,9 @@ export const REST = 88;
 export const LENGTH = 7.8;
 export const STEPS_AT = [0, 2.3, 4.6];
 
+/** When the camera leaves the chat for the film. */
+export const TO_FILM = 3.45;
+
 const span = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 const typed = (text: string, share: number) => text.slice(0, Math.round(text.length * share));
 const phase = (t: number, sent: number, done: number): Phase => (t < sent ? "none" : t < done ? "working" : "done");
@@ -54,4 +57,5 @@ export function momentAt(t: number): Moment {
   };
 }
 
+export const FINISHED = momentAt(LENGTH);
 export const same = (a: Moment, b: Moment) => (Object.keys(a) as (keyof Moment)[]).every((key) => a[key] === b[key]);
