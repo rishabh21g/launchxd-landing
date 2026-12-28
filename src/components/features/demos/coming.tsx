@@ -66,14 +66,12 @@ function WebPages() {
   );
 }
 
-/** These stand still, so there is nothing to pause. */
-export const pages: Demos = {
+export const soon: Demos = {
   workspaces: page("workspace"),
   "creators-and-trends": page("creators"),
   patterns: page("pattern"),
   "ideas-from-patterns": page("ideas"),
   calendar: page("calendar"),
   "library-and-sounds": page("library"),
+  "3d-web-pages": WebPages,
 };
-
-export const soon: Demos = { ...pages, "3d-web-pages": WebPages };

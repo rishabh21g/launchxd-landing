@@ -1,8 +1,9 @@
 "use client";
 
-import { Heart, Lightbulb, Star } from "lucide-react";
+import { Heart, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import { Viewfinder } from "@/components/brand";
+import { Cue } from "@/components/cue/cue";
 import { cn } from "@/lib/utils";
 import { at, type Build, cqw, Stage, Still } from "./finish-parts";
 import type { Demos } from "./types";
@@ -43,7 +44,7 @@ const finding: Build = (tl) => {
     tl.fromTo(
       `[data-found="${i}"]`,
       { x: cqw(from[0] - to[0]), y: cqw(from[1] - to[1]), scale: 0.5, opacity: 0 },
-      { x: cqw(0), y: cqw(0), scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" },
+      { x: cqw(0), y: cqw(0), scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.3)" },
       t,
     );
   });
@@ -98,12 +99,12 @@ const noticing: Build = (tl) => {
   const liked = POSTS.flatMap((p, i) => (p.liked ? [i] : []));
   tl.set("[data-idea]", { scale: 0, rotation: -14 }, 0)
     .set("[data-heart]", { scale: 0 }, 0)
-    .fromTo("[data-post]", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.09 }, 0.2);
-  liked.forEach((i, turn) => tl.to(`[data-heart="${i}"]`, { scale: 1, duration: 0.35, ease: "power3.out" }, 1.3 + turn * 0.25));
+    .fromTo("[data-post]", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "back.out(1.6)", stagger: 0.09 }, 0.2);
+  liked.forEach((i, turn) => tl.to(`[data-heart="${i}"]`, { scale: 1, duration: 0.35, ease: "back.out(3)" }, 1.3 + turn * 0.25));
   liked.forEach((i, turn) => tl.to(`[data-heart="${i}"]`, { x: cqw(50 - POSTS[i].x), y: cqw(FLOOR - 21 - (FLOOR - POSTS[i].tall - 5)), scale: 0.4, duration: 0.5, ease: "power3.in" }, 2.6 + turn * 0.1));
   tl.to("[data-post]", { opacity: 0.25, duration: 0.4 }, 2.8)
     .set("[data-heart]", { scale: 0 }, 3.32)
-    .to("[data-idea]", { scale: 1, rotation: 0, duration: 0.7, ease: "power3.out" }, 3.25)
+    .to("[data-idea]", { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.8)" }, 3.25)
     .to("[data-idea]", { scale: 0, rotation: 8, duration: 0.35, ease: "power3.in" }, 6.4)
     .to("[data-post]", { scaleY: 0, duration: 0.35, ease: "power3.in", stagger: 0.03 }, 6.5)
     .to({}, { duration: 0.1 });
@@ -118,15 +119,15 @@ function WhatToPost() {
           <div data-post className={cn("absolute origin-bottom rounded-[1.2cqw] opacity-25", liked ? "bg-foreground" : "bg-muted-foreground")} style={at(x + 4, FLOOR - tall / 2, 9, tall)} />
           {liked && (
             <div data-heart={i} className="absolute flex items-center justify-center" style={{ ...at(x + 4, FLOOR - tall - 5, 7), transform: "scale(0)" }}>
-              <Heart className="size-full fill-paper text-paper" />
+              <Heart className="size-full fill-flare text-flare" />
             </div>
           )}
         </div>
       ))}
       <div className="absolute h-[0.4cqw] rounded-full bg-muted-foreground/50" style={at(50, FLOOR + 1.5, 90, 0.5)} />
-      <div data-idea className="bg-background absolute overflow-hidden rounded-[2.4cqw] border" style={at(50, 29, 44, 36)}>
+      <div data-idea className="ground-ink absolute overflow-hidden rounded-[2.4cqw] border-[0.4cqw] border-flare" style={at(50, 29, 44, 36)}>
         <div className="absolute inset-x-0 top-0 flex h-[21cqw] items-center justify-center">
-          <Lightbulb className="size-[9cqw]" strokeWidth={1.5} />
+          <Cue mood="showing" className="size-[17cqw]" />
         </div>
         <div className="absolute inset-x-[4cqw] bottom-[4cqw] grid gap-[1.8cqw]">
           <span className="h-[2.4cqw] w-4/5 rounded-full bg-foreground" />
@@ -151,10 +152,10 @@ const dressing: Build = (tl) => {
   tl.set("[data-theme]", { opacity: 0 }, 0).set('[data-theme="0"]', { opacity: 1 }, 0).set("[data-pick]", { x: cqw(0) }, 0);
   [1, 2, 3, 0].forEach((i, turn) => {
     const t = 1.2 + turn * 1.6;
-    tl.to("[data-pick]", { x: cqw(chip(i) - chip(0)), duration: 0.4, ease: "power3.out" }, t)
+    tl.to("[data-pick]", { x: cqw(chip(i) - chip(0)), duration: 0.4, ease: "back.out(1.5)" }, t)
       .set("[data-theme]", { opacity: 0 }, t + 0.25)
       .set(`[data-theme="${i}"]`, { opacity: 1 }, t + 0.25)
-      .fromTo(`[data-theme="${i}"] [data-words]`, { scale: 0.9 }, { scale: 1, duration: 0.45, ease: "power3.out" }, t + 0.25);
+      .fromTo(`[data-theme="${i}"] [data-words]`, { scale: 0.9 }, { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, t + 0.25);
   });
   tl.to({}, { duration: 0.6 });
 };
@@ -181,7 +182,7 @@ function BrandThemes() {
           {name}
         </div>
       ))}
-      <div data-pick className="absolute rounded-[2cqw] border-[0.6cqw] border-paper" style={at(chip(0), 54.5, 20.4, 11.4)} />
+      <div data-pick className="absolute rounded-[2cqw] border-[0.6cqw] border-flare" style={at(chip(0), 54.5, 20.4, 11.4)} />
     </Stage>
   );
 }

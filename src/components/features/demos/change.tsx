@@ -20,17 +20,17 @@ const pointing: Build = (tl) => {
     .set("[data-orange]", { opacity: 0 }, 0)
     .set("[data-finder]", { x: cqw(-30), scale: 0.68 }, 0);
   say(0, 0.3, 1.9);
-  tl.to("[data-square]", { rotation: 45, duration: 0.6, ease: "power3.out" }, 0.9)
-    .to("[data-finder]", { scale: 0.9, duration: 0.5, ease: "power3.out" }, 0.9)
+  tl.to("[data-square]", { rotation: 45, duration: 0.6, ease: "back.out(2)" }, 0.9)
+    .to("[data-finder]", { scale: 0.9, duration: 0.5, ease: "back.out(2)" }, 0.9)
     .to("[data-finder]", { x: cqw(0), scale: 0.68, duration: 0.45, ease: "power3.inOut" }, 1.9);
   say(1, 2.3, 4);
-  tl.to("[data-ball]", { scale: 1, duration: 0.7, ease: "power3.out" }, 2.9)
-    .to("[data-finder]", { scale: 1, duration: 0.7, ease: "power3.out" }, 2.9)
+  tl.to("[data-ball]", { scale: 1, duration: 0.7, ease: "back.out(2.2)" }, 2.9)
+    .to("[data-finder]", { scale: 1, duration: 0.7, ease: "back.out(2.2)" }, 2.9)
     .to("[data-orange]", { opacity: 1, duration: 0.25 }, 2.9)
     .to("[data-finder]", { x: cqw(30), scale: 0.68, duration: 0.45, ease: "power3.inOut" }, 4);
   say(2, 4.4, 6.5);
   tl.to("[data-triangle]", { y: cqw(-42), duration: 0.35, ease: "power2.in" }, 4.8)
-    .to("[data-triangle]", { y: cqw(0), duration: 1, ease: "power3.out" }, 5.2)
+    .to("[data-triangle]", { y: cqw(0), duration: 1, ease: "bounce.out" }, 5.2)
     .to("[data-square]", { rotation: 0, duration: 0.5, ease: "power3.inOut" }, 6.6)
     .to("[data-ball]", { scale: 0.6, duration: 0.5, ease: "power3.inOut" }, 6.6)
     .to("[data-orange]", { opacity: 0, duration: 0.5 }, 6.6)
@@ -41,7 +41,7 @@ const pointing: Build = (tl) => {
 function PointAndSay() {
   return (
     <Stage build={pointing}>
-      <div className="bg-background absolute inset-[3cqw] overflow-hidden rounded-[2cqw] border" />
+      <div className="ground-ink absolute inset-[3cqw] overflow-hidden rounded-[2cqw] border" />
       <div data-square className="absolute rounded-[1.5cqw] bg-paper" style={at(20, 26, 15)} />
       <div data-ball className="absolute overflow-hidden rounded-full bg-paper" style={at(50, 26, 26)}>
         <div data-orange className="size-full bg-flare" />
@@ -128,8 +128,8 @@ const styling: Build = (tl) => {
     .set("[data-styled]", { opacity: 0 }, 0)
     .to("[data-band]", { scaleX: 1, duration: 0.45, stagger: 0.08, ease: "power3.inOut" }, 0.5)
     .to("[data-sheet]", { x: cqw(0), duration: 0.8, ease: "power2.inOut" }, 1.4)
-    .to("[data-sheet]", { y: cqw(0), scale: 0.3, duration: 0.8, ease: "power3.inOut" }, 1.4)
-    .to("[data-sheet]", { rotation: 90, duration: 0.5, ease: "power3.inOut" }, 2.3)
+    .to("[data-sheet]", { y: cqw(0), scale: 0.3, duration: 0.8, ease: "back.inOut(1.4)" }, 1.4)
+    .to("[data-sheet]", { rotation: 90, duration: 0.5, ease: "back.inOut(2)" }, 2.3)
     .to("[data-sheet]", { rotation: 180, x: cqw(24), y: cqw(21), scale: 1, duration: 0.75, ease: "power3.inOut" }, 2.9)
     .set("[data-styled]", { opacity: 1 }, 3.7)
     .set("[data-band]", { transformOrigin: "100% 50%" }, 3.7)

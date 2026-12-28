@@ -3,7 +3,7 @@
 import { AudioLines, Check, Minus, Music, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import { Viewfinder } from "@/components/brand";
-import { Mark } from "@/components/app/parts";
+import { Cue } from "@/components/cue/cue";
 import { still } from "@/lib/films";
 import { cn } from "@/lib/utils";
 import { at, Bars, type Build, cqw, Stage, Still } from "./finish-parts";
@@ -84,20 +84,20 @@ const catching: Build = (tl, root) => {
     tl.fromTo(
       finds[i],
       { x: cqw((x - 50) * 0.9), y: cqw((y - 46) * 0.9), rotation: 70 * (side || 1), scale: 1, opacity: 0 },
-      { x: cqw(0), y: cqw(0), rotation: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+      { x: cqw(0), y: cqw(0), rotation: 0, opacity: 1, duration: 0.6, ease: "back.out(1.3)" },
       t,
     )
-      .fromTo(tags[i], { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.35, ease: "power3.out" }, t + 0.5)
+      .fromTo(tags[i], { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, t + 0.5)
       .to("[data-catcher]", { x: cqw(side * 3), y: cqw(-1.5), rotation: side * 8, duration: 0.18, ease: "power2.out" }, t + 0.05)
-      .to("[data-catcher]", { x: cqw(0), y: cqw(0), rotation: 0, duration: 0.3, ease: "power3.out" }, t + 0.23)
+      .to("[data-catcher]", { x: cqw(0), y: cqw(0), rotation: 0, duration: 0.3, ease: "back.out(2)" }, t + 0.23)
       .to(finds[i], { x: cqw(50 - x), y: cqw(46 - y), scale: 0.1, opacity: 0, duration: 0.45, ease: "power3.in" }, 5 + i * 0.08);
   });
   tl.to("[data-catcher]", { scale: 1.14, duration: 0.18, ease: "power2.out" }, 5.65)
-    .to("[data-catcher]", { scale: 1, duration: 0.4, ease: "power3.out" }, 5.83)
+    .to("[data-catcher]", { scale: 1, duration: 0.4, ease: "back.out(3)" }, 5.83)
     .to({}, { duration: 0.3 });
 };
 
-/** Scout catches letters, music, icons and a picture, and each gets its licence tag. */
+/** Cue catches letters, music, icons and a picture, and each gets its licence tag. */
 function Assets() {
   return (
     <Stage build={catching}>
@@ -111,8 +111,8 @@ function Assets() {
           </div>
         </div>
       ))}
-      <div data-catcher className="bg-background absolute flex items-center justify-center rounded-[4cqw] border" style={at(50, 45, 25)}>
-        <Mark className="size-[17cqw]" />
+      <div data-catcher className="ground-ink absolute flex items-center justify-center rounded-[4cqw] border" style={at(50, 45, 25)}>
+        <Cue mood="showing" className="size-[19cqw]" />
       </div>
     </Stage>
   );
@@ -132,7 +132,7 @@ const checking: Build = (tl) => {
     if (i) tl.to("[data-gauge]", { y: cqw(y - ROWS[0].y), duration: 0.4, ease: "power3.inOut" }, t - 0.3);
     tl.to(`[data-row="${i}"]`, { opacity: 1, duration: 0.25 }, t)
       .to(`[data-link="${i}"]`, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, t + 0.2)
-      .to(`[data-mark="${i}"]`, { scale: 1, duration: 0.4, ease: "power3.out" }, t + 0.42);
+      .to(`[data-mark="${i}"]`, { scale: 1, duration: 0.4, ease: "back.out(2.5)" }, t + 0.42);
   });
   tl.to("[data-row]", { opacity: 0.3, duration: 0.4 }, 6.2)
     .to("[data-link]", { scaleX: 0, duration: 0.3 }, 6.2)
@@ -228,7 +228,7 @@ const sharpening: Build = (tl, root) => {
   };
   tl.set("[data-frame]", { scale: 1 / 3 }, 0)
     .call(draw, [16], 0.01)
-    .to("[data-frame]", { scale: 1 / 2, duration: 0.5, ease: "power3.out" }, 1)
+    .to("[data-frame]", { scale: 1 / 2, duration: 0.5, ease: "back.out(1.8)" }, 1)
     .call(draw, [36], 1.1)
     .to("[data-frame]", { scale: 1, duration: 0.8, ease: "expo.inOut" }, 2.1)
     .call(draw, [72], 2.5)

@@ -5,8 +5,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Command } from "@/components/command";
 import { CopyButton } from "@/components/copy-button";
-import { PlayedFrame } from "@/components/features/frame";
+import { Viewfinder } from "@/components/brand";
+import { Cue } from "@/components/cue/cue";
+import { Frame } from "@/components/features/frame";
+import { LOOKS } from "@/components/features/looks";
 import { JsonLd } from "@/components/json-ld";
+import { Reveal } from "@/components/features/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { feature as find, FEATURES } from "@/lib/features";
@@ -39,10 +43,12 @@ function Say({ say }: { say: string }) {
   const command = say.startsWith("npx");
   return (
     <div>
-      <h2 className="text-sm text-muted-foreground">{command ? "Run this in a terminal" : "Type this in the chat"}</h2>
-      <div className="mt-3 flex items-end justify-between gap-4 rounded-2xl bg-muted p-3 pl-5">
-        <p className={cn("max-w-[60ch] py-1.5 leading-7", (command || say.startsWith("/")) && "font-mono text-sm")}>{say}</p>
-        <CopyButton value={say} of="it" variant="secondary" />
+      <h2 className="text-lede text-muted-foreground">{command ? "Run this in a terminal" : "Type this in the chat"}</h2>
+      <div className="mt-5 flex flex-wrap items-end justify-between gap-6 border-b-2 border-foreground pb-6">
+        <p data-typed className={cn("max-w-[34ch] text-[clamp(1.5rem,3vw,2.625rem)] leading-[1.2] font-medium tracking-[-0.02em]", command && "font-mono")}>
+          {say}
+        </p>
+        <CopyButton value={say} of="it" />
       </div>
     </div>
   );
@@ -50,18 +56,30 @@ function Say({ say }: { say: string }) {
 
 function Made({ film }: { film: Film }) {
   return (
-    <a href={film.link} target="_blank" rel="noreferrer" className="focus-ring group grid items-center gap-x-8 gap-y-5 rounded-xl sm:grid-cols-2">
-      <span className={cn("relative block overflow-hidden rounded-xl bg-card", film.square ? "aspect-square" : "aspect-video")}>
-        <Image src={still(film.slug)} alt="" fill sizes="(min-width: 640px) 32rem, 100vw" className="object-cover" />
-      </span>
-      <span>
-        <span className="block font-serif text-2xl">{film.name}</span>
-        <span className="mt-2 block text-muted-foreground">
-          {film.kind} made with {SITE.name}, {film.seconds} seconds.
+    <section className="gutter pt-24 sm:pt-36">
+      <a
+        href={film.link}
+        target="_blank"
+        rel="noreferrer"
+        className="group mx-auto grid max-w-7xl gap-8 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-14"
+      >
+        <span data-rise className={cn("relative block p-4", film.square ? "aspect-square max-w-xl" : "aspect-video")}>
+          <Viewfinder className="transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transition-none" />
+          <span className="relative block size-full overflow-hidden rounded-md">
+            <Image src={still(film.slug)} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+          </span>
         </span>
-        <span className="mt-4 inline-block text-sm underline decoration-border-strong underline-offset-4 group-hover:decoration-current">Watch it</span>
-      </span>
-    </a>
+        <div>
+          <h2 className="font-serif text-title">
+            {film.name}
+          </h2>
+          <span className="mt-4 block text-lede text-muted-foreground">
+            {film.kind} made with {SITE.name}, {film.seconds} seconds.
+          </span>
+          <span className="mt-6 inline-block underline underline-offset-4 group-hover:decoration-2">Watch it</span>
+        </div>
+      </a>
+    </section>
   );
 }
 
@@ -73,66 +91,89 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
   const previous = FEATURES.at(at - 1)!;
   const next = FEATURES[(at + 1) % FEATURES.length];
   const film = FILMS.find((one) => one.slug === feature.film);
-  const link = "focus-ring flex min-h-11 items-center gap-2.5 rounded-md text-muted-foreground hover:text-foreground";
+  const { ground, mood } = LOOKS[feature.group];
 
   return (
     <>
       <JsonLd data={featureSchema(feature)} />
-      <SiteHeader />
-      <main className="gutter">
-        <div className="mx-auto max-w-5xl">
-          <div className="pt-[clamp(3rem,6vw,5rem)] pb-10 sm:pb-14">
-            <Link href={`/features#${feature.group}`} className={cn(link, "mb-6 w-fit text-sm")}>
-              <ArrowLeft aria-hidden className="size-4" /> All features
-            </Link>
-            <h1 className="max-w-[18ch] font-serif text-display">{feature.name}</h1>
-            <p className="mt-5 max-w-[52ch] text-lede text-muted-foreground">{feature.line}</p>
-          </div>
-
-          <PlayedFrame slug={feature.slug} />
-
-          <ul className="mt-14 grid gap-x-10 gap-y-6 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
-            {feature.points.map((point) => (
-              <li key={point} className="leading-7 text-pretty">
-                {point}
-              </li>
-            ))}
-          </ul>
-
-          {(feature.say || feature.note) && (
-            <div className="mt-14 grid gap-6 sm:mt-20">
-              {feature.say && <Say say={feature.say} />}
-              {feature.note && <p className="max-w-[66ch] text-sm leading-6 text-muted-foreground">{feature.note}</p>}
+      <SiteHeader mood={mood} />
+      <main>
+        <Reveal>
+          <section className="gutter pt-36 pb-[calc(min(24vw,19rem)+3.5rem)] sm:pt-44">
+            <div className="mx-auto flex max-w-7xl flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h1 data-title className="max-w-[13ch] font-serif text-display">
+                  {feature.name}
+                </h1>
+                <p data-rise className="mt-6 max-w-[44ch] text-lede text-muted-foreground">
+                  {feature.line}
+                </p>
+              </div>
+              <div data-pop className="shrink-0">
+                <Cue mood={mood} className="size-24 sm:size-36 lg:size-52" />
+              </div>
             </div>
-          )}
+          </section>
 
-          {film && (
-            <div className="mt-20 sm:mt-28">
-              <Made film={film} />
+          <section className={cn("relative flow-root", ground)}>
+            <div className="gutter relative">
+              <div data-rise className="mx-auto -mt-[min(24vw,19rem)] max-w-6xl">
+                <Frame playable slug={feature.slug} className="rounded-xl" />
+              </div>
+
+              <ul className="mx-auto grid max-w-7xl gap-14 py-24 sm:gap-24 sm:py-40">
+                {feature.points.map((point, i) => (
+                  <li
+                    key={point}
+                    className={cn("max-w-[24ch] text-[clamp(1.75rem,3.8vw,3.5rem)] leading-[1.12] font-medium tracking-[-0.03em]", i === 1 && "lg:ml-[22%]", i === 2 && "lg:ml-[44%]")}
+                  >
+                    <p data-lit>{point}</p>
+                  </li>
+                ))}
+              </ul>
+
+              {(feature.say || feature.note) && (
+                <div className="mx-auto grid max-w-7xl gap-10 pb-24 sm:pb-36">
+                  {feature.say && <Say say={feature.say} />}
+                  {feature.note && <p className="max-w-[60ch] text-lede">{feature.note}</p>}
+                </div>
+              )}
             </div>
-          )}
+          </section>
 
-          <nav aria-label="More features" className="mt-20 flex flex-wrap justify-between gap-x-10 gap-y-2 border-t pt-6 sm:mt-28">
-            <Link href={`/features/${previous.slug}`} className={link}>
-              <ArrowLeft aria-hidden className="size-4 shrink-0" />
-              <span>
-                <span className="sr-only">Previous: </span>
-                {previous.name}
-              </span>
-            </Link>
-            <Link href={`/features/${next.slug}`} className={link}>
-              <span>
-                <span className="sr-only">Next: </span>
-                {next.name}
-              </span>
-              <ArrowRight aria-hidden className="size-4 shrink-0" />
-            </Link>
+          {film && <Made film={film} />}
+
+          <nav aria-label="More features" className="gutter pt-24 sm:pt-36">
+            <div className="mx-auto max-w-7xl">
+              <Link href={`/features/${next.slug}`} prefetch className="group flex items-center justify-between gap-6 border-y py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:py-14">
+                <span className="font-serif text-title">
+                  <span className="sr-only">Next: </span>
+                  {next.name}
+                </span>
+                <ArrowRight aria-hidden className="size-10 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-3 motion-reduce:transition-none sm:size-16" />
+              </Link>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-4">
+                <Link href={`/features/${previous.slug}`} prefetch className="flex items-center gap-2.5 hover:underline hover:underline-offset-4">
+                  <ArrowLeft aria-hidden className="size-4 shrink-0" />
+                  <span>
+                    <span className="sr-only">Previous: </span>
+                    {previous.name}
+                  </span>
+                </Link>
+                <Link href={`/features#${feature.group}`} className="underline underline-offset-4 hover:decoration-2">
+                  All features
+                </Link>
+              </div>
+            </div>
           </nav>
 
-          <div className="flex justify-center pt-20 sm:pt-28">
-            <Command />
+          <div className="gutter py-24 sm:py-36">
+            <div data-rise className="mx-auto flex max-w-7xl flex-col items-start gap-8 sm:flex-row sm:items-center">
+              <Cue mood="ready" className="size-24" />
+              <Command />
+            </div>
           </div>
-        </div>
+        </Reveal>
       </main>
       <SiteFooter />
     </>
