@@ -1,19 +1,13 @@
-import { CopyButton } from "@/components/arc/copy-button/copy-button";
+import { CopyButton } from "@/components/copy-button";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** The command that starts everything, ready to copy. */
-export function Command({ size = "md", command = SITE.command, iconOnly, className }: { size?: "md" | "lg"; command?: string; iconOnly?: boolean; className?: string }) {
+/** The command that starts everything, in the app's own box: the words, and the one white action. */
+export function Command({ command = SITE.command, className }: { command?: string; className?: string }) {
   return (
-    <div
-      className={cn(
-        "inline-flex max-w-full items-center rounded-xl border bg-card font-mono text-foreground",
-        size === "lg" ? "gap-6 py-4 pr-4 pl-6 text-xl sm:text-3xl" : "gap-4 py-1.5 pr-1.5 pl-4 text-sm",
-        className,
-      )}
-    >
-      <code className="whitespace-nowrap">{command}</code>
-      <CopyButton value={command} label="Copy" iconOnly={iconOnly} />
+    <div className={cn("flex w-full max-w-md items-center justify-between gap-4 rounded-2xl bg-muted py-2.5 pr-2.5 pl-5", className)}>
+      <code className="min-w-0 truncate font-mono text-sm select-all sm:text-base">{command}</code>
+      <CopyButton value={command} of={command} />
     </div>
   );
 }

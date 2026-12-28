@@ -6,10 +6,9 @@ import { MousePointer2, Undo2 } from "lucide-react";
 import Image from "next/image";
 import { type KeyboardEvent, useRef, useState } from "react";
 import { Viewfinder } from "@/components/brand";
-import { Cue } from "@/components/cue/cue";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
-import { box, cqw, onAnyGround, Stage, Still, useLoop, Wave } from "./make-parts";
+import { box, cqw, Stage, Still, useLoop, Wave } from "./make-parts";
 import type { Demos } from "./types";
 
 gsap.registerPlugin(Draggable);
@@ -29,27 +28,22 @@ const SCRAPS = [
   { x: 64, y: 33, w: 10, turn: -9 },
 ];
 
-/** Cue lands on the button once and the mess becomes a film. One undo, and it is a mess again. */
+/** The button is pressed once and the mess becomes a film. One undo, and it is a mess again. */
 function EditItForMe() {
   const { root } = useLoop((tl) => {
     const messy = { x: (i: number) => cqw(TAKES[i].dx), y: (i: number) => cqw(TAKES[i].dy), rotation: (i: number) => TAKES[i].turn, scale: (i: number) => TAKES[i].size };
     const neat = { x: "0cqw", y: "0cqw", rotation: 0, scale: 1 };
 
-    tl.to("[data-cue]", { scaleY: 0.86, scaleX: 1.08, duration: 0.18 }, 0.7)
-      .to("[data-cue]", { y: "-8cqw", scaleY: 1.06, scaleX: 0.96, duration: 0.28, ease: "power2.out" }, 0.88)
-      .to("[data-cue]", { y: "1.6cqw", scaleY: 0.82, scaleX: 1.12, duration: 0.2, ease: "power2.in" }, 1.16)
-      .to("[data-button]", { y: "1.6cqw", duration: 0.05 }, 1.33)
-      .to("[data-button]", { y: "0cqw", duration: 0.5, ease: "back.out(3)" }, 1.42)
-      .to("[data-cue]", { y: "0cqw", scaleY: 1, scaleX: 1, duration: 0.5, ease: "back.out(3)" }, 1.42)
-      .fromTo("[data-ring]", { scale: 0.1, opacity: 1 }, { scale: 1, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 1.36)
-      .fromTo("[data-take]", messy, { ...neat, duration: 0.8, ease: "back.out(1.3)", stagger: { each: 0.07, from: "center" } }, 1.45)
+    tl.to("[data-button]", { scale: 0.97, duration: 0.12 }, 1.1)
+      .to("[data-button]", { scale: 1, duration: 0.2 }, 1.22)
+      .fromTo("[data-take]", messy, { ...neat, duration: 0.8, ease: "power3.out", stagger: { each: 0.07, from: "center" } }, 1.45)
       .fromTo("[data-scrap]", { y: "0cqw", rotation: (i) => SCRAPS[i].turn, opacity: 1 }, { y: "45cqw", rotation: "+=120", opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.05 }, 1.4)
-      .fromTo("[data-bar]", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.012 }, 2)
+      .fromTo("[data-bar]", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.012 }, 2)
       .fromTo("[data-extra]", { scaleX: 0 }, { scaleX: 1, duration: 0.4, stagger: 0.09 }, 2.2)
       .fromTo("[data-head]", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.9)
       .fromTo("[data-head]", { x: "0cqw" }, { x: "88cqw", duration: 2, ease: "none" }, 2.9)
       .to("[data-head]", { opacity: 0, duration: 0.15 }, 4.9)
-      .to("[data-undo]", { rotation: -360, duration: 0.7, ease: "back.inOut(1.4)" }, 5.2)
+      .to("[data-undo]", { rotation: -360, duration: 0.7, ease: "power3.inOut" }, 5.2)
       .to("[data-extra]", { scaleX: 0, duration: 0.3, stagger: 0.03 }, 5.5)
       .to("[data-bar]", { scaleY: 0, duration: 0.3 }, 5.5)
       .to("[data-take]", { ...messy, duration: 0.7, ease: "power3.inOut", stagger: 0.03 }, 5.6)
@@ -72,14 +66,12 @@ function EditItForMe() {
         <span key={i} data-extra style={box(6 + all.slice(0, i).reduce((a, b) => a + b + 1, 0), 26.8, w, 2)} className="origin-left rounded-full bg-foreground/35" />
       ))}
       <Wave n={56} seed={4} style={box(6, 30.5, 88, 6.5)} />
-      <div data-head style={box(6, 5.5, 0.6, 33)} className="rounded-full bg-foreground opacity-0" />
+      <div data-head style={box(6, 5.5, 0.6, 33)} className="rounded-full bg-flare opacity-0" />
 
-      <span data-ring style={{ ...box(-10, -5, 120, 120), borderWidth: cqw(1.6) }} className="rounded-full border-primary opacity-0" />
-      <span data-button style={box(36, 54, 28, 4.6)} className="rounded-full bg-foreground" />
-      <div data-cue style={{ ...box(41.6, 41, 16, 16), ...onAnyGround, transformOrigin: "50% 80%" }}>
-        <Cue mood="rolling" brackets={false} className="size-full" />
-      </div>
-      <Undo2 data-undo style={box(68, 53, 5.5, 5.5)} className="text-muted-foreground" />
+      <span data-button style={box(35, 46, 30, 9)} className="flex items-center justify-center rounded-[1.8cqw] bg-paper text-[3.4cqw] leading-none font-medium text-ink">
+        Edit it for me
+      </span>
+      <Undo2 data-undo style={box(68, 47.8, 5.5, 5.5)} className="text-muted-foreground" />
     </Stage>
   );
 }
@@ -260,13 +252,10 @@ function Timeline() {
   return (
     <Stage ref={root} label="A small timeline to try. Drag a clip or its edge, or use the arrow keys." onFocus={take}>
       <div aria-hidden style={box(24, 4.5, 52, 29.25)} className="overflow-hidden rounded-[1.4cqw] bg-secondary ring-1 ring-foreground/15">
-        <div style={{ ...box(18.5, 7, 15, 15), ...onAnyGround }}>
-          <Cue mood="asleep" className="size-full" />
-        </div>
         {CLIPS.filter((c) => c.lane === "film").map(({ id }) => (
           <Still key={id} slug={id} className={cn(film !== id && "opacity-0")} />
         ))}
-        <p style={box(3, 19.5)} className={cn("rounded-[1cqw] bg-ink px-[1.6cqw] pb-[0.8cqw] font-serif text-[6cqw] leading-[1.1] text-paper italic", !under("title") && "opacity-0")}>
+        <p style={box(3, 19.5)} className={cn("rounded-[1cqw] bg-ink px-[1.6cqw] pb-[0.8cqw] font-serif text-[6cqw] leading-[1.1] text-paper", !under("title") && "opacity-0")}>
           Hello
         </p>
       </div>
@@ -276,7 +265,7 @@ function Timeline() {
         {clips.map((clip) => (
           <Block key={clip.id} clip={clip} onChange={set} />
         ))}
-        <div aria-hidden data-head style={{ ...box(-0.3, -1.4, 0.6, 23), transform: `translateX(${(10 / SPAN) * 88}cqw)` }} className="pointer-events-none rounded-full bg-foreground ring-[0.3cqw] ring-background" />
+        <div aria-hidden data-head style={{ ...box(-0.3, -1.4, 0.6, 23), transform: `translateX(${(10 / SPAN) * 88}cqw)` }} className="pointer-events-none rounded-full bg-flare ring-[0.3cqw] ring-background" />
         <div aria-hidden data-hand style={box((15 / SPAN) * 88 - 1, 14, 5, 5)} className="pointer-events-none opacity-0">
           <MousePointer2 className={cn("size-full fill-foreground stroke-background", mine && "invisible")} />
         </div>
@@ -320,7 +309,7 @@ function Block({ clip, onChange }: { clip: Clip; onChange: (id: string, part: Pa
       <div className="relative size-full">
         <div {...control("clip")} className={cn("absolute inset-0 touch-pan-y overflow-hidden rounded-[1cqw] outline-none focus-visible:ring-3 focus-visible:ring-ring", title ? "bg-primary" : "bg-foreground")}>
           {title ? (
-            <span className="absolute top-1/2 left-[5cqw] -translate-y-1/2 font-serif text-[4.4cqw] leading-none text-primary-foreground italic">Hello</span>
+            <span className="absolute top-1/2 left-[5cqw] -translate-y-1/2 font-serif text-[4.4cqw] leading-none text-primary-foreground">Hello</span>
           ) : (
             <Still slug={id} className="pointer-events-none" />
           )}
@@ -350,14 +339,14 @@ function CaptionsTitlesZooms() {
     const when = (x: number) => 1.5 + ((x - 6) / 88) * 4.4;
     const [title, zoom, caption] = BLOCKS.map(({ x }) => when(x));
     tl.set("[data-shot]", { scale: 1 }, 0)
-      .fromTo("[data-block]", { y: "-56cqw", rotation: (i) => [-14, 10, -8][i] }, { y: "0cqw", rotation: 0, duration: 0.75, ease: "bounce.out", stagger: 0.2 }, 0.1)
+      .fromTo("[data-block]", { y: "-56cqw", rotation: (i) => [-14, 10, -8][i] }, { y: "0cqw", rotation: 0, duration: 0.75, ease: "power3.out", stagger: 0.2 }, 0.1)
       .fromTo("[data-head]", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.35)
       .fromTo("[data-head]", { x: "0cqw" }, { x: "88cqw", duration: 4.4, ease: "none" }, 1.5)
-      .fromTo("[data-letter]", { yPercent: 120, rotation: 12 }, { yPercent: 0, rotation: 0, duration: 0.6, stagger: 0.06, ease: "back.out(1.8)" }, title)
+      .fromTo("[data-letter]", { yPercent: 120, rotation: 12 }, { yPercent: 0, rotation: 0, duration: 0.6, stagger: 0.06, ease: "power3.out" }, title)
       .fromTo("[data-target]", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.6 }, zoom)
       .to("[data-shot]", { scale: 1.75, duration: 1.3, ease: "power3.inOut" }, zoom + 0.35)
       .to("[data-target]", { scale: 1.5, duration: 1.3, ease: "power3.inOut" }, zoom + 0.35)
-      .fromTo("[data-word]", { opacity: 0, y: "1.6cqw", scale: 0.8 }, { opacity: 1, y: "0cqw", scale: 1, duration: 0.35, stagger: 0.2, ease: "back.out(2.5)" }, caption);
+      .fromTo("[data-word]", { opacity: 0, y: "1.6cqw", scale: 0.8 }, { opacity: 1, y: "0cqw", scale: 1, duration: 0.35, stagger: 0.2, ease: "power3.out" }, caption);
     BLOCKS.forEach(({ x }, i) => tl.to(`[data-block="${i}"]`, { scaleY: 1.35, duration: 0.14, repeat: 1, yoyo: true, ease: "sine.out" }, when(x)));
     tl.to("[data-word], [data-letter], [data-target], [data-head], [data-block]", { opacity: 0, duration: 0.35, ease: "none" }, 6.7).to("[data-shot]", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 6.7);
   });
@@ -371,7 +360,7 @@ function CaptionsTitlesZooms() {
         <div data-target style={{ ...box(37, 14, 16, 10), transform: "scale(1.5)" }}>
           <Viewfinder className="text-paper [--corner:3.4cqw]" />
         </div>
-        <p style={box(4, 1.5)} className="flex overflow-hidden pr-[1cqw] pb-[1cqw] font-serif text-[11cqw] leading-[1.05] tracking-[-0.03em] italic">
+        <p style={box(4, 1.5)} className="flex overflow-hidden pr-[1cqw] pb-[1cqw] font-serif text-[11cqw] leading-[1.05] tracking-[-0.03em]">
           {[..."Dusk"].map((letter) => (
             <span key={letter} data-letter className="inline-block">
               {letter}
@@ -380,7 +369,7 @@ function CaptionsTitlesZooms() {
         </p>
         <p style={{ ...box(0, 0), left: "auto", top: "auto", right: "3cqw", bottom: "2.5cqw" }} className="flex gap-[1cqw] rounded-[1cqw] text-[5cqw] leading-none font-semibold tracking-[-0.02em]">
           {CAPTION.map((word, i) => (
-            <span key={word} data-word className={cn("inline-block rounded-[0.8cqw] px-[1cqw] pt-[0.6cqw] pb-[1.1cqw]", i === CAPTION.length - 1 ? "bg-flare text-ink" : "bg-ink")}>
+            <span key={word} data-word className={cn("inline-block rounded-[0.8cqw] px-[1cqw] pt-[0.6cqw] pb-[1.1cqw]", i === CAPTION.length - 1 ? "bg-paper text-ink" : "bg-ink")}>
               {word}
             </span>
           ))}
@@ -389,7 +378,7 @@ function CaptionsTitlesZooms() {
       {BLOCKS.map(({ x, y, w, className }, i) => (
         <span key={x} data-block={i} style={box(x, y, w, 3)} className={cn("rounded-[0.8cqw]", className)} />
       ))}
-      <div data-head style={box(6, 45, 0.6, 13.5)} className="rounded-full bg-foreground opacity-0" />
+      <div data-head style={box(6, 45, 0.6, 13.5)} className="rounded-full bg-flare opacity-0" />
     </Stage>
   );
 }
@@ -404,15 +393,15 @@ const SPOKEN = ["starting", "a", "photo-sharing", "company"];
 /** The video climbs out of a post, unrolls into footage, and its sound and words come out after it. */
 function VideoFromAPost() {
   const { root } = useLoop((tl) => {
-    tl.fromTo("[data-post]", { y: "62cqw", rotation: 6 }, { y: "0cqw", rotation: -5, duration: 0.8, ease: "back.out(1.2)" }, 0)
+    tl.fromTo("[data-post]", { y: "62cqw", rotation: 6 }, { y: "0cqw", rotation: -5, duration: 0.8, ease: "power3.out" }, 0)
       .fromTo("[data-frame]", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.85)
       .fromTo("[data-inside]", { opacity: 1 }, { opacity: 0, duration: 0.01 }, 0.87)
       .fromTo("[data-frame]", { x: (i) => cqw(-30.3 - i * 23), y: "13.5cqw", rotation: -5, scale: 1.23 }, { x: (i) => cqw(-12 - i * 23), y: "4cqw", rotation: 7, scale: 1.35, duration: 0.55, ease: "power2.out" }, 1)
-      .fromTo("[data-play]", { scale: 1 }, { scale: 0, duration: 0.3, ease: "back.in(2)" }, 1)
-      .to("[data-frame]", { x: "0cqw", duration: 0.9, ease: "back.out(1.1)" }, 1.6)
+      .fromTo("[data-play]", { scale: 1 }, { scale: 0, duration: 0.3, ease: "power3.in" }, 1)
+      .to("[data-frame]", { x: "0cqw", duration: 0.9, ease: "power3.out" }, 1.6)
       .to("[data-frame]", { y: "0cqw", rotation: 0, scale: 1, duration: 0.6, stagger: 0.08 }, 1.6)
-      .fromTo("[data-bar]", { scaleY: 0 }, { scaleY: 1, duration: 0.5, stagger: 0.02, ease: "back.out(2.5)" }, 2.2)
-      .fromTo("[data-word]", { opacity: 0, y: "-6cqw" }, { opacity: 1, y: "0cqw", duration: 0.45, stagger: 0.28, ease: "back.out(1.8)" }, 2.9)
+      .fromTo("[data-bar]", { scaleY: 0 }, { scaleY: 1, duration: 0.5, stagger: 0.02, ease: "power3.out" }, 2.2)
+      .fromTo("[data-word]", { opacity: 0, y: "-6cqw" }, { opacity: 1, y: "0cqw", duration: 0.45, stagger: 0.28, ease: "power3.out" }, 2.9)
       .to("[data-bar]", { scaleY: 0.45, duration: 0.22, stagger: { each: 0.03, repeat: 1, yoyo: true }, ease: "sine.inOut" }, 3.4)
       .to("[data-post]", { rotation: -3, duration: 0.7, ease: "sine.inOut", repeat: 1, yoyo: true }, 3.2)
       .to("[data-frame], [data-bar], [data-word]", { opacity: 0, duration: 0.35, ease: "none" }, 6)

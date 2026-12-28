@@ -2,8 +2,10 @@
 
 import { KeyRound } from "lucide-react";
 import type { ReactNode } from "react";
-import { Cue } from "@/components/cue/cue";
+import { Mark } from "@/components/app/parts";
+import { AGENTS } from "@/lib/agents";
 import { still } from "@/lib/films";
+import { today } from "@/lib/release";
 import { cn } from "@/lib/utils";
 import { at, Bars, type Build, cqw, Stage, Still } from "./finish-parts";
 import type { Demos } from "./types";
@@ -15,7 +17,7 @@ const angle = (i: number) => (i - 2) * STEP;
 const fanning: Build = (tl) => {
   const pick = (i: number, last: number, t: number) =>
     tl
-      .to("[data-wheel]", { rotation: -angle(i), duration: 0.45, ease: "back.out(1.6)" }, t)
+      .to("[data-wheel]", { rotation: -angle(i), duration: 0.45, ease: "power3.out" }, t)
       .to(`[data-pill="${last}"]`, { opacity: 0, duration: 0.15 }, t)
       .to(`[data-pill="${i}"]`, { opacity: 1, duration: 0.15 }, t + 0.1);
 
@@ -26,15 +28,15 @@ const fanning: Build = (tl) => {
     .set("[data-caret]", { opacity: 0 }, 0.35)
     .set("[data-caret]", { opacity: 1 }, 0.6)
     .set("[data-caret]", { opacity: 0 }, 0.9)
-    .to("[data-slash]", { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)" }, 0.9)
+    .to("[data-slash]", { scale: 1, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.9)
     .to("[data-command]", { opacity: 1, duration: 0.2 }, 1.3)
-    .to("[data-command]", { rotation: angle, duration: 0.8, ease: "back.out(1.7)" }, 1.3)
+    .to("[data-command]", { rotation: angle, duration: 0.8, ease: "power3.out" }, 1.3)
     .to('[data-pill="2"]', { opacity: 1, duration: 0.15 }, 2.1);
   pick(3, 2, 2.8);
   pick(4, 3, 3.4);
   pick(1, 4, 4.1);
   tl.to('[data-command]:not([data-command="1"])', { opacity: 0, duration: 0.25 }, 5)
-    .to('[data-command="1"]', { x: cqw(4), duration: 0.35, ease: "back.out(3)" }, 5)
+    .to('[data-command="1"]', { x: cqw(4), duration: 0.35, ease: "power3.out" }, 5)
     .to("[data-command], [data-slash]", { opacity: 0, duration: 0.3 }, 6.3)
     .set("[data-wheel]", { rotation: 0 }, 6.7);
 };
@@ -96,9 +98,9 @@ const staying: Build = (tl, root) => {
     });
     // they reach the wall, and it holds
     tl.to("[data-home]", { scaleX: 1.025, scaleY: 1.02, duration: 0.08, ease: "power2.out" }, t + 0.78)
-      .to("[data-home]", { scaleX: 1, scaleY: 1, duration: 0.6, ease: "elastic.out(1, 0.35)" }, t + 0.86);
+      .to("[data-home]", { scaleX: 1, scaleY: 1, duration: 0.6, ease: "power3.out" }, t + 0.86);
   }
-  tl.to("[data-middle]", { rotation: 360, duration: 0.9, ease: "back.inOut(1.4)" }, 4.9);
+  tl.to("[data-middle]", { rotation: 360, duration: 0.9, ease: "power3.inOut" }, 4.9);
 };
 
 /** Film, sound, words and key go round and round, and never leave the computer. */
@@ -118,66 +120,32 @@ function YourAccount() {
           {thing}
         </div>
       ))}
-      <div data-middle className="ground-ink absolute flex items-center justify-center rounded-full" style={at(50, 27.8, 20)}>
-        <Cue mood="rolling" brackets={false} className="size-[17cqw]" />
+      <div data-middle className="bg-background absolute flex items-center justify-center rounded-full" style={at(50, 27.8, 20)}>
+        <Mark className="size-[15cqw]" />
       </div>
     </Stage>
   );
 }
 
-/** Eight workers, and what each leaves on its piece of the film. */
-const WORKERS: { shape: ReactNode; leaves: ReactNode }[] = [
-  { shape: <circle cx="12" cy="12" r="11" />, leaves: <span className="grid size-3/5 grid-cols-2 gap-[0.8cqw] *:rounded-[0.4cqw] *:border-2 *:border-paper"><i /><i /><i /><i /></span> },
-  { shape: <path d="M12 0 24 12 12 24 0 12Z" />, leaves: <Still src="/twilight.webp" /> },
-  { shape: <path d="M3 1 23 12 3 23Z" />, leaves: <Still src={still("skydive")} /> },
-  { shape: <path d="M0 18a12 12 0 0 1 24 0Z" />, leaves: <Still src={still("deepline")} className="object-top" /> },
-  { shape: <path d="M2 2h20v20H2Z" />, leaves: <Bars levels={[30, 65, 100, 55, 80, 25]} className="h-3/5 w-3/5 text-flare" /> },
-  { shape: <path d="M8 0h8v8h8v8h-8v8H8v-8H0V8h8Z" />, leaves: <span className="font-serif text-[6cqw] leading-none italic">Aa</span> },
-  { shape: <path d="M12 0 24 9 19 24H5L0 9Z" />, leaves: <span className="grid size-full grid-cols-3"><i className="bg-flare" /><i className="bg-paper" /><i className="bg-ink" /></span> },
-  { shape: <path d="M0 5h24v14H0Z" />, leaves: <Still src={still("homy")} /> },
-];
-const place = (i: number) => 9.6 + i * 11.54;
-/** Odd ones work from below. */
-const side = (i: number) => (i % 2 ? -1 : 1);
+const CREW = today(AGENTS);
 
-const working: Build = (tl) => {
-  tl.set("[data-leaves]", { opacity: 0, scale: 0.4 }, 0).set("[data-head]", { x: cqw(0), opacity: 0 }, 0);
-  // not in order: they work at the same time
-  [2, 0, 6, 4, 1, 7, 5, 3].forEach((i, turn) => {
-    const t = 0.3 + turn * 0.34;
-    const worker = `[data-worker="${i}"]`;
-    tl.to(worker, { y: cqw(side(i) * -2), duration: 0.2, ease: "power2.out" }, t)
-      .to(worker, { y: cqw(side(i) * 4), duration: 0.14, ease: "power3.in" }, t + 0.2)
-      .to(`[data-leaves="${i}"]`, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t + 0.34)
-      .to(worker, { y: cqw(0), duration: 0.5, ease: "back.out(2)" }, t + 0.36)
-      // and each turns as the finished film plays past
-      .to(worker, { rotation: 360, duration: 0.7, ease: "back.out(1.4)" }, 3.9 + i * 0.2);
-  });
-  tl.to("[data-head]", { opacity: 1, duration: 0.15 }, 3.7)
-    .to("[data-head]", { x: cqw(91), duration: 1.9, ease: "none" }, 3.75)
-    .to("[data-head]", { opacity: 0, duration: 0.2 }, 5.65)
-    .to("[data-leaves]", { opacity: 0, scale: 0.4, duration: 0.35, stagger: 0.04 }, 6.4)
-    .to({}, { duration: 0.2 });
+const calling: Build = (tl) => {
+  tl.set("[data-agent]", { opacity: 0.45 }, 0);
+  CREW.forEach((_, i) => tl.to(`[data-agent="${i}"]`, { opacity: 1, duration: 0.2 }, 0.3 + i * 0.5).to(`[data-agent="${i}"]`, { opacity: 0.45, duration: 0.4 }, 0.9 + i * 0.5));
 };
 
-/** Eight shapes come down on one strip of film, and each leaves its part. */
+/** The crew by name, each with the command that calls it. */
 function AnyAgent() {
   return (
-    <Stage build={working}>
-      <div className="ground-ink absolute rounded-[2cqw] border" style={at(50, 31.25, 94, 22)} />
-      {WORKERS.map(({ shape, leaves }, i) => (
-        <div key={i}>
-          <div className="absolute overflow-hidden rounded-[1cqw] bg-paper/15 text-paper" style={at(place(i), 31.25, 10.6, 17)}>
-            <div data-leaves={i} className="absolute inset-0 flex items-center justify-center">
-              {leaves}
-            </div>
+    <Stage build={calling}>
+      <div className="absolute inset-x-[7cqw] inset-y-[5cqw] flex flex-col justify-between">
+        {CREW.map(({ name, skill }, i) => (
+          <div key={skill} data-agent={i} className="flex items-baseline justify-between leading-none">
+            <span className="font-serif text-[4.4cqw]">{name}</span>
+            <span className="font-mono text-[2.8cqw] text-muted-foreground">/{skill}</span>
           </div>
-          <svg data-worker={i} viewBox="0 0 24 24" className={cn("absolute", i % 3 ? "fill-foreground" : "fill-primary")} style={at(place(i), 31.25 - side(i) * 21, 9)}>
-            {shape}
-          </svg>
-        </div>
-      ))}
-      <div data-head className="absolute rounded-full bg-flare opacity-0" style={at(4.5, 31.25, 0.9, 26)} />
+        ))}
+      </div>
     </Stage>
   );
 }

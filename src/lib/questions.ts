@@ -1,10 +1,11 @@
+import { RELEASED } from "./release";
 import { SITE } from "./site";
 
 /** Asked on the page, and given to search engines and AI answers word for word. */
 export const QUESTIONS = [
   {
     ask: "What is LaunchXd?",
-    tell: "LaunchXd is an open-source, agentic AI video editor. You describe a launch trailer or drop in your own video, and eight AI agents do the editing, motion graphics, captions and sound design on your computer. Then you click anything in the film and say what should change. It runs on the Claude subscription you already have.",
+    tell: `LaunchXd is an open-source, agentic AI video editor. You describe a launch trailer or drop in your own video, and ${RELEASED ? "eleven" : "eight"} AI agents do the editing, motion graphics, captions and sound design on your computer. Then you click anything in the film and say what should change. It runs on the Claude subscription you already have.`,
   },
   {
     ask: "Does it really run on my Claude subscription?",

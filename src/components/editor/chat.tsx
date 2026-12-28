@@ -2,12 +2,13 @@ import { Check, Clock, Link, Type, Undo2, X } from "lucide-react";
 import { memo } from "react";
 import { cn } from "@/lib/utils";
 import { BRIEF, POST, REST, RESTYLE, type Moment, type Phase } from "./moment";
-import { clock, Composer, Press, Shimmer } from "./parts";
+import { Press } from "@/components/app/parts";
+import { clock, Composer, Shimmer } from "./parts";
 
 /** Opens to its own height, so what is above it slides up. */
 function Grow({ open, children }: { open: boolean; children: React.ReactNode }) {
   return (
-    <div className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out", open ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0")}>
+    <div className={cn("grid transition-[grid-template-rows,opacity] duration-(--motion-fold) ease-(--ease)", open ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0")}>
       <div className="min-h-0 overflow-hidden">{children}</div>
     </div>
   );
@@ -90,7 +91,7 @@ export const Chat = memo(function Chat({ draft, link, brief, restyle, picked, sw
       <div className="shrink-0 px-3 pt-2 pb-3">
         <div className="mb-1.5 flex h-6 items-center gap-2 px-1 text-xs text-muted-foreground">
           {picked && (
-            <span data-surface="control" className="flex h-6 items-center gap-1.5 rounded-md px-2.5 text-[11px] font-medium text-foreground">
+            <span className="flex h-6 items-center gap-1.5 rounded-md bg-fill px-2.5 text-[11px] font-medium text-foreground">
               <Type className="size-3" /> Words <X className="size-3 opacity-60" />
             </span>
           )}

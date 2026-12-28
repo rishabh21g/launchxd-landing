@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, type ReactNode, useRef } from "react";
+import { type CSSProperties, type ReactNode, useContext, useRef } from "react";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
+import { Playing } from "../playing";
 
 /** Adds a demo's moves to its loop. Defined outside the component, so it never changes. */
 export type Build = (tl: gsap.core.Timeline, root: HTMLElement) => void;
@@ -14,10 +15,11 @@ export type Build = (tl: gsap.core.Timeline, root: HTMLElement) => void;
  */
 export function Stage({ build, playable, children }: { build: Build; playable?: boolean; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+  const playing = useContext(Playing);
   useGSAP(
     () => {
       const el = root.current;
-      if (!el) return;
+      if (!el || !playing) return;
       gsap.matchMedia(el).add(MOTION, () => {
         const tl = gsap.timeline({ repeat: -1, paused: true });
         build(tl, el);
@@ -29,7 +31,7 @@ export function Stage({ build, playable, children }: { build: Build; playable?: 
         return () => seen.disconnect();
       });
     },
-    { scope: root },
+    { dependencies: [playing], scope: root, revertOnUpdate: true },
   );
   return (
     <div ref={root} aria-hidden={playable ? undefined : true} className={cn("@container absolute inset-0 overflow-hidden text-foreground", !playable && "pointer-events-none select-none")}>

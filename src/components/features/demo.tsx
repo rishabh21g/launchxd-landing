@@ -7,9 +7,10 @@ import { finish } from "./demos/finish";
 import { make } from "./demos/make";
 import { picture } from "./demos/picture";
 import { run } from "./demos/run";
+import { soon } from "./demos/coming";
 import type { Demos } from "./demos/types";
 
-const DEMOS: Demos = { ...make, ...edit, ...change, ...finish, ...run, ...brand, ...picture };
+const DEMOS: Demos = { ...make, ...edit, ...change, ...finish, ...run, ...brand, ...picture, ...soon };
 
 /** The moving picture of a feature. It fills its parent, which sets the size. */
 export function Demo({ slug }: { slug: string }) {

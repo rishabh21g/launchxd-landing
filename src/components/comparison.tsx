@@ -5,14 +5,14 @@ import { cn } from "@/lib/utils";
 
 export function CompareTable({ comparison: { name, products, rows } }: { comparison: Data }) {
   return (
-    <Table aria-label={`LaunchXd and other ${name.toLowerCase()}`} className={cn("table-fixed sm:text-base", products.length > 4 ? "min-w-5xl" : "min-w-3xl")}>
+    <Table aria-label={`LaunchXd and other ${name.toLowerCase()}`} className={cn("table-fixed", products.length > 4 ? "min-w-5xl" : "min-w-3xl")}>
       <TableHeader>
         <TableRow>
           <TableHead className="w-28 sm:w-44">
             <span className="sr-only">Compared on</span>
           </TableHead>
           {products.map((product, i) => (
-            <TableHead key={product.name} scope="col" className={cn("h-16 px-4 text-lg leading-tight whitespace-normal sm:text-xl", i === 0 && "rounded-t-xl bg-flare text-ink")}>
+            <TableHead key={product.name} scope="col" className={cn("h-14 px-4 text-base leading-tight whitespace-normal", i === 0 && "rounded-t-xl bg-fill")}>
               {product.name}
             </TableHead>
           ))}
@@ -25,7 +25,7 @@ export function CompareTable({ comparison: { name, products, rows } }: { compari
               {about}
             </TableHead>
             {cells.map((cell, i) => (
-              <TableCell key={products[i].name} className={cn("px-4 py-4 align-top whitespace-normal", i === 0 ? "bg-flare/10 font-medium" : "text-muted-foreground")}>
+              <TableCell key={products[i].name} className={cn("px-4 py-4 align-top whitespace-normal", i === 0 ? "bg-fill font-medium" : "text-muted-foreground")}>
                 {cell}
               </TableCell>
             ))}
@@ -42,7 +42,7 @@ export function Comparison() {
     <Tabs defaultValue={COMPARISONS[0].id} className="gap-8">
       <TabsList>
         {COMPARISONS.map(({ id, name }) => (
-          <TabsTrigger key={id} value={id} className="px-2 sm:px-4">
+          <TabsTrigger key={id} value={id} className="max-sm:px-2.5">
             {name}
           </TabsTrigger>
         ))}

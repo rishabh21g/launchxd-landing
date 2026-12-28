@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, type ReactNode, type Ref, useRef } from "react";
+import { type CSSProperties, type ReactNode, type Ref, useContext, useRef } from "react";
 import { still } from "@/lib/films";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
+import { Playing } from "../playing";
 
 /** A place on the stage, which is 100 wide and 62.5 high, in cqw. */
 export const box = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
@@ -17,19 +18,18 @@ export const box = (left: number, top: number, width?: number, height?: number):
 
 export const cqw = (n: number) => `${n}cqw`;
 
-/** Cue and the brackets in the ground's own strong colour, so that they also show on flare. */
-export const onAnyGround = { "--flare": "var(--primary)", "--ink": "var(--primary-foreground)" } as CSSProperties;
-
 /** Bar heights of a sound, in percent. */
 export const wave = (n: number, seed = 0) => Array.from({ length: n }, (_, i) => Math.round(24 + 70 * Math.abs(Math.sin(seed * 2.1 + i * 1.7) * Math.cos(i * 0.55 + seed))));
 
-/** Builds one looping timeline that plays only on screen. Without motion nothing is built, so the markup is the resting frame. */
+/** Builds one looping timeline that plays only on screen, while it is `Playing`. Without motion nothing is built, so the markup is the resting frame. */
 export function useLoop(build: (tl: gsap.core.Timeline, stage: HTMLElement) => void) {
   const root = useRef<HTMLDivElement>(null);
   const loop = useRef<gsap.core.Timeline>(null);
+  const playing = useContext(Playing);
 
   useGSAP(
     () => {
+      if (!playing) return;
       const media = gsap.matchMedia();
       media.add(MOTION, () => {
         const stage = root.current;
@@ -45,7 +45,7 @@ export function useLoop(build: (tl: gsap.core.Timeline, stage: HTMLElement) => v
         };
       });
     },
-    { scope: root },
+    { dependencies: [playing], scope: root, revertOnUpdate: true },
   );
 
   /** Ends the loop where it is, for good: someone has taken over. */

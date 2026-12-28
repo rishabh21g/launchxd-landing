@@ -1,94 +1,135 @@
-import { FastForward, Keyboard, PanelLeft, PanelRight, Pause, Play, Plus, Rewind, Upload, Volume2 } from "lucide-react";
-import Image from "next/image";
-import { memo } from "react";
+import { ArrowLeft, ChevronDown, FastForward, Film, MousePointer2, PanelLeft, PanelRight, Pause, Play, Plus, Proportions, Rewind, Timer, Type, Upload, Volume2 } from "lucide-react";
+import { memo, type ReactNode } from "react";
+import { Fit } from "@/components/app/fit";
+import { Choices, Mark, Press } from "@/components/app/parts";
 import { cn } from "@/lib/utils";
 import { Chat } from "./chat";
-import styles from "./editor.module.css";
 import { FRAMES, type Moment } from "./moment";
-import { Choice, clock, Press } from "./parts";
+import { clock } from "./parts";
 import { Viewer } from "./viewer";
 
-const TopBar = memo(function TopBar() {
+export const PANEL = "min-w-0 overflow-hidden rounded-xl border bg-elevated";
+
+/** The bar over an open film: the way back to the projects, its name, and Export. */
+export const TopBar = memo(function TopBar({ name }: { name: string }) {
   return (
     <div className="flex h-9 shrink-0 items-center gap-2 px-1 text-sm">
-      <Press icon>
+      <Press className="px-2">
+        <ArrowLeft /> Projects
+      </Press>
+      <Press icon className="max-@3xl:hidden">
         <PanelLeft />
       </Press>
-      <Image src="/brand/mark-dark.svg" alt="" width={20} height={20} className="ml-1 size-5" />
-      <span className="text-[15px] font-semibold tracking-[-0.03em]">demo</span>
-      <Press>
+      <Mark className="ml-1 size-5 max-@3xl:hidden" />
+      <span className="truncate text-[15px] font-semibold tracking-[-0.03em]">{name}</span>
+      <Press className="max-@3xl:hidden">
         <Plus /> New
       </Press>
-      <span className="ml-auto flex shrink-0 items-center gap-2">
-        <i className="size-1.5 rounded-full bg-[#34d399]" />
-        <Choice>Claude Code</Choice>
-      </span>
-      <Press icon>
-        <Keyboard />
+      <Press className="ml-auto max-@3xl:hidden">
+        Claude Code <ChevronDown />
       </Press>
-      <Press surface="fill">
+      <Press face="white" className="max-@3xl:ml-auto">
         <Upload /> Export
       </Press>
-      <Press icon>
+      <Press icon className="max-@3xl:hidden">
         <PanelRight />
       </Press>
     </div>
   );
 });
 
-function Transport({ frame, playing }: Pick<Moment, "frame" | "playing">) {
-  const share = `${(frame / (FRAMES - 1)) * 100}%`;
+/** The buttons under the film. `rail` takes the place of the line when a timeline shows the time. */
+export function Transport({ frame, playing, total = FRAMES, rail = true }: { frame: number; playing: boolean; total?: number; rail?: boolean }) {
+  const share = `${(frame / (total - 1)) * 100}%`;
   return (
     <div className="flex h-14 shrink-0 items-center gap-1 border-t px-3">
-      <Press icon className="size-9">
+      <Press icon>
         <Rewind />
       </Press>
-      <Press icon surface="control" className="size-9 [&_svg]:fill-current">
+      <Press icon face="fill" className="size-9 [&_svg]:fill-current">
         {playing ? <Pause /> : <Play />}
       </Press>
-      <Press icon className="size-9">
+      <Press icon>
         <FastForward />
       </Press>
       <span className="w-20 shrink-0 pl-2 font-mono text-xs tabular-nums">{clock(frame)}</span>
       <span className="relative flex h-5 min-w-0 flex-1 items-center">
-        <span data-surface="well" className="relative h-2 w-full rounded-full">
-          <span className="absolute inset-y-0 left-0 rounded-full bg-flare" style={{ width: share }} />
-        </span>
-        <span className="absolute size-5 -translate-x-1/2 rounded-full border-2 border-background bg-foreground shadow-[0_1px_4px_rgba(0,0,0,0.35)]" style={{ left: share }} />
+        {rail && (
+          <>
+            <span className="h-1 w-full overflow-hidden rounded-full bg-fill-strong">
+              <span className="block h-full bg-flare" style={{ width: share }} />
+            </span>
+            <span className="absolute size-3 -translate-x-1/2 rounded-full bg-foreground" style={{ left: share }} />
+          </>
+        )}
       </span>
-      <span className="min-w-24 shrink-0 px-3 text-right font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums max-sm:hidden">
-        {Math.round(frame)} / {FRAMES - 1} f
+      <span className="shrink-0 px-3 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums max-@3xl:hidden">
+        {Math.round(frame)} / {total - 1} f
       </span>
-      <Press icon className="size-9 max-sm:hidden">
+      <Press icon className="max-@3xl:hidden">
         <Volume2 />
       </Press>
     </div>
   );
 }
 
-/** The size the editor is laid out at, and the part of it that fills the frame. A phone shows one of its two panels at a time. */
-export const DESIGN = { wide: { width: 1440, height: 810 }, small: { width: 372, height: 360 } };
-
-/** LaunchXd's editor, drawn with its own markup and tokens. It only shows a moment; nothing in it can be used. */
-export function Editor({ now, className }: { now: Moment; className?: string }) {
+/** What is known of the film, or of the thing that is picked in it. */
+function Side({ picked }: { picked: boolean }) {
   return (
-    <div aria-hidden inert className={cn(styles.root, "flex h-[810px] w-[1440px] flex-col gap-2 p-2 text-left select-none max-sm:h-[360px] max-sm:w-[744px]", className)}>
-      <TopBar />
-      <div className="flex min-h-0 flex-1">
-        <div data-surface="panel" className="w-[340px] shrink-0 overflow-hidden rounded-xl max-sm:w-[360px]">
+    <div className="p-3">
+      <Choices all={["Controls", "Library", "Taste"]} now="Controls" />
+      {picked && (
+        <div className="px-1 pt-4 text-sm">
+          <p className="flex items-center gap-2 font-medium">
+            <Type className="size-4" /> Words
+          </p>
+          <p className="mt-1.5">Too many tabs</p>
+          <p className="mt-1.5 font-mono text-xs text-muted-foreground">opening/Title.tsx:12</p>
+        </div>
+      )}
+      <p className="flex flex-wrap gap-x-4 gap-y-1 px-1 pt-4 text-xs text-muted-foreground tabular-nums [&_svg]:size-4 [&>span]:flex [&>span]:items-center [&>span]:gap-1.5">
+        <span>
+          <Proportions /> 1920 × 1080
+        </span>
+        <span>
+          <Film /> 30 fps
+        </span>
+        <span>
+          <Timer /> 20.0 s
+        </span>
+      </p>
+      {!picked && (
+        <p className="flex items-center gap-2 px-1 pt-4 text-xs text-muted-foreground">
+          <MousePointer2 className="size-4 shrink-0" /> Click anything in the film to change it.
+        </p>
+      )}
+    </div>
+  );
+}
+
+export const Desk = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <Fit className={className}>
+    <div className="flex h-full flex-col gap-2 bg-stage p-2">{children}</div>
+  </Fit>
+);
+
+/** A film that agents made, open in the editor. It only shows a moment. A phone shows one of its panels: the chat, or the film. */
+export function Editor({ now, side = "film", className }: { now: Moment; side?: "chat" | "film"; className?: string }) {
+  return (
+    <Desk className={className}>
+      <TopBar name="Tab manager" />
+      <div className="flex min-h-0 flex-1 gap-2">
+        <div className={cn(PANEL, "w-75 shrink-0 max-@3xl:w-full", side === "film" && "max-@3xl:hidden")}>
           <Chat draft={now.draft} link={now.link} brief={now.brief} restyle={now.restyle} picked={now.picked} sweep={now.sweep} time={clock(now.frame)} />
         </div>
-        <div className="flex w-2 shrink-0 items-center justify-center">
-          <span className="h-10 w-1 rounded-full bg-(--border-strong)" />
-        </div>
-        <div data-surface="panel" className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl">
-          <Viewer brief={now.brief} look={now.look} frame={now.frame} picked={now.picked} ask={now.ask} sweep={now.sweep} beam={now.beam} />
+        <div className={cn(PANEL, "flex flex-1 flex-col", side === "chat" && "max-@3xl:hidden")}>
+          <Viewer brief={now.brief} look={now.look} frame={now.frame} picked={now.picked} ask={now.ask} sweep={now.sweep} />
           <Transport frame={now.frame} playing={now.playing} />
         </div>
-        <div className="flex w-2 shrink-0 items-center justify-center max-sm:hidden">
-          <span className="h-10 w-1 rounded-full bg-(--border-strong)" />
+        <div className={cn(PANEL, "w-66 shrink-0 max-@7xl:hidden")}>
+          <Side picked={now.picked} />
         </div>
       </div>
-    </div>
+    </Desk>
   );
 }

@@ -1,4 +1,4 @@
-/** What the editor shows at one moment of the scene. All of it follows from the scroll, so it plays both ways. */
+/** What the editor shows at one moment of the scene. All of it follows from one time. */
 export type Moment = {
   /** what is typed in the chat's box, and whether a post's link is added to it */
   draft: string;
@@ -13,16 +13,15 @@ export type Moment = {
   /** the headline is picked, and what is typed about it */
   picked: boolean;
   ask: string;
-  /** where the light is on a working line, and on the edge of the ask box */
+  /** where the light is on a working line */
   sweep: number;
-  beam: number;
 };
 export type Phase = "none" | "working" | "done";
 
 export const BRIEF = "Make a 20-second launch film for our tab manager. Open on the problem.";
 export const RESTYLE = "Give it the look of this post.";
 export const POST = "x.com/a-post-you-like";
-const ASK = "Set this in an italic serif";
+const ASK = "Set this in the serif";
 
 export const FPS = 30;
 export const FRAMES = 20 * FPS;
@@ -32,8 +31,6 @@ export const REST = 88;
 /** The scene's length in timeline seconds, and when each of its three steps begins. */
 export const LENGTH = 7.8;
 export const STEPS_AT = [0, 2.3, 4.6];
-/** When the camera leaves the chat for the film. */
-export const TO_FILM = 3.45;
 
 const span = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 const typed = (text: string, share: number) => text.slice(0, Math.round(text.length * share));
@@ -54,9 +51,7 @@ export function momentAt(t: number): Moment {
     picked,
     ask: typed(ASK, span(t, 6.75, 7.3)),
     sweep: brief === "working" || restyle === "working" ? (t * 2.5) % 1 : 0,
-    beam: picked ? (t * 0.8) % 1 : 0,
   };
 }
 
-export const FINISHED = momentAt(LENGTH);
 export const same = (a: Moment, b: Moment) => (Object.keys(a) as (keyof Moment)[]).every((key) => a[key] === b[key]);

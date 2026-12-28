@@ -3,7 +3,8 @@ import Image from "next/image";
 import { memo } from "react";
 import { cn } from "@/lib/utils";
 import type { Moment } from "./moment";
-import { Composer, Press, Shimmer } from "./parts";
+import { Press } from "@/components/app/parts";
+import { Composer, Shimmer } from "./parts";
 
 const WORDS = ["Too", "many", "tabs"];
 /** How far something that starts on a frame has come, slowing down as it lands. */
@@ -11,7 +12,7 @@ const landed = (frame: number, from: number, length: number) => 1 - (1 - Math.mi
 
 /** The mark's four brackets, drawn round something in the film. */
 function Brackets() {
-  const corner = "absolute size-5 border-primary drop-shadow-[0_0_1px_var(--ink)] max-sm:size-3";
+  const corner = "absolute size-5 border-flare drop-shadow-[0_0_1px_var(--ink)] ";
   return (
     <span className="absolute -inset-x-[3cqw] -inset-y-[0.6cqw]">
       <i className={cn(corner, "top-0 left-0 rounded-tl-sm border-t-3 border-l-3")} />
@@ -43,14 +44,11 @@ function Picture({ frame, post, picked }: { frame: number; post?: boolean; picke
 }
 
 /** What was picked in the film, and the box that asks what to do with it. */
-function Ask({ text, beam }: { text: string; beam: number }) {
+function Ask({ text }: { text: string }) {
   return (
-    <div data-surface="overlay" className="absolute top-[56%] left-1/2 z-10 w-[380px] -translate-x-1/2 rounded-xl p-2 max-sm:w-[320px]">
-      <span className="absolute inset-0 rounded-[inherit] border border-transparent mask-[linear-gradient(transparent,transparent),linear-gradient(#000,#000)] mask-intersect [mask-clip:padding-box,border-box]">
-        <span className="absolute aspect-square w-[70px] bg-linear-to-l from-flare via-paper to-transparent" style={{ offsetPath: "rect(0 auto auto 0 round 70px)", offsetDistance: `${beam * 100}%` }} />
-      </span>
+    <div className="absolute top-[56%] left-1/2 z-10 w-[min(380px,92cqw)] -translate-x-1/2 rounded-xl border bg-popover p-2 shadow-[0_16px_32px_-8px_rgb(0_0_0/0.65)]">
       <div className="flex h-8 items-center gap-2 pb-1.5 pl-1.5 text-xs">
-        <Type className="size-4 shrink-0 text-primary" />
+        <Type className="size-4 shrink-0 text-foreground" />
         <span className="font-medium">Words</span>
         <span className="truncate font-mono text-muted-foreground">opening/Title.tsx:12</span>
         <span className="ml-auto flex">
@@ -70,7 +68,7 @@ function Ask({ text, beam }: { text: string; beam: number }) {
 /** The work itself, before there is a film to look at. */
 function Workboard({ working, sweep }: { working: boolean; sweep: number }) {
   return (
-    <div className="absolute inset-0 flex flex-col gap-3 overflow-hidden rounded-sm bg-(--stage) p-5">
+    <div className="absolute inset-0 flex flex-col gap-3 overflow-hidden rounded-sm bg-stage p-5">
       <div className="flex shrink-0 items-center gap-3">
         <Image src="/brand/mark-dark.svg" alt="" width={24} height={24} className="size-6" />
         <Shimmer sweep={sweep} className="text-lg font-medium tracking-[-0.02em]">
@@ -82,12 +80,12 @@ function Workboard({ working, sweep }: { working: boolean; sweep: number }) {
   );
 }
 
-type Props = Pick<Moment, "brief" | "look" | "frame" | "picked" | "ask" | "sweep" | "beam">;
+type Props = Pick<Moment, "brief" | "look" | "frame" | "picked" | "ask" | "sweep">;
 
 /** The film, with what is picked in it. The post's look opens over the first one from the full stop. */
-export const Viewer = memo(function Viewer({ brief, look, frame, picked, ask, sweep, beam }: Props) {
+export const Viewer = memo(function Viewer({ brief, look, frame, picked, ask, sweep }: Props) {
   return (
-    <div className="grid min-h-0 min-w-0 flex-1 place-items-center p-5 max-sm:p-2">
+    <div className="grid min-h-0 min-w-0 flex-1 place-items-center p-3 @3xl:p-5">
       <div className="@container relative aspect-video w-full">
         {brief !== "done" && <Workboard working={brief === "working"} sweep={sweep} />}
         {brief === "done" && look < 1 && <Picture frame={frame} />}
@@ -96,7 +94,7 @@ export const Viewer = memo(function Viewer({ brief, look, frame, picked, ask, sw
             <Picture post frame={frame} picked={picked} />
           </div>
         )}
-        {picked && <Ask text={ask} beam={beam} />}
+        {picked && <Ask text={ask} />}
       </div>
     </div>
   );

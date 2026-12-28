@@ -1,8 +1,12 @@
+import { AGENTS } from "./agents";
+import { coming, RELEASED, today } from "./release";
+
 export const GROUPS = [
   { id: "make", name: "Make", line: "Start from a sentence, a link or a post." },
   { id: "edit", name: "Edit", line: "Bring your own video." },
   { id: "change", name: "Change", line: "Nothing is final until you say so." },
   { id: "finish", name: "Finish", line: "Sound, checks and the file you post." },
+  { id: "plan", name: "Plan", line: "Know your brand, and what to make next." },
   { id: "run", name: "Run", line: "Your computer, your account, your agent." },
 ] as const;
 export type Group = (typeof GROUPS)[number]["id"];
@@ -19,12 +23,14 @@ export type Feature = {
   say?: string;
   /** what it needs, or cannot do */
   note?: string;
+  /** not in the published version yet: see lib/release.ts */
+  soon?: boolean;
   /** a film in lib/films.ts of this kind */
   film?: string;
 };
 
 /** Everything LaunchXd can do. Facts come from its README, docs/GUIDE.md and cli/README.md; keep them in step. */
-export const FEATURES: Feature[] = [
+const ALL: Feature[] = [
   {
     slug: "launch-films",
     group: "make",
@@ -57,7 +63,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "brand-research",
-    group: "make",
+    group: "plan",
     name: "It learns your brand",
     line: "Give your website. It finds your look, your customers and your competitors.",
     points: ["It measures your colours, borders, corners and type, and collects your logos, pictures and share card.", "Then it searches the web for the problem you solve, your ideal customers, and whom you compete with.", "Every claim shows its source or says it is a guess. Change anything, and it stays changed.", "New films start with your brand in them."],
@@ -66,7 +72,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "what-to-post",
-    group: "make",
+    group: "plan",
     name: "Know what to post next",
     line: "It looks at what your competitors post, and brings you ideas of your own.",
     points: ["Each idea has an opening line, the text to post, and links to what is behind it.", "Press Make this, and the brief for the film is written for you to change.", "It looks at their websites and YouTube once a day when you open LaunchXd, or when you ask."],
@@ -232,12 +238,77 @@ export const FEATURES: Feature[] = [
   {
     slug: "any-agent",
     group: "run",
-    name: "Eight agents, wherever you work",
+    name: `${RELEASED ? "Eleven" : "Eight"} agents, wherever you work`,
     line: "Call them from Claude Code, Codex, Cursor and others.",
-    points: ["Director, Inspire, Studio, Talking head, Colour, Sound, Thumbnail and Scout.", "Call one by name, or just ask and the right one is found.", "Changes made from another terminal show up in the editor too."],
+    points: [`${today(AGENTS).map(({ name }) => name).join(", ")}.`, "Call one by name, or just ask and the right one is found.", "Changes made from another terminal show up in the editor too."],
     say: "Use $launchxd-studio to make a launch film for this app.",
     film: "godraw",
   },
+  {
+    slug: "3d-web-pages",
+    group: "make",
+    soon: true,
+    name: "Web pages in 3D",
+    line: "A product that turns as people scroll, built in your own web project.",
+    points: ["Made with three.js, GSAP or plain CSS, whichever suits the page.", "The words stay in the page, and a still picture stands in where 3D cannot run.", "People who turn motion off get a layout without it, and a script checks size and clean-up."],
+    say: "/launchxd-web",
+  },
+  {
+    slug: "workspaces",
+    group: "plan",
+    soon: true,
+    name: "A workspace for each brand",
+    line: "Its look, audience, competitors, ideas and posts, kept in one place.",
+    points: ["Give a name and a website, and the rest is researched. Every other step can be skipped.", "It can measure the look of your own videos. Nothing is used until you approve it.", "It is kept on your computer."],
+  },
+  {
+    slug: "creators-and-trends",
+    group: "plan",
+    soon: true,
+    name: "Creators and trends",
+    line: "People worth following, and the posts that did better than is usual for them.",
+    points: ["Creators are found on public pages, from the words of your field.", "A post is compared with what its own maker usually gets, not with everyone.", "Add a post yourself by its link."],
+    note: "X, LinkedIn, Instagram and TikTok are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account.",
+  },
+  {
+    slug: "patterns",
+    group: "plan",
+    soon: true,
+    name: "See why a post works",
+    line: "Its hook, beats, pace and sound, written down as a pattern to use again.",
+    points: ["The post is measured first, then described.", "Its words, pictures and music are never taken.", "Save a pattern, and start a film of your own from it."],
+    say: "/launchxd-decode",
+  },
+  {
+    slug: "ideas-from-patterns",
+    group: "plan",
+    soon: true,
+    name: "Ideas from what works",
+    line: "Turn a pattern or a trend into an idea about your own product.",
+    points: ["Each idea has an opening line, and says what it came from.", "Put it in the calendar, or make the film."],
+  },
+  {
+    slug: "calendar",
+    group: "plan",
+    soon: true,
+    name: "A calendar for every channel",
+    line: "It plans, prepares and reminds you. You post it yourself.",
+    points: ["For YouTube, X, LinkedIn, Instagram and TikTok, by month or week.", "Move a plan by dragging it, or with the keyboard.", "When it is time, copy the text and open the site."],
+    note: "LaunchXd never posts for you. It reminds you while it is open.",
+  },
+  {
+    slug: "library-and-sounds",
+    group: "finish",
+    soon: true,
+    name: "A library with sounds",
+    line: "Pictures, 3D models and recorded sounds whose licence allows a film.",
+    points: ["Listen before you keep one. Sounds come from Freesound and Wikimedia Commons.", "Each keeps its licence and the credit to copy.", "The Sound agent searches by what is seen, compares several recordings and cuts to the moment of contact."],
+    note: "Searching for videos needs your own free Pexels key.",
+  },
 ];
+
+/** What is out today, and what comes with the next version. Pages, search data and counts use only the first. */
+export const FEATURES = today(ALL);
+export const COMING = coming(ALL);
 
 export const feature = (slug: string) => FEATURES.find((f) => f.slug === slug);

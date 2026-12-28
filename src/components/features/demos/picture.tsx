@@ -20,7 +20,7 @@ const grading: Build = (tl) => {
     .to("[data-good]", { opacity: 1, duration: 0.4 }, 3.6)
     .to("[data-line]", { x: cqw(-WIDE / 2), duration: 1.6, ease: "power2.inOut" }, 4.1)
     .to("[data-line]", { opacity: 0, duration: 0.2 }, 5.7)
-    .to("[data-ok]", { scale: 1, duration: 0.5, ease: "back.out(2.5)" }, 5.7)
+    .to("[data-ok]", { scale: 1, duration: 0.5, ease: "power3.out" }, 5.7)
     .to("[data-ok]", { scale: 0, duration: 0.3, ease: "power3.in" }, 7.2)
     .to({}, { duration: 0.2 });
 };
@@ -59,17 +59,17 @@ const SHAPES = [
 ];
 
 function Idea({ kind }: { kind: (typeof IDEAS)[number] }) {
-  if (kind === "word") return <span className="absolute inset-0 flex items-center justify-center bg-flare font-serif text-[9cqw] leading-none text-ink italic">Now</span>;
+  if (kind === "word") return <span className="absolute inset-0 flex items-center justify-center bg-paper font-serif text-[9cqw] leading-none text-ink">Now</span>;
   return <Still src={still(kind === "face" ? "onehand" : "homy")} />;
 }
 
 const choosing: Build = (tl) => {
   tl.set("[data-shape]", { opacity: 0, scale: 0.5 }, 0)
-    .fromTo("[data-idea]", { y: cqw(6), opacity: 0, scale: 1 }, { y: cqw(0), opacity: 1, duration: 0.5, ease: "back.out(1.7)", stagger: 0.18 }, 0.2)
-    .to('[data-idea="1"]', { scale: 1.14, duration: 0.4, ease: "back.out(2.5)" }, 1.8)
+    .fromTo("[data-idea]", { y: cqw(6), opacity: 0, scale: 1 }, { y: cqw(0), opacity: 1, duration: 0.5, ease: "power3.out", stagger: 0.18 }, 0.2)
+    .to('[data-idea="1"]', { scale: 1.14, duration: 0.4, ease: "power3.out" }, 1.8)
     .to('[data-idea="0"], [data-idea="2"]', { opacity: 0.25, duration: 0.3 }, 1.8)
     .to("[data-idea]", { opacity: 0, duration: 0.3 }, 3)
-    .to("[data-shape]", { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.7)", stagger: 0.14 }, 3.1)
+    .to("[data-shape]", { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out", stagger: 0.14 }, 3.1)
     .to("[data-shape]", { opacity: 0, scale: 0.8, duration: 0.3 }, 6.2)
     .to({}, { duration: 0.2 });
 };
@@ -84,7 +84,7 @@ function Thumbnails() {
         </div>
       ))}
       {SHAPES.map(({ x, w, h }) => (
-        <div key={x} data-shape className="absolute flex items-center justify-center rounded-[1.4cqw] bg-flare font-serif leading-none text-ink italic opacity-0" style={{ ...at(x, 31.25, w, h), fontSize: cqw(w > 30 ? 15 : w > 20 ? 8 : 6.2) }}>
+        <div key={x} data-shape className="absolute flex items-center justify-center rounded-[1.4cqw] bg-paper font-serif leading-none text-ink opacity-0" style={{ ...at(x, 31.25, w, h), fontSize: cqw(w > 30 ? 15 : w > 20 ? 8 : 6.2) }}>
           Now
         </div>
       ))}

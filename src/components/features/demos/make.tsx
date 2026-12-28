@@ -2,9 +2,8 @@
 
 import { Fragment } from "react";
 import { Viewfinder } from "@/components/brand";
-import { Cue } from "@/components/cue/cue";
 import { cn } from "@/lib/utils";
-import { box, cqw, onAnyGround, Stage, Still, useLoop, Wave } from "./make-parts";
+import { box, cqw, Stage, Still, useLoop, Wave } from "./make-parts";
 import type { Demos } from "./types";
 
 const BRIEF = [
@@ -32,10 +31,9 @@ function LaunchFilms() {
       tl.fromTo(`[data-mark="${i}"]`, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "power2.inOut" }, at)
         .fromTo(shot, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at + 0.3)
         .fromTo(shot, { x: cqw(from.x), scaleX: from.w / SHOT.w }, { x: "0cqw", scaleX: 1, duration: 0.8, ease: "power2.inOut" }, at + 0.3)
-        .fromTo(shot, { y: cqw(from.y), scaleY: from.h / SHOT.h }, { y: "0cqw", scaleY: 1, duration: 0.8, ease: "back.inOut(1.3)" }, at + 0.3);
+        .fromTo(shot, { y: cqw(from.y), scaleY: from.h / SHOT.h }, { y: "0cqw", scaleY: 1, duration: 0.8, ease: "power3.inOut" }, at + 0.3);
     });
-    tl.fromTo("[data-cue]", { rotation: -8 }, { rotation: 8, duration: 0.55, ease: "sine.inOut", repeat: 3, yoyo: true }, 1.5)
-      .fromTo("[data-head]", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 3.7)
+    tl.fromTo("[data-head]", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 3.7)
       .fromTo("[data-head]", { x: "0cqw" }, { x: "88cqw", duration: 2.1, ease: "none" }, 3.8);
     BRIEF.forEach((_, i) => tl.to(`[data-shot="${i}"]`, { y: "-1.8cqw", duration: 0.18, repeat: 1, yoyo: true, ease: "sine.out" }, 3.85 + i * 0.7));
     tl.to("[data-head]", { opacity: 0, duration: 0.2 }, 5.9).to("[data-say], [data-shot]", { opacity: 0, duration: 0.4, ease: "none" }, 6.5);
@@ -63,15 +61,12 @@ function LaunchFilms() {
           </span>
         ))}
       </p>
-      <div data-cue style={{ ...box(72, 9, 20, 20), ...onAnyGround }}>
-        <Cue mood="listening" className="size-full" />
-      </div>
       {BRIEF.map(({ film }, i) => (
         <div key={film} data-shot={i} style={box(SHOT.x + i * SHOT.step, SHOT.y, SHOT.w, SHOT.h)} className="origin-top-left overflow-hidden rounded-[1.2cqw] ring-1 ring-foreground/15">
           <Still slug={film} />
         </div>
       ))}
-      <div data-head style={box(6, 37, 0.6, 20)} className="-ml-[0.3cqw] rounded-full bg-foreground opacity-0" />
+      <div data-head style={box(6, 37, 0.6, 20)} className="-ml-[0.3cqw] rounded-full bg-flare opacity-0" />
     </Stage>
   );
 }
@@ -94,14 +89,14 @@ function Inspiration() {
     tl.set("[data-new]", { opacity: 0 }, 0);
     play(0.2, 1.5, "[data-head=old]");
     tl.fromTo("[data-beat]", { x: "-48cqw" }, { x: "0cqw", duration: 0.9, stagger: 0.08, ease: "power2.inOut" }, 1.9)
-      .fromTo("[data-beat]", { y: "-20.5cqw" }, { y: "0cqw", duration: 0.9, stagger: 0.08, ease: "back.in(1.6)" }, 1.9)
+      .fromTo("[data-beat]", { y: "-20.5cqw" }, { y: "0cqw", duration: 0.9, stagger: 0.08, ease: "power3.in" }, 1.9)
       .fromTo("[data-chip]", { x: "-46cqw" }, { x: "0cqw", duration: 0.9, stagger: 0.1, ease: "power1.inOut" }, 2.2)
-      .fromTo("[data-chip]", { y: "26cqw" }, { y: "0cqw", duration: 0.9, stagger: 0.1, ease: "back.out(2.4)" }, 2.2)
+      .fromTo("[data-chip]", { y: "26cqw" }, { y: "0cqw", duration: 0.9, stagger: 0.1, ease: "power3.out" }, 2.2)
       .fromTo("[data-chip]", { rotation: -180 }, { rotation: 0, duration: 0.9, stagger: 0.1 }, 2.2);
     play(3.4, 2.8, "[data-head]");
     CUTS.forEach((cut, i) => {
       const at = 3.4 + (cut / LENGTH) * 2.8;
-      tl.set(`[data-new="${i}"]`, { opacity: 1 }, at).fromTo(`[data-new="${i}"] [data-art]`, { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, at);
+      tl.set(`[data-new="${i}"]`, { opacity: 1 }, at).fromTo(`[data-new="${i}"] [data-art]`, { scale: 0.7 }, { scale: 1, duration: 0.5, ease: "power3.out" }, at);
     });
     tl.to("[data-new], [data-chip], [data-beat]", { opacity: 0, duration: 0.35, ease: "none" }, 7);
   });
@@ -114,7 +109,7 @@ function Inspiration() {
         </div>
       </div>
       <Beats x={5} y={30.5} className="bg-foreground/20" />
-      <div data-head="old" style={box(5, 29.5, 0.6, 6)} className="rounded-full bg-foreground opacity-0" />
+      <div data-head="old" style={box(5, 29.5, 0.6, 6)} className="rounded-full bg-flare opacity-0" />
       {CHIPS.map((colour, i) => (
         <Fragment key={colour}>
           <span style={box(5 + i * 7, 39, 5.5, 5.5)} className="rounded-full border-[0.4cqw] border-foreground/20" />
@@ -144,7 +139,7 @@ function Inspiration() {
         </Art>
       </div>
       <Beats x={53} y={51} beat className="bg-primary" />
-      <div data-head="new" style={box(53, 50, 0.6, 6)} className="rounded-full bg-foreground opacity-0" />
+      <div data-head="new" style={box(53, 50, 0.6, 6)} className="rounded-full bg-flare opacity-0" />
     </Stage>
   );
 }
@@ -169,19 +164,18 @@ const PAGE_LINES = [30, 27, 31, 18];
 function YourPages() {
   const { root } = useLoop((tl) => {
     const lift = (what: string, at: number, from: { x: number; y: number; scale: number; tilt: number }) => {
-      tl.fromTo(`${what} [data-grip]`, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at)
+      tl.fromTo(`${what} [data-grip]`, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, at)
         .fromTo(what, { x: cqw(from.x), scale: from.scale }, { x: "0cqw", scale: 1, duration: 1, ease: "power2.inOut" }, at + 0.55)
-        .fromTo(what, { y: cqw(from.y) }, { y: "0cqw", duration: 1, ease: "back.inOut(1.5)" }, at + 0.55)
+        .fromTo(what, { y: cqw(from.y) }, { y: "0cqw", duration: 1, ease: "power3.inOut" }, at + 0.55)
         .to(what, { rotation: from.tilt, duration: 0.5, ease: "sine.inOut", repeat: 1, yoyo: true }, at + 0.55)
         .to(`${what} [data-grip]`, { opacity: 0, scale: 1.2, duration: 0.3 }, at + 1.7);
     };
     tl.fromTo("[data-page]", { y: "14cqw" }, { y: "0cqw", duration: 0.9 }, 0).fromTo("[data-copy]", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.95);
     lift("[data-copy=headline]", 1, { x: -43, y: -17.5, scale: 0.75, tilt: -5 });
     lift("[data-copy=picture]", 2.1, { x: -43, y: 14, scale: 0.8, tilt: 4 });
-    tl.fromTo("[data-cue]", { yPercent: -85 }, { yPercent: 0, duration: 0.5, ease: "back.out(2)" }, 3.9)
-      .fromTo("[data-glow]", { scale: 0.4, svgOrigin: "47 17" }, { scale: 1, svgOrigin: "47 17", duration: 0.8, ease: "back.out(2)" }, 3.8)
-      .to("[data-copy]", { opacity: 0, duration: 0.35, ease: "none" }, 6)
-      .to("[data-cue]", { yPercent: -85, duration: 0.35, ease: "power2.in" }, 6);
+    tl
+      .fromTo("[data-glow]", { scale: 0.4, svgOrigin: "47 17" }, { scale: 1, svgOrigin: "47 17", duration: 0.8, ease: "power3.out" }, 3.8)
+      .to("[data-copy]", { opacity: 0, duration: 0.35, ease: "none" }, 6);
   });
 
   return (
@@ -203,17 +197,14 @@ function YourPages() {
         ))}
       </div>
 
-      <div style={{ ...box(80, 40.5, 15, 15), ...onAnyGround }} data-cue>
-        <Cue mood="showing" brackets={false} className="size-full" />
-      </div>
       <div style={box(49, 8, 46, 36)} className="rounded-[1.6cqw] bg-card ring-[0.5cqw] ring-foreground" />
-      <div data-copy="picture" style={{ ...box(52.5, 13, 39, 17), ...onAnyGround }} className="origin-top-left">
+      <div data-copy="picture" style={box(52.5, 13, 39, 17)} className="origin-top-left">
         <div className="absolute inset-0 overflow-hidden rounded-[1cqw] bg-primary text-primary-foreground">
           <Lamp glow />
         </div>
         <Grip />
       </div>
-      <div data-copy="headline" style={{ ...box(52, 32.5), ...onAnyGround }} className="origin-top-left">
+      <div data-copy="headline" style={box(52, 32.5)} className="origin-top-left">
         <p className="text-[5.8cqw] leading-[0.95] font-medium tracking-[-0.03em] whitespace-nowrap">
           Light that
           <br />
@@ -269,7 +260,7 @@ function MotionAndType() {
 
   return (
     <Stage ref={root}>
-      <p data-quiet style={box(6, 2.5)} className="font-serif text-[14cqw] leading-none tracking-[-0.03em] whitespace-nowrap italic">
+      <p data-quiet style={box(6, 2.5)} className="font-serif text-[14cqw] leading-none tracking-[-0.03em] whitespace-nowrap">
         <Letters text="softly," name="data-soft" />
       </p>
       <p data-then style={box(62, 8.5)} className="text-[6cqw] leading-none font-medium tracking-[-0.03em]">
@@ -310,7 +301,7 @@ function TalkingHead() {
     DOUBT.forEach((_, i) => {
       const at = 0.4 + i * 0.6;
       speak(at, i % 2 ? 3 : -3);
-      tl.fromTo(`[data-doubt="${i}"]`, { opacity: 0 }, { opacity: 1, duration: 0.08 }, at).fromTo(`[data-doubt="${i}"]`, { x: "-9cqw", scale: 0.8 }, { x: "0cqw", scale: 1, duration: 0.4, ease: "back.out(2)" }, at);
+      tl.fromTo(`[data-doubt="${i}"]`, { opacity: 0 }, { opacity: 1, duration: 0.08 }, at).fromTo(`[data-doubt="${i}"]`, { x: "-9cqw", scale: 0.8 }, { x: "0cqw", scale: 1, duration: 0.4, ease: "power3.out" }, at);
     });
     tl.to("[data-lid]", { scaleY: 0.1, svgOrigin: "42 43", duration: 0.08, repeat: 1, yoyo: true }, 2.4)
       .to("[data-doubt]", { opacity: 0, duration: 0.12, ease: "none" }, 2.8)
@@ -321,7 +312,7 @@ function TalkingHead() {
     tl.set("[data-turn='0']", { opacity: 1 }, 2.9)
       .fromTo("[data-turn='0']", { y: "3cqw" }, { y: "0cqw", duration: 0.35 }, 2.9)
       .set("[data-turn='1']", { opacity: 1 }, 3.5)
-      .fromTo("[data-turn='1']", { scale: 1.7, rotation: 5 }, { scale: 1, rotation: -3, duration: 0.45, ease: "back.out(1.6)" }, 3.5)
+      .fromTo("[data-turn='1']", { scale: 1.7, rotation: 5 }, { scale: 1, rotation: -3, duration: 0.45, ease: "power3.out" }, 3.5)
       .to("[data-turn]", { opacity: 0, duration: 0.3, ease: "none" }, 6);
   });
 
@@ -351,7 +342,7 @@ function TalkingHead() {
           {words}
         </p>
       ))}
-      <p data-turn="0" style={box(52, 8)} className="font-serif text-[11cqw] leading-none tracking-[-0.03em] italic">
+      <p data-turn="0" style={box(52, 8)} className="font-serif text-[11cqw] leading-none tracking-[-0.03em]">
         Then
       </p>
       <p data-turn="1" style={{ ...box(51.5, 21.5), transform: "rotate(-3deg)" }} className="rounded-[1.6cqw] bg-foreground px-[2.4cqw] pt-[1cqw] pb-[2cqw] text-[15cqw] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap text-background">

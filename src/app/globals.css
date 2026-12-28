@@ -4,52 +4,57 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* One dark theme. Ink, paper and flare are the brand's three colours (see launchxd/assets/brand). */
+/* The app's own look, from launchxd/editor/src/globals.css: flat neutral charcoal and one soft fill. Paper is for the main
+   button; flare only for the mark, focus, progress and the playhead. Dark only. Keep the two in step. */
 :root {
-  --ink: #0d1012;
-  --paper: #fcfdfe;
+  --ink: #141414;
+  --paper: #fcfcfb;
   --flare: #ff5b2e;
 
   --background: var(--ink);
-  --foreground: var(--paper);
-  --card: #14181b;
-  --card-foreground: var(--paper);
-  --popover: #14181b;
-  --popover-foreground: var(--paper);
-  --primary: var(--flare);
+  --foreground: #ededec;
+  --stage: #0b0b0b;
+  --card: color-mix(in srgb, var(--paper) 3%, var(--ink));
+  --card-foreground: var(--foreground);
+  --elevated: color-mix(in srgb, var(--paper) 5%, var(--ink));
+  --popover: color-mix(in srgb, var(--paper) 7%, var(--ink));
+  --popover-foreground: var(--foreground);
+  --primary: var(--paper);
   --primary-foreground: var(--ink);
-  --secondary: #1c2125;
-  --secondary-foreground: var(--paper);
-  --muted: #1c2125;
-  --muted-foreground: #a3abb1;
-  --accent: var(--flare);
-  --accent-foreground: var(--ink);
+  --secondary: color-mix(in srgb, var(--paper) 10%, var(--ink));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--paper) 8%, var(--ink));
+  --muted-foreground: color-mix(in srgb, var(--paper) 65%, var(--ink));
+  --accent: color-mix(in srgb, var(--paper) 12%, var(--ink));
+  --accent-foreground: var(--foreground);
   --destructive: #ff8a7a;
-  --border: #2a3136;
-  --input: #2a3136;
+  --border: color-mix(in srgb, var(--paper) 10%, transparent);
+  --border-strong: color-mix(in srgb, var(--paper) 16%, transparent);
+  --input: var(--border-strong);
   --ring: var(--flare);
   --radius: 0.625rem;
 
-  /* What the Arc copy button reads */
-  --surface: #14181b;
-  --surface-muted: #1c2125;
-  --text-secondary: #c9ced2;
-  --text-muted: #a3abb1;
-  --danger: var(--destructive);
-  --success: var(--flare);
-  --control-height-sm: 32px;
-  --control-height-md: 40px;
-  --control-height-lg: 48px;
-  --radius-control: 8px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --leading-body: 1.5;
-  --duration-instant: 80ms;
-  --duration-fast: 150ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --shadow-resting: none;
+  /* One soft fill for every control: at rest, under the pointer or chosen, and pressed. */
+  --fill: color-mix(in srgb, var(--paper) 7%, transparent);
+  --fill-strong: color-mix(in srgb, var(--paper) 11%, transparent);
+  --fill-press: color-mix(in srgb, var(--paper) 14%, transparent);
+
+  /* Motion: the app's times and curves, and nowhere else. */
+  --motion-press: 120ms;
+  --motion-arrive: 200ms;
+  --motion-slide: 240ms; /* moves something from place to place: without motion it is 0 */
+  --motion-fold: 180ms;
+  --motion-shift: 4px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Fades stay, and nothing travels or folds. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-slide: 0ms;
+    --motion-fold: 0ms;
+    --motion-shift: 0px;
+  }
 }
 
 @theme inline {
@@ -58,8 +63,10 @@
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-flare: var(--flare);
+  --color-stage: var(--stage);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -72,34 +79,43 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
+  --color-fill-press: var(--fill-press);
   --font-sans: var(--font-schibsted);
-  --font-heading: var(--font-schibsted);
+  --font-heading: var(--font-source-serif);
   --font-serif: var(--font-source-serif);
   --font-mono: var(--font-geist-mono);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
 
-  --text-display: clamp(2.75rem, 7.2vw, 6.75rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.035em;
-  --text-title: clamp(2.25rem, 5vw, 4.5rem);
-  --text-title--line-height: 1.02;
-  --text-title--letter-spacing: -0.035em;
-  --text-lede: clamp(1.0625rem, 1.3vw, 1.25rem);
-  --text-lede--line-height: 1.5;
+  /* Headlines, set in the upright serif */
+  --text-display: clamp(2.625rem, 5.6vw, 5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2rem, 3.6vw, 3.25rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.018em;
+  --text-lede: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  --text-lede--line-height: 1.55;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   html {
     @apply bg-background font-sans;
     scroll-behavior: smooth;
+    /* the bar at the top covers this much of what a link jumps to */
+    scroll-padding-top: 4rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -110,7 +126,7 @@
     text-wrap: balance;
   }
   ::selection {
-    background: var(--flare);
+    background: var(--paper);
     color: var(--ink);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -123,79 +139,34 @@
 @utility gutter {
   padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
-
-/* Grounds: a section sets one, and every component in it reads the re-pointed tokens. */
-@utility ground-ink {
-  --background: var(--ink);
-  --foreground: var(--paper);
-  --card: #14181b;
-  --card-foreground: var(--paper);
-  --primary: var(--flare);
-  --primary-foreground: var(--ink);
-  --secondary: #1c2125;
-  --secondary-foreground: var(--paper);
-  --muted: #1c2125;
-  --muted-foreground: #a3abb1;
-  --border: #2a3136;
-  --input: #2a3136;
-  --ring: var(--flare);
-  --surface: #14181b;
-  --surface-muted: #1c2125;
-  --text-secondary: #c9ced2;
-  --text-muted: #a3abb1;
-  background-color: var(--ink);
-  color: var(--paper);
+/* Every section stands on the same ground, and space alone parts them. */
+@utility section {
+  padding-block: clamp(5rem, 10vw, 9rem);
 }
-@utility ground-paper {
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: #ffffff;
-  --card-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: #eceff1;
-  --secondary-foreground: var(--ink);
-  --muted: #eceff1;
-  --muted-foreground: #535c62;
-  --border: #d9dee1;
-  --input: #d9dee1;
-  --ring: var(--ink);
-  --surface: #ffffff;
-  --surface-muted: #eceff1;
-  --text-secondary: #2a3136;
-  --text-muted: #535c62;
-  background-color: var(--paper);
-  color: var(--ink);
-}
-@utility ground-flare {
-  --background: var(--flare);
-  --foreground: var(--ink);
-  --card: #ff7a55;
-  --card-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: #ff7a55;
-  --secondary-foreground: var(--ink);
-  --muted: #ff7a55;
-  --muted-foreground: #35130a;
-  --border: #c93f17;
-  --input: #c93f17;
-  --ring: var(--ink);
-  --surface: #ff7a55;
-  --surface-muted: #ff8d6c;
-  --text-secondary: var(--ink);
-  --text-muted: #35130a;
-  background-color: var(--flare);
-  color: var(--ink);
-}
-
-@keyframes wensity-marquee-x {
-  to {
-    transform: translate3d(-50%, 0, 0);
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
-@keyframes wensity-marquee-x-reverse {
+/* What comes by itself, or takes the place of something: it fades in, a few pixels from its place. */
+@utility arrive {
+  animation: arrive var(--motion-arrive) var(--ease) both;
+}
+@keyframes arrive {
   from {
-    transform: translate3d(-50%, 0, 0);
+    opacity: 0;
+    translate: 0 var(--motion-shift);
+  }
+}
+@keyframes blink {
+  0%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  98% {
+    transform: scaleY(0.08);
   }
 }
