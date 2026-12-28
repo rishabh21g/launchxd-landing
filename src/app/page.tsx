@@ -9,10 +9,15 @@ import { Opening } from "@/components/sections/opening";
 import { Point } from "@/components/sections/point";
 import { Questions } from "@/components/sections/questions";
 import { Start } from "@/components/sections/start";
+import { Story } from "@/components/sections/story";
 import { Tour } from "@/components/sections/tour";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { TimelineNav } from "@/components/timeline-nav";
+import { InfiniteMarquee } from "@/components/wensity/infinite-marquee";
 import { homeSchema } from "@/lib/schema";
+
+const MAKES = ["Launch trailers", "Podcast clips", "Captions", "Talking heads", "Motion graphics", "Kinetic type", "Sound design", "Filler-word cuts", "Style matching"];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -23,9 +28,20 @@ export default function Home() {
       <SiteHeader />
       <main className="overflow-x-clip">
         <Opening />
+        <Story />
         <Making />
-        <Point />
+        <InfiniteMarquee
+          speed={60}
+          gap="gap-14"
+          className="border-y py-6"
+          items={MAKES.map((make) => (
+            <span key={make} className="font-serif text-2xl text-foreground/80 sm:text-3xl">
+              {make}
+            </span>
+          ))}
+        />
         <Cut />
+        <Point />
         <Films />
         <Agents />
         <Tour />
@@ -34,6 +50,7 @@ export default function Home() {
         <Start />
       </main>
       <SiteFooter />
+      <TimelineNav />
     </>
   );
 }
