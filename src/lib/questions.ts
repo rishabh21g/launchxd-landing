@@ -5,7 +5,7 @@ import { SITE } from "./site";
 export const QUESTIONS = [
   {
     ask: "What is LaunchXd?",
-    tell: `LaunchXd is an open-source, agentic AI video editor. You describe a launch trailer or drop in your own video, and ${RELEASED ? "eleven" : "eight"} AI agents do the editing, motion graphics, captions and sound design on your computer. Then you click anything in the film and say what should change. It runs on the Claude subscription you already have.`,
+    tell: `LaunchXd is an open-source AI video editor and content studio that takes you from an idea to a finished post. It learns your brand, suggests what to post, and makes launch films, video edits, ${RELEASED ? "thumbnails, and carousels for X and LinkedIn" : "and thumbnails"}. AI agents do the work on your computer, and you say what should change. You publish the post yourself. It runs on the Claude subscription you already have.`,
   },
   {
     ask: "Does it really run on my Claude subscription?",

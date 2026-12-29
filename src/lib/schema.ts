@@ -1,4 +1,5 @@
 import { FEATURES, type Feature } from "./features";
+import { GUIDES, WRITTEN, type Guide } from "./guides";
 import { QUESTIONS } from "./questions";
 import { SITE } from "./site";
 
@@ -54,4 +55,34 @@ export const featureSchema = ({ slug, name, line, points }: Feature) =>
   graph(
     { "@type": "WebPage", name, description: [line, ...points].join(" "), url: `${SITE.url}/features/${slug}`, isPartOf: { "@id": ID.site }, about: { "@id": ID.app } },
     crumbs(["Features", "/features"], [name, `/features/${slug}`]),
+  );
+
+export const guidesSchema = () =>
+  graph(
+    {
+      "@type": "ItemList",
+      name: `${SITE.name} guides`,
+      itemListElement: GUIDES.map(({ slug, name }, i) => ({ "@type": "ListItem", position: i + 1, name, url: `${SITE.url}/guides/${slug}` })),
+    },
+    crumbs(["Guides", "/guides"]),
+  );
+
+export const guideSchema = ({ slug, name, description, asks }: Guide) =>
+  graph(
+    {
+      "@type": "Article",
+      headline: name,
+      description,
+      url: `${SITE.url}/guides/${slug}`,
+      mainEntityOfPage: `${SITE.url}/guides/${slug}`,
+      image: `${SITE.url}/guides/${slug}/opengraph-image`,
+      datePublished: WRITTEN,
+      dateModified: WRITTEN,
+      inLanguage: "en",
+      author: { "@type": "Person", "@id": ID.author, name: "rishabh21g", url: "https://github.com/rishabh21g" },
+      isPartOf: { "@id": ID.site },
+      about: { "@id": ID.app },
+    },
+    { "@type": "FAQPage", mainEntity: asks.map(({ ask, tell }) => ({ "@type": "Question", name: ask, acceptedAnswer: { "@type": "Answer", text: tell } })) },
+    crumbs(["Guides", "/guides"], [name, `/guides/${slug}`]),
   );

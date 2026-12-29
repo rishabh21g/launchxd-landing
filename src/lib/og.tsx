@@ -1,60 +1,57 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-
-const INK = "#141414";
-const PAPER = "#fcfcfb";
-const FLARE = "#ff5b2e";
+import { RELEASED } from "./release";
+import { At, CalendarArt, FilmArt, INK, PAPER, PostArt, QUIET, ThumbnailArt, uri } from "./og-art";
 
 export const OG = { size: { width: 1200, height: 630 }, contentType: "image/png" };
 
 // read once, while building. Not with a top-level await: `next dev` reads `OG` before that is done.
-const [sans, heading, lockup] = [
-  readFileSync(join(process.cwd(), "assets/fonts/SchibstedGrotesk-Medium.ttf")),
+const [heading, sans, lockup] = [
   readFileSync(join(process.cwd(), "assets/fonts/InstrumentSans-Medium.ttf")),
+  readFileSync(join(process.cwd(), "assets/fonts/SchibstedGrotesk-Medium.ttf")),
   readFileSync(join(process.cwd(), "public/brand/lockup-dark.svg")),
 ];
 
-/** Cue, drawn still. The pose is the one it has when it shows something. */
-const CUE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g fill="none" stroke="${PAPER}" stroke-width="7" stroke-linecap="round"><path d="M8 30V14a6 6 0 0 1 6-6h16"/><path d="M90 8h16a6 6 0 0 1 6 6v16"/><path d="M112 90v16a6 6 0 0 1-6 6H90"/><path d="M30 112H14a6 6 0 0 1-6-6V90"/></g><g transform="rotate(-8 56 60)"><path d="M40 37 85 60 40 83Z" fill="${FLARE}" stroke="${FLARE}" stroke-width="24" stroke-linejoin="round"/><ellipse cx="48" cy="58" rx="4.5" ry="10" fill="${INK}"/><ellipse cx="66" cy="58" rx="4.5" ry="10" fill="${INK}"/></g></svg>`;
-const uri = (svg: string | Buffer) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+/** What stands at the right: everything as a fan, or one part of it, large. */
+const ART = {
+  fan: (
+    <>
+      <At x={904} y={24} turn={6}><PostArt /></At>
+      <At x={524} y={70} turn={-7} scale={0.92}><ThumbnailArt /></At>
+      <At x={RELEASED ? 536 : 610} y={RELEASED ? 274 : 262} turn={-2} scale={RELEASED ? 0.9 : 1.06}><FilmArt /></At>
+      {RELEASED && <At x={922} y={276} turn={5} scale={0.96}><CalendarArt /></At>}
+    </>
+  ),
+  film: <At x={644} y={150} turn={-3} scale={1.1}><FilmArt /></At>,
+  thumbnail: <At x={716} y={202} turn={-4} scale={1.24}><ThumbnailArt /></At>,
+  post: <At x={806} y={108} turn={4} scale={1.24}><PostArt /></At>,
+  calendar: <At x={750} y={142} turn={4} scale={1.16}><CalendarArt /></At>,
+};
+export type Art = keyof typeof ART;
 
-/** The card a shared link shows: a heading, a line, and the mark. */
-export function ogImage({ title, line, chips = [] }: { title: string; line?: string; chips?: string[] }) {
-  const words = title.split(" ");
+/** The card a shared link shows: the name, a claim, a line under it, and a picture of what LaunchXd makes. */
+export function ogImage({ title, line, art = "fan" }: { title: string; line?: string; art?: Art }) {
+  const size = title.length > 34 ? 62 : title.length > 22 ? 78 : 92;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "44px 64px 60px", background: INK, color: PAPER, fontFamily: "Schibsted" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={uri(lockup)} alt="" width={298} height={90} style={{ marginLeft: -20 }} />
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", flexDirection: "column", width: 730 }}>
-            <div style={{ display: "flex", flexWrap: "wrap", fontSize: title.length > 30 ? 80 : 96, lineHeight: 1.04, letterSpacing: "-0.035em", fontFamily: "Heading" }}>
-              {words.map((word, i) => (
-                <span key={i} style={{ marginRight: "0.24em" }}>
-                  {word}
-                </span>
-              ))}
-            </div>
-            {line && <div style={{ display: "flex", marginTop: 24, fontSize: 32, lineHeight: 1.35, color: "#ababaa" }}>{line}</div>}
-          </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", overflow: "hidden", background: INK, color: PAPER, fontFamily: "Schibsted" }}>
+        {ART[art]}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 540, height: "100%", padding: "40px 0 58px 60px" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={uri(CUE)} alt="" width={270} height={270} />
-        </div>
-        <div style={{ display: "flex", gap: 12 }}>
-          {chips.map((chip) => (
-            <span key={chip} style={{ padding: "10px 22px 12px", borderRadius: 14, background: "#2b2b2b", color: "#ededec", fontSize: 26 }}>
-              {chip}
-            </span>
-          ))}
+          <img src={uri(lockup)} alt="" width={298} height={90} style={{ marginLeft: -15 }} />
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontFamily: "Instrument", fontSize: size, lineHeight: 1, letterSpacing: "-0.045em" }}>{title}</span>
+            {line && <span style={{ marginTop: 26, width: 440, fontSize: 28, lineHeight: 1.32, color: QUIET }}>{line}</span>}
+          </div>
         </div>
       </div>
     ),
     {
       ...OG.size,
       fonts: [
+        { name: "Instrument", data: heading, weight: 500, style: "normal" },
         { name: "Schibsted", data: sans, weight: 500, style: "normal" },
-        { name: "Heading", data: heading, weight: 500, style: "normal" },
       ],
     },
   );

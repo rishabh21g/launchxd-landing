@@ -238,7 +238,7 @@ const ALL: Feature[] = [
   {
     slug: "any-agent",
     group: "run",
-    name: `${RELEASED ? "Eleven" : "Eight"} agents, wherever you work`,
+    name: `${RELEASED ? "Twelve" : "Eight"} agents, wherever you work`,
     line: "Call them from Claude Code, Codex, Cursor and others.",
     points: [`${new Intl.ListFormat("en-GB").format(today(AGENTS).map(({ name }) => name))}.`, "Call one by name, or just ask and the right one is found.", "Changes made from another terminal show up in the editor too."],
     say: "Use $launchxd-studio to make a launch film for this app.",

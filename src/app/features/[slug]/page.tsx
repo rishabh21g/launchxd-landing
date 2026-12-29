@@ -14,6 +14,7 @@ import { Reveal } from "@/components/features/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { feature as find, FEATURES } from "@/lib/features";
+import { guidesWith } from "@/lib/guides";
 import { FILMS, still, type Film } from "@/lib/films";
 import { featureSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
@@ -91,6 +92,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
   const previous = FEATURES.at(at - 1)!;
   const next = FEATURES[(at + 1) % FEATURES.length];
   const film = FILMS.find((one) => one.slug === feature.film);
+  const guides = guidesWith(feature.slug);
   const { ground, mood } = LOOKS[feature.group];
 
   return (
@@ -164,6 +166,16 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
                   All features
                 </Link>
               </div>
+              {guides.length > 0 && (
+                <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-muted-foreground">
+                  Guides:
+                  {guides.map(({ slug, name }) => (
+                    <Link key={slug} href={`/guides/${slug}`} className="text-foreground underline underline-offset-4 hover:decoration-2">
+                      {name}
+                    </Link>
+                  ))}
+                </p>
+              )}
             </div>
           </nav>
 

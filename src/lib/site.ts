@@ -1,11 +1,12 @@
+import { RELEASED } from "./release";
+
 const host = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const SITE = {
   url: host ? (host.startsWith("http") ? host : `https://${host}`) : "http://localhost:3000",
   name: "LaunchXd",
-  title: "LaunchXd: agentic AI video editor for launch trailers",
-  description:
-    "Open-source AI video editor on your Claude subscription. Make launch trailers, motion graphics, sound design, captions and podcast clips by asking.",
+  title: "LaunchXd: AI video editor and content studio",
+  description: `From idea to finished post on your own Claude plan: launch films, video edits, thumbnails${RELEASED ? ", carousels" : ""} and post ideas. Free and open source.`,
   command: "npx launchxd",
   macCommand: "npx launchxd@latest app",
   repo: "https://github.com/rishabh21g/launchxd",
@@ -51,6 +52,11 @@ export const KEYWORDS = [
   "CapCut alternative",
   "Claude Code video skills",
   "OrionEdits alternative",
+  "how to make a product launch video",
+  "edit video with Claude Code",
+  "YouTube thumbnail maker for brands",
+  "resize video for social media",
+  ...(RELEASED ? ["LinkedIn carousel PDF maker", "content calendar for small teams"] : []),
   "LaunchXd",
 ];
 

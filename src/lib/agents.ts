@@ -13,6 +13,7 @@ export const AGENTS: Agent[] = [
   { job: "Sound and mix by", name: "Sound", skill: "launchxd-sound", mood: "listening" },
   { job: "Covers designed by", name: "Thumbnail", skill: "launchxd-thumbnail", mood: "showing" },
   { job: "Music, fonts and photos found by", name: "Scout", skill: "launchxd-assets", mood: "fixing" },
+  { job: "Your brand's look by", name: "Design", skill: "launchxd-design", mood: "showing", soon: true },
   { job: "Carousels and images by", name: "Posts", skill: "launchxd-posts", mood: "showing", soon: true },
   { job: "Why it works, explained by", name: "Decode", skill: "launchxd-decode", mood: "curious", soon: true },
   { job: "Web pages in 3D by", name: "Web", skill: "launchxd-web", mood: "rolling", soon: true },

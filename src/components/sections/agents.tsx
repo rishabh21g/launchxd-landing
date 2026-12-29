@@ -17,7 +17,7 @@ const TAIL = 0.6; // and the last
 // Kept out of the component: the reveal splits its text again whenever it is given a new element.
 const HEADING = (
   <h2 className="font-heading font-medium text-title">
-    {RELEASED ? "Eleven" : "Eight"} agents in the credits
+    {RELEASED ? "Twelve" : "Eight"} agents in the credits
   </h2>
 );
 

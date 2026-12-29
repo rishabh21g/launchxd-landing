@@ -74,6 +74,11 @@ export function SiteFooter() {
                 Features
               </Link>
             </li>
+            <li>
+              <Link href="/guides" className={link}>
+                Guides
+              </Link>
+            </li>
             {LINKS.map(([name, href]) => (
               <li key={name}>
                 <a href={href} className={link}>

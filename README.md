@@ -1,6 +1,6 @@
 # LaunchXd landing page
 
-The website of [LaunchXd](https://github.com/rishabh21g/launchxd), the agentic AI video studio that runs on your own Claude subscription: launch trailers, video editing, and inspiration from posts you love.
+The website of [LaunchXd](https://github.com/rishabh21g/launchxd), the AI video editor and content studio that runs on your own Claude subscription. It goes from idea to finished post: launch films, video edits, thumbnails, carousels and ideas for what to post next.
 
 The page is a film you scrub. Cue, the play wedge from the logo, reacts all the way down, and the timeline at the bottom is the navigation. It has the look of the app: flat charcoal, one soft fill, Schibsted Grotesk with headlines in Source Serif 4. `/features` shows everything LaunchXd can do, with a page for each feature.
 
@@ -27,9 +27,11 @@ What is not on npm yet is marked `soon` in `src/lib/features.ts` and `src/lib/ag
 | `src/lib/features.ts` | every feature, and the words on its page |
 | `src/lib/release.ts` | the switch between "Coming next" and out now |
 | `src/lib/agents.ts` | the agents |
+| `src/lib/guides.ts` | the guides at `/guides`, one for each search they answer |
 | `src/lib/compare.ts` | the comparison tables, their sources and the date they were checked |
 | `src/lib/questions.ts` | the questions, also used in structured data and `llms.txt` |
-| `src/lib/schema.ts`, `src/lib/og.tsx` | structured data, and the images shown when a link is shared |
+| `src/lib/schema.ts` | structured data |
+| `src/lib/og.tsx`, `src/lib/og-art.tsx` | the images shown when a link is shared, and the pictures drawn on them |
 | `src/components/cue/` | Cue and its moods |
 | `src/components/app/` | the pages of the app, drawn with made-up people, posts and plans |
 | `src/components/editor/` | the film and video editors, drawn after LaunchXd's own |
@@ -42,4 +44,4 @@ What is not on npm yet is marked `soon` in `src/lib/features.ts` and `src/lib/ag
 
 Next.js, Tailwind CSS, Base UI, GSAP and Motion, with free MIT components: `gooey-text-reveal` and `image-trail` from [Vengeance UI](https://www.vengeanceui.com), `infinite-marquee` from [Wensity UI](https://ui.wensity.com), and buttons, dialog and accordion after [shadcn/ui](https://ui.shadcn.com). The colour icons in `public/icons` are [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), MIT, Copyright (c) 2020 Microsoft Corporation.
 
-The painting is [Twilight in the Wilderness](https://www.clevelandart.org/art/1965.233) by Frederic Edwin Church, 1860, The Cleveland Museum of Art, CC0. The films' names and logos belong to their owners. The fonts in `assets/fonts` are Schibsted Grotesk and Source Serif 4, under the SIL Open Font License.
+The painting is [Twilight in the Wilderness](https://www.clevelandart.org/art/1965.233) by Frederic Edwin Church, 1860, The Cleveland Museum of Art, CC0. The films' names and logos belong to their owners. The fonts in `assets/fonts` are Instrument Sans, Schibsted Grotesk and Source Serif 4, under the SIL Open Font License.

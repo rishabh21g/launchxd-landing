@@ -11,19 +11,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { still, video } from "@/lib/films";
 import { gsap, MOTION, ScrollTrigger, STILL, useGSAP } from "@/lib/gsap";
 import { SITE } from "@/lib/site";
+import { today } from "@/lib/release";
 import { cn } from "@/lib/utils";
 
 /** What the headline's chip rolls through. `crops` are stills, one or two; without any it shows a waveform. */
-const MAKES: { word: string; crops: { film: string; crop?: string }[] }[] = [
+const MAKES = today<{ word: string; crops: { film: string; crop?: string }[]; soon?: boolean }>([
   { word: "launch trailers", crops: [{ film: "homy" }] },
   { word: "motion graphics", crops: [{ film: "contextdev" }] },
   { word: "sound design", crops: [] },
+  { word: "thumbnails", crops: [{ film: "skydive" }] },
   { word: "captions", crops: [{ film: "deepline", crop: "object-[50%_85%]" }] },
   { word: "inspiration", crops: [{ film: "traxy" }, { film: "godraw" }] },
+  { word: "carousels", crops: [{ film: "jellykit" }, { film: "escape" }], soon: true },
   { word: "podcast clips", crops: [{ film: "onehand" }] },
   { word: "kinetic type", crops: [{ film: "claude56" }] },
   { word: "talking heads", crops: [{ film: "deepline", crop: "object-top" }] },
-];
+]);
 const WAVE = [0.35, 0.7, 1, 0.55, 0.85, 0.4, 0.65];
 
 /** What it makes, inside the headline. It rolls to the next one, and its width follows the word. */
@@ -290,12 +293,12 @@ export function Opening() {
           <div data-words className="gutter pointer-events-auto relative z-10 flex flex-col items-center pt-[max(6.5rem,13svh)] text-center">
             <h1 className="font-heading font-medium text-[clamp(2.375rem,6.4vw,5.75rem)] leading-[1.1] tracking-[-0.022em]">
               <span className="sr-only">
-                Your agentic AI video editor for launch trailers, motion graphics, sound design, captions, inspiration, podcast clips, kinetic type and talking heads.
+                Your AI content studio and video editor, for {MAKES.map(({ word }) => word).join(", ")}.
               </span>
               <span aria-hidden className="block whitespace-nowrap">
                 <span className="block">
-                  Your agentic AI <br className="sm:hidden" />
-                  video editor
+                  Your AI <br className="sm:hidden" />
+                  content studio
                 </span>
                 <span className="block">
                   for <Chip />
@@ -303,7 +306,7 @@ export function Opening() {
               </span>
             </h1>
             <p className="mt-4 max-w-[64ch] text-lede text-balance text-muted-foreground sm:mt-5">
-              Describe it, watch it get made, and point at anything to change it. Runs on the Claude subscription you already have.
+              Go from an idea to a finished post. Describe it, watch it get made, and ask for any change. Runs on the Claude subscription you already have.
             </p>
             <Tabs defaultValue="browser" className="mt-6 w-full items-center gap-3 sm:mt-8">
               <TabsList aria-label="Where it runs">
