@@ -1,3 +1,4 @@
+import { CLAIMS } from "./pricing";
 import { RELEASED } from "./release";
 
 const host = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -6,7 +7,7 @@ export const SITE = {
   url: host ? (host.startsWith("http") ? host : `https://${host}`) : "http://localhost:3000",
   name: "LaunchXd",
   title: "LaunchXd: AI video editor and content studio",
-  description: `From idea to finished post on your own Claude plan: launch films, video edits, thumbnails${RELEASED ? ", carousels" : ""} and post ideas. Free and open source.`,
+  description: `From idea to finished post on your own Claude plan: launch films, video edits, thumbnails${RELEASED ? ", carousels" : ""} and post ideas. ${CLAIMS.summary}`,
   command: "npx launchxd",
   macCommand: "npx launchxd@latest app",
   repo: "https://github.com/rishabh21g/launchxd",
@@ -46,7 +47,7 @@ export const KEYWORDS = [
   "edit video with Claude",
   "Remotion",
   "4K video export",
-  "open source video editor",
+  ...(RELEASED ? [] : ["open source video editor"]),
   "Codex",
   "Descript alternative",
   "CapCut alternative",
@@ -85,6 +86,7 @@ export const SCENES: readonly { id: string; label: string; mood: Mood }[] = [
   { id: "agents", label: "Agents", mood: "crew" },
   { id: "next", label: "Next", mood: "curious" },
   { id: "compare", label: "Compare", mood: "curious" },
+  ...(RELEASED ? [{ id: "pricing", label: "Pricing", mood: "showing" } as const] : []),
   { id: "questions", label: "Questions", mood: "curious" },
   { id: "start", label: "Start", mood: "ready" },
 ];

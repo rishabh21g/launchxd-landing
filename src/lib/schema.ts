@@ -1,6 +1,8 @@
 import { FEATURES, type Feature } from "./features";
 import { GUIDES, WRITTEN, type Guide } from "./guides";
+import { FREE, PLANS } from "./pricing";
 import { QUESTIONS } from "./questions";
+import { RELEASED } from "./release";
 import { SITE } from "./site";
 
 const ID = { app: `${SITE.url}/#app`, site: `${SITE.url}/#site`, author: `${SITE.url}/#author` };
@@ -9,6 +11,24 @@ const crumbs = (...pages: [name: string, path: string][]) => ({
   "@type": "BreadcrumbList",
   itemListElement: [[SITE.name, ""], ...pages].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE.url}${path}` })),
 });
+
+const offer = (price: number, more?: object) => ({ "@type": "Offer", price: String(price), priceCurrency: "USD", ...more });
+/** Before Pro all of it is free, under MIT. After, there is a free part and three ways to pay, and the licence has no page of its own to link to. */
+const terms = () =>
+  RELEASED
+    ? {
+        offers: [
+          offer(FREE.price, { name: "Free", description: `${FREE.has.join(". ")}.` }),
+          ...PLANS.map(({ name, price, per, note, every }) =>
+            offer(price, {
+              name: `Pro, ${name.toLowerCase()}`,
+              description: `$${price} ${per}${note ? `, ${note}` : ""}.`,
+              ...(every && { priceSpecification: { "@type": "UnitPriceSpecification", price: String(price), priceCurrency: "USD", referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: every } } }),
+            }),
+          ),
+        ],
+      }
+    : { license: `${SITE.repo}/blob/main/LICENSE`, isAccessibleForFree: true, offers: offer(0) };
 
 export const homeSchema = () =>
   graph(
@@ -23,9 +43,7 @@ export const homeSchema = () =>
       applicationSubCategory: "AI video editor",
       operatingSystem: "macOS, Linux",
       softwareRequirements: "Node.js 22 or later, FFmpeg, Claude Code",
-      license: `${SITE.repo}/blob/main/LICENSE`,
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      ...terms(),
       featureList: FEATURES.map(({ name }) => name),
       author: { "@id": ID.author },
       sameAs: [SITE.repo, SITE.npm],

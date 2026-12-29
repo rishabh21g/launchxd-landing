@@ -1,0 +1,38 @@
+import { RELEASED } from "./release";
+
+/** What the version after 0.15.0 costs, in US dollars, and what is in it. Prices, limits and the licence are said here and nowhere else. */
+const MONTH = 15;
+const YEAR = 99;
+const FREE_IDEAS = "5 ideas a month";
+const FREE_LOOKS = "3 looks at competitors a week";
+const FILMS = "without a limit or a watermark";
+
+export const FREE = { price: 0, has: [`Films, video edits and export, ${FILMS}`, "Posts and carousels for X and LinkedIn", "1 workspace", FREE_IDEAS, FREE_LOOKS] };
+export const PRO = ["Every workspace", "Ideas without a limit", "A look at competitors every day", "Trends, creators and patterns", "The content calendar"];
+
+/** The first is the one to lead with. `every` is how often it is paid, as schema.org's unit code. */
+export const PLANS: readonly { name: string; price: number; per: string; note?: string; every?: "ANN" | "MON" }[] = [
+  { name: "Yearly", price: YEAR, per: "a year", note: `$${(YEAR / 12).toFixed(2)} a month`, every: "ANN" },
+  { name: "Monthly", price: MONTH, per: "a month", every: "MON" },
+  { name: "Founding", price: 149, per: "once", note: "first 100 buyers" },
+];
+
+export const PRO_PRICE = `$${MONTH} a month or $${YEAR} a year`;
+export const BUYING = "You buy Pro inside the app, and Dodo Payments mails you a licence key for 2 computers.";
+export const OWN_PLAN = "There is no account and there are no credits to buy. You need your own Claude or Codex plan.";
+export const LICENCE = "The app is under the LaunchXd licence, which is not open source. Its agents are open source under the MIT licence, and so is every version up to 0.15.0.";
+export const IDEAS_AND_LOOKS = `Free gives you ${FREE_IDEAS} and ${FREE_LOOKS}. LaunchXd Pro has no limit on ideas, and looks every day.`;
+export const IN_PRO = "Part of LaunchXd Pro.";
+
+/** What is said in more than one place, or as the whole claim, for the version that is out. */
+export const CLAIMS = RELEASED
+  ? {
+      summary: "Free to use, with a Pro plan.",
+      films: `Making and editing films is free, ${FILMS}.`,
+      footer: "The app is under the LaunchXd licence, and its agents are MIT licensed. Made by",
+    }
+  : {
+      summary: "Free and open source.",
+      films: "LaunchXd is free and open source.",
+      footer: "MIT licensed, made by",
+    };

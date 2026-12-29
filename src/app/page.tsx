@@ -7,6 +7,7 @@ import { Films } from "@/components/sections/films";
 import { Making } from "@/components/sections/making";
 import { Opening } from "@/components/sections/opening";
 import { Point } from "@/components/sections/point";
+import { Pricing } from "@/components/sections/pricing";
 import { Questions } from "@/components/sections/questions";
 import { Start } from "@/components/sections/start";
 import { Story } from "@/components/sections/story";
@@ -46,6 +47,7 @@ export default function Home() {
         <Agents />
         <Tour />
         <Compare />
+        <Pricing />
         <Questions />
         <Start />
       </main>

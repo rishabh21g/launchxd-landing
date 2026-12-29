@@ -1,3 +1,4 @@
+import { CLAIMS, IDEAS_AND_LOOKS, PRO_PRICE } from "./pricing";
 import { RELEASED, today } from "./release";
 import type { Mood } from "./site";
 
@@ -64,7 +65,7 @@ export const GUIDES = today<Guide>([
     asks: [
       { ask: "How long should a launch video be?", tell: "Long enough for one example and its result. The films on this site run from 15 to 43 seconds. If you are unsure, start with 20 to 30 seconds and add time only when something cannot be understood." },
       { ask: "Do I need to appear on camera?", tell: "No. A film from a brief has no camera in it. If you do want to speak, the talking-head agent edits your take, or writes a script and a shot list before you record." },
-      { ask: "What does it cost?", tell: "LaunchXd is free and open source. Its work counts towards your own Claude plan. Films are drawn with Remotion, which is free for individuals and companies of up to three people, and paid for larger ones." },
+      { ask: "What does it cost?", tell: `${CLAIMS.films} Its work counts towards your own Claude plan. Films are drawn with Remotion, which is free for individuals and companies of up to three people, and paid for larger ones.` },
     ],
     features: ["launch-films", "your-pages", "inspiration", "point-and-say", "export"],
   },
@@ -242,7 +243,7 @@ export const GUIDES = today<Guide>([
       { do: "Start from your own site", how: "Run LaunchXd, add your website and press Research my brand. It reads your site, then searches the web for your customers and for up to six competitors.", say: "npx launchxd" },
       { do: "Choose who counts", how: "Add the competitors that your customers would really compare you with, and turn down the rest. You can add others yourself, with their website and channels." },
       { do: "Look at how they post", how: "How you all post shows how often each of you posts and what does well. Look for a subject they return to, and one they leave out." },
-      { do: "Read the ideas", how: "Press Check now, or let it look once a day when you open LaunchXd. Each idea has an opening line, the text to post, and links to the posts it answers. Open those links before you trust the idea." },
+      { do: "Read the ideas", how: `Press Check now, or ${RELEASED ? "with Pro " : ""}let it look once a day when you open LaunchXd. Each idea has an opening line, the text to post, and links to the posts it answers. Open those links before you trust the idea.` },
       { do: "Make the one you believe in", how: "Press Make this to start a film or a post from it. The brief is yours to change. Take the question your competitor raised, and give your own answer." },
     ],
     facts: {
@@ -262,9 +263,9 @@ export const GUIDES = today<Guide>([
       "With Codex, the research goes by your own site and finds no competitors.",
     ],
     asks: [
-      { ask: "Is it free?", tell: "Yes for now. Competitors and ideas are a preview of LaunchXd Pro, open to everyone. Reading websites and YouTube costs nothing. The research and the ideas use your own Claude plan." },
+      { ask: "Is it free?", tell: `${RELEASED ? `Up to a limit. ${IDEAS_AND_LOOKS} It is ${PRO_PRICE}.` : "Yes for now. Competitors and ideas are a preview of LaunchXd Pro, open to everyone. Reading websites and YouTube costs nothing."} The research and the ideas use your own Claude plan.` },
       { ask: "How many competitors should I follow?", tell: "Few enough that you read their posts yourself. Three to six is a good start for a small team." },
-      { ask: "Does it run when LaunchXd is closed?", tell: "The look at your competitors does not. It waits until you open LaunchXd, then looks at most once a day by itself. Check now looks at once." },
+      { ask: "Does it run when LaunchXd is closed?", tell: `The look at your competitors does not. It waits until you open LaunchXd${RELEASED ? ". With Pro it then" : ", then"} looks at most once a day by itself. Check now looks at once.` },
     ],
     features: ["what-to-post", "brand-research", "launch-films"],
   },
@@ -302,6 +303,7 @@ export const GUIDES = today<Guide>([
       "Reminders show while LaunchXd is open, not on your phone.",
     ],
     asks: [
+      { ask: "Is the calendar free?", tell: `No. It is part of LaunchXd Pro, which is ${PRO_PRICE}. Making the films you plan is free.` },
       { ask: "How far ahead should I plan?", tell: "One or two weeks is enough for most small teams. Keep later ideas without a date, so moving them costs nothing." },
       { ask: "Can it post to Instagram or LinkedIn for me?", tell: "No. It saves the files, copies the text and opens the site. You press the button there, so it never needs access to your accounts." },
       { ask: "Does the calendar use my Claude plan?", tell: "Planning, moving and marking posts does not. Asking for ideas, films or posts does." },

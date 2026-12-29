@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRef } from "react";
 import { Cue } from "@/components/cue/cue";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
+import { CLAIMS } from "@/lib/pricing";
+import { RELEASED } from "@/lib/release";
 import { SITE } from "@/lib/site";
 
 /** The slant of the Xd in the logo. It is only used down here, so it is not loaded ahead. */
@@ -79,6 +81,13 @@ export function SiteFooter() {
                 Guides
               </Link>
             </li>
+            {RELEASED && (
+              <li>
+                <Link href="/#pricing" className={link}>
+                  Pricing
+                </Link>
+              </li>
+            )}
             {LINKS.map(([name, href]) => (
               <li key={name}>
                 <a href={href} className={link}>
@@ -88,7 +97,7 @@ export function SiteFooter() {
             ))}
           </ul>
           <p className="max-w-[80ch] text-sm text-muted-foreground">
-            MIT licensed, made by{" "}
+            {CLAIMS.footer}{" "}
             <a href="https://github.com/rishabh21g" className="underline underline-offset-4">
               rishabh21g
             </a>

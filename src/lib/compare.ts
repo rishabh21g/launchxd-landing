@@ -1,3 +1,5 @@
+import { PRO_PRICE } from "./pricing";
+import { RELEASED } from "./release";
 import { SITE } from "./site";
 
 /** When the facts below were last read on each product's own pages. */
@@ -45,14 +47,14 @@ export const COMPARISONS: readonly Comparison[] = [
       },
     ],
     rows: [
-      { about: "Price", cells: ["Free. Uses your own Claude or Codex plan", "Free at 720p with a watermark, then paid plans", "Free, with a paid Pro plan", "Subscription, after a 7-day trial"] },
+      { about: "Price", cells: [RELEASED ? `Free to make and edit films. Pro is ${PRO_PRICE}. Uses your own Claude or Codex plan` : "Free. Uses your own Claude or Codex plan", "Free at 720p with a watermark, then paid plans", "Free, with a paid Pro plan", "Subscription, after a 7-day trial"] },
       { about: "Edit by asking", cells: ["Yes, or click a thing and say the change", "Yes, with Underlord", "Yes, with EditPilot", "AI Assistant sorts clips and makes rough cuts"] },
       { about: "Edit by transcript", cells: ["Yes", "Yes", "Yes, on desktop", "Yes"] },
       { about: "Cut filler words", cells: ["Yes", "Yes", "Yes", "Yes"] },
       { about: "Motion graphics", cells: ["Designed and animated from your brief", "Clips and images from a prompt", "Templates", "Templates for titles and graphics"] },
       { about: "Join several clips", cells: ["Not yet, one video at a time", "Yes", "Yes", "Yes"] },
       { about: "Where it runs", cells: ["Your browser on macOS or Linux, or a Mac app", "Desktop and web", "Windows, Mac, phone and web", "Desktop and phone"] },
-      { about: "Open source", cells: ["Yes, MIT", "No", "No", "No"] },
+      { about: "Open source", cells: [RELEASED ? "Only its agents, MIT" : "Yes, MIT", "No", "No", "No"] },
     ],
   },
   {
@@ -84,7 +86,7 @@ export const COMPARISONS: readonly Comparison[] = [
       { about: "Follow a reference", cells: ["Takes the pace and look of a post you link", "Rebuilds a video file as an editable project", "Not listed", "Not listed"] },
       { about: "Extra API key", cells: ["None", "None to render on your computer", "None to render on your computer", "ElevenLabs, for the transcript"] },
       { about: "Works with", cells: ["Claude Code, Codex, Cursor", "Claude Code, Codex, Cursor, Gemini CLI", "Claude Code, Codex, OpenCode and more", "Claude Code, Codex and more"] },
-      { about: "Licence", cells: ["MIT. Films use Remotion, under its own licence", "Apache 2.0", "Remotion's own, free for up to 3 people", "MIT"] },
+      { about: "Licence", cells: [RELEASED ? "Agents MIT, the app under the LaunchXd licence. Films use Remotion, under its own" : "MIT. Films use Remotion, under its own licence", "Apache 2.0", "Remotion's own, free for up to 3 people", "MIT"] },
     ],
   },
   {
@@ -115,7 +117,7 @@ export const COMPARISONS: readonly Comparison[] = [
       },
     ],
     rows: [
-      { about: "Price", cells: ["Free", "$99 once, or $29 a month", "Free", "Free", "Free"] },
+      { about: "Price", cells: [RELEASED ? `Free to make and edit films. Pro is ${PRO_PRICE}` : "Free", "$29 a month, $99 a year, or once from $29, rising to $99", "Free", "Free", "Free"] },
       { about: "Launch films", cells: ["Yes, from a brief", "Made for short reels", "Yes, as editable layers", "Not listed", "Yes, 20 seconds from a product link"] },
       { about: "Edit your footage", cells: ["Yes, one video at a time", "Yes", "Yes, and joins clips", "Yes, and joins clips", "Not listed"] },
       { about: "Cuts by itself", cells: ["Pauses and filler words", "Pauses, filler words and retakes", "Pauses, filler words and retakes", "Pauses and repeated takes", "Not listed"] },
@@ -123,7 +125,7 @@ export const COMPARISONS: readonly Comparison[] = [
       { about: "Timeline", cells: ["Yes, in your browser", "Yes, in a desktop app", "Yes, in your browser", "Yes, in your browser", "None, you ask or edit the code"] },
       { about: "Works with", cells: ["Claude Code, Codex, Cursor", "Claude Code, Codex, Antigravity, OpenCode", "Claude Code, Codex and more", "Claude Code, Codex, any MCP app", "Agents that read skills, tested in Claude Code"] },
       { about: "Computers", cells: ["macOS and Linux", "macOS and Windows", "macOS, Windows and Linux", "macOS and Windows", "Not listed"] },
-      { about: "Licence", cells: ["MIT", "Paid app", "AGPL-3.0", "MIT", "MIT"] },
+      { about: "Licence", cells: [RELEASED ? "LaunchXd licence, its agents MIT" : "MIT", "Paid app", "AGPL-3.0", "MIT", "MIT"] },
     ],
   },
 ];

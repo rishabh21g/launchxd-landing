@@ -1,4 +1,5 @@
 import { AGENTS } from "./agents";
+import { IDEAS_AND_LOOKS, IN_PRO } from "./pricing";
 import { coming, RELEASED, today } from "./release";
 
 const ALL_GROUPS = [
@@ -75,8 +76,8 @@ const ALL: Feature[] = [
     group: "make",
     name: "Know what to post next",
     line: "It looks at what your competitors post, and brings you ideas of your own.",
-    points: ["Each idea has an opening line, the text to post, and links to what is behind it.", "Press Make this, and the brief for the film is written for you to change.", "It looks at their websites and YouTube once a day when you open LaunchXd, or when you ask."],
-    note: "X, LinkedIn and Instagram are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account. A preview of LaunchXd Pro, open to everyone for now.",
+    points: ["Each idea has an opening line, the text to post, and links to what is behind it.", "Press Make this, and the brief for the film is written for you to change.", RELEASED ? "It looks at their websites and YouTube when you ask. With Pro it also looks by itself, once a day when you open LaunchXd." : "It looks at their websites and YouTube once a day when you open LaunchXd, or when you ask."],
+    note: `X, LinkedIn and Instagram are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account. ${RELEASED ? IDEAS_AND_LOOKS : "A preview of LaunchXd Pro, open to everyone for now."}`,
   },
   {
     slug: "motion-and-type",
@@ -260,6 +261,7 @@ const ALL: Feature[] = [
     name: "A workspace for each brand",
     line: "Its look, audience, competitors, ideas and posts, kept in one place.",
     points: ["Give a name and a website, and the rest is researched. Every other step can be skipped.", "It can measure the look of your own videos. Nothing is used until you approve it.", "It is kept on your computer."],
+    note: "One workspace is free. More are part of LaunchXd Pro.",
   },
   {
     slug: "creators-and-trends",
@@ -268,7 +270,7 @@ const ALL: Feature[] = [
     name: "Creators and trends",
     line: "People worth following, and the posts that did better than is usual for them.",
     points: ["Creators are found on public pages, from the words of your field.", "A post is compared with what its own maker usually gets, not with everyone.", "Add a post yourself by its link."],
-    note: "X, LinkedIn, Instagram and TikTok are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account.",
+    note: `${IN_PRO} X, LinkedIn, Instagram and TikTok are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account.`,
   },
   {
     slug: "patterns",
@@ -278,6 +280,7 @@ const ALL: Feature[] = [
     line: "Its hook, beats, pace and sound, written down as a pattern to use again.",
     points: ["The post is measured first, then described.", "Its words, pictures and music are never taken.", "Save a pattern, and start a film of your own from it."],
     say: "/launchxd-decode",
+    note: IN_PRO,
   },
   {
     slug: "ideas-from-patterns",
@@ -286,6 +289,7 @@ const ALL: Feature[] = [
     name: "Ideas from what works",
     line: "Turn a pattern or a trend into an idea about your own product.",
     points: ["Each idea has an opening line, and says what it came from.", "Put it in the calendar, or make the film."],
+    note: "Trends, patterns and the calendar are part of LaunchXd Pro.",
   },
   {
     slug: "calendar",
@@ -294,7 +298,7 @@ const ALL: Feature[] = [
     name: "A calendar for every channel",
     line: "It plans, prepares and reminds you. You post it yourself.",
     points: ["For YouTube, X, LinkedIn, Instagram and TikTok, by month or week.", "Move a plan by dragging it, or with the keyboard.", "When it is time, copy the text and open the site."],
-    note: "LaunchXd never posts for you. It reminds you while it is open.",
+    note: `${IN_PRO} LaunchXd never posts for you. It reminds you while it is open.`,
   },
   {
     slug: "library-and-sounds",
