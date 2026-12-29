@@ -86,7 +86,7 @@ export const SCENES: readonly { id: string; label: string; mood: Mood }[] = [
   { id: "agents", label: "Agents", mood: "crew" },
   { id: "next", label: "Next", mood: "curious" },
   { id: "compare", label: "Compare", mood: "curious" },
-  ...(RELEASED ? [{ id: "pricing", label: "Pricing", mood: "showing" } as const] : []),
+  { id: "pricing", label: "Pricing", mood: "showing" },
   { id: "questions", label: "Questions", mood: "curious" },
   { id: "start", label: "Start", mood: "ready" },
 ];

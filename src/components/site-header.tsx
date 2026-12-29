@@ -8,7 +8,6 @@ import { CopyButton } from "@/components/copy-button";
 import { Cue } from "@/components/cue/cue";
 import { Button } from "@/components/ui/button";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { RELEASED } from "@/lib/release";
 import { MOODS, SCENES, SITE, type Mood } from "@/lib/site";
 import { useScene } from "@/lib/use-scene";
 import { cn } from "@/lib/utils";
@@ -43,11 +42,9 @@ export function SiteHeader({ mood: fixed }: { mood?: Mood }) {
           <Link href="/compare" className="focus-ring rounded-md max-sm:hidden hover:underline hover:underline-offset-4">
             Compare
           </Link>
-          {RELEASED && (
-            <Link href="/#pricing" className="focus-ring rounded-md max-lg:hidden hover:underline hover:underline-offset-4">
-              Pricing
-            </Link>
-          )}
+          <Link href="/#pricing" className="focus-ring rounded-md max-lg:hidden hover:underline hover:underline-offset-4">
+            Pricing
+          </Link>
           <Link href="/#films" className="focus-ring rounded-md max-sm:hidden hover:underline hover:underline-offset-4">
             Films
           </Link>

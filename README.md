@@ -17,7 +17,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the site's address when you deploy, so links in se
 
 ## At a release
 
-What is not on npm yet is marked `soon` in `src/lib/features.ts` and `src/lib/agents.ts`, and is shown only as "Coming next". When the version is out, set `RELEASED` to `true` in `src/lib/release.ts`: everything marked moves to the rest and gets its pages. The prices come with it, and every word about price and licence changes: 0.15.0 is free and MIT, and the next version has LaunchXd Pro and its own licence. Those facts are in `src/lib/pricing.ts`.
+What is not on npm yet is marked `soon` in `src/lib/features.ts` and `src/lib/agents.ts`, and is shown only as "Coming next". When the version is out, set `RELEASED` to `true` in `src/lib/release.ts`: everything marked moves to the rest and gets its pages. Until then the pricing section shows Pro as coming, with its planned prices and nothing to buy. The switch changes every word about price and licence: 0.15.0 is free and MIT, and the next version has LaunchXd Pro and its own licence. Those facts are in `src/lib/pricing.ts`.
 
 ## Where things are
 

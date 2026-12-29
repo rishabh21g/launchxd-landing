@@ -1,4 +1,4 @@
-import { BUYING, CLAIMS, IDEAS_AND_LOOKS, LICENCE, OWN_PLAN, PRO_PRICE } from "./pricing";
+import { BUYING, CLAIMS, IDEAS_AND_LOOKS, LICENCE, LICENCE_NEXT, OWN_PLAN, PLANNED, PRO_PRICE, STAYS_FREE } from "./pricing";
 import { RELEASED } from "./release";
 import { SITE } from "./site";
 
@@ -21,7 +21,7 @@ export const QUESTIONS = [
         { ask: "How do I get Pro?", tell: `${BUYING} Making and editing films needs no key.` },
         { ask: "Is LaunchXd open source?", tell: LICENCE },
       ]
-    : []),
+    : [{ ask: "Will LaunchXd stay free?", tell: `${STAYS_FREE} ${PLANNED} ${LICENCE_NEXT}` }]),
   {
     ask: "How is it different from Descript or CapCut?",
     tell: `All three can cut a video by its transcript. LaunchXd also designs and animates a launch film from a brief${RELEASED ? "" : ", is open source,"} and runs on your own Claude plan. Descript and CapCut are finished apps that join several clips, which LaunchXd cannot do yet.`,
