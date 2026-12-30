@@ -6,7 +6,7 @@ import { SITE } from "./site";
 export const QUESTIONS = [
   {
     ask: "What is LaunchXd?",
-    tell: `LaunchXd is an ${RELEASED ? "" : "open-source "}AI video editor and content studio that takes you from an idea to a finished post. It learns your brand, suggests what to post, and makes launch films, video edits, ${RELEASED ? "thumbnails, and carousels for X and LinkedIn" : "and thumbnails"}. AI agents do the work on your computer, and you say what should change. You publish the post yourself. It runs on the Claude subscription you already have.`,
+    tell: `LaunchXd is an ${RELEASED ? "" : "open-source "}AI video editor and content studio that takes you from an idea to a finished post. It learns your brand, suggests what to post, and makes launch films, video edits, ${RELEASED ? "thumbnails, and carousels for LinkedIn, Instagram and X" : "and thumbnails"}. AI agents do the work on your computer, and you say what should change. ${RELEASED ? "You post it yourself, or schedule it with Postiz." : "You publish the post yourself."} It runs on the Claude subscription you already have.`,
   },
   {
     ask: "Does it really run on my Claude subscription?",
@@ -14,7 +14,7 @@ export const QUESTIONS = [
   },
   {
     ask: "What does it cost?",
-    tell: `${RELEASED ? `${CLAIMS.films} LaunchXd Pro is ${PRO_PRICE}, and is for planning what to make: more workspaces, ideas without a limit, trends and the calendar. ${OWN_PLAN}` : "LaunchXd is free and open source under the MIT licence. You pay only for your own Claude or Codex plan."} Films are drawn with Remotion, which is free for individuals and companies of up to three people, and paid for larger ones.`,
+    tell: `${RELEASED ? `${CLAIMS.films} LaunchXd Pro is ${PRO_PRICE}, and is for planning what to make: more workspaces, ideas and clips without a limit, posts in your voice, trends and the calendar. ${OWN_PLAN}` : "LaunchXd is free and open source under the MIT licence. You pay only for your own Claude or Codex plan."} Films are drawn with Remotion, which is free for individuals and companies of up to three people, and paid for larger ones.`,
   },
   ...(RELEASED
     ? [
@@ -28,7 +28,7 @@ export const QUESTIONS = [
   },
   {
     ask: "Can I edit a video I already have?",
-    tell: "Yes. Drop in one MP4, MOV, WebM or MKV of up to 4 GB. Your file is copied and never changed. Speech is written down on your computer, in English for now. Joining several clips is not possible yet.",
+    tell: `Yes. Drop in one MP4, MOV, WebM or MKV of up to ${RELEASED ? "2 GB and 30 minutes" : "4 GB"}. Your file is copied and never changed. Speech is written down on your computer, in English for now. Joining several clips is not possible yet.`,
   },
   {
     ask: "Does it edit every video the same way?",

@@ -7,10 +7,12 @@ const FOUNDING = 149;
 const FOUNDERS = "first 100 buyers";
 const FREE_IDEAS = "5 ideas a month";
 const FREE_LOOKS = "3 looks at competitors a week";
+const FREE_FINDS = "2 searches for clips a month";
+const FREE_EDITS = "1 fully edited clip a month";
 const FILMS = "without a limit or a watermark";
 
-export const FREE = { price: 0, has: [`Films, video edits and export, ${FILMS}`, "Posts and carousels for X and LinkedIn", "1 workspace", FREE_IDEAS, FREE_LOOKS] };
-export const PRO = ["A workspace for each brand", "Ideas without a limit", "A look at competitors every day", "Trends, creators and patterns", "The content calendar"];
+export const FREE = { price: 0, has: [`Films, video edits and export, ${FILMS}`, "Posts, carousels and banners, with your own photos", "1 workspace", FREE_IDEAS, FREE_LOOKS, `${FREE_FINDS}, and ${FREE_EDITS}`] };
+export const PRO = ["A workspace for each brand", "Ideas without a limit", "Clips from long videos, found and edited without a limit", "A look at competitors every day", "Trends, creators and patterns, on a schedule", "Posts in your own voice", "The content calendar, and scheduling with Postiz"];
 
 /** What people have today, in 0.15.0. Its ideas have no limit yet, so the limits above are not said before the release. */
 export const FREE_TODAY = [`Films, video edits and export, ${FILMS}`, "Thumbnails from your film", "Your brand's look, taken from your website", "Post ideas and a look at your competitors, a preview of Pro that is open to everyone for now", "The source code, under the MIT licence"];
@@ -30,6 +32,7 @@ export const OWN_PLAN = "There is no account and there are no credits to buy. Yo
 export const LICENCE = "The app is under the LaunchXd licence, which is not open source. Its agents are open source under the MIT licence, and so is every version up to 0.15.0.";
 export const LICENCE_NEXT = "Every version up to 0.15.0 stays open source under the MIT licence. The app in the next version comes under its own licence, which is not open source, and its agents stay under MIT.";
 export const IDEAS_AND_LOOKS = `Free gives you ${FREE_IDEAS} and ${FREE_LOOKS}. LaunchXd Pro has no limit on ideas, and looks every day.`;
+export const FREE_CLIPS = `Free gives you ${FREE_FINDS} and ${FREE_EDITS}.`;
 export const IN_PRO = "Part of LaunchXd Pro.";
 
 /** What is said in more than one place, or as the whole claim, for the version that is out. */

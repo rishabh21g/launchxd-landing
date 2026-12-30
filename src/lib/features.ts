@@ -1,5 +1,5 @@
 import { AGENTS } from "./agents";
-import { IDEAS_AND_LOOKS, IN_PRO } from "./pricing";
+import { FREE_CLIPS, IDEAS_AND_LOOKS, IN_PRO } from "./pricing";
 import { coming, RELEASED, today } from "./release";
 
 const ALL_GROUPS = [
@@ -246,6 +246,49 @@ const ALL: Feature[] = [
     film: "godraw",
   },
   {
+    slug: "clips-from-long-videos",
+    group: "edit",
+    soon: true,
+    name: "Clips from a long video",
+    line: "Give it a talk or a podcast, and get short clips that stand by themselves.",
+    points: ["Say how many, how long and in which shape. Each clip starts and ends on a whole sentence.", "The crop looks for the people, and captions keep clear of faces.", "Play them, move their edges, tick the ones you want, and export them together.", "Edit clips gives each one a full edit in your brand, with its own chat and timeline."],
+    note: `From a video of up to 30 minutes. ${FREE_CLIPS} LaunchXd Pro has no limit.`,
+  },
+  {
+    slug: "carousels",
+    group: "make",
+    soon: true,
+    name: "Posts and carousels",
+    line: "Images for LinkedIn, Instagram and X, in one style made from your brand.",
+    points: ["Pick one of three styles, and every later post follows it.", "Say what it is about, or let it search the web for what is worth a post now, with the source beside each fact.", "Click any part of a slide and change it, as in a film.", "Save PNG or JPG images, or the PDF for a LinkedIn carousel, with the text to post."],
+    note: "Finding topics needs Claude Code.",
+  },
+  {
+    slug: "your-photos",
+    group: "make",
+    soon: true,
+    name: "Put yourself in it",
+    line: "Your own photos, clips and screenshots, in posts and in videos.",
+    points: ["Drop or paste photos of you, your team or your product. People are never redrawn or retouched.", "Give a screenshot or a link of a post you like. Yours follows its layout, never its words or pictures.", "Keep the photos you use often, and save a whole setup as a preset."],
+  },
+  {
+    slug: "banners",
+    group: "make",
+    soon: true,
+    name: "Banners for your profiles",
+    line: "For LinkedIn, X and YouTube, or in a size of your own.",
+    points: ["Each file has the exact size the site asks for.", "Words stay clear of where your profile picture sits.", "They follow the same brand style as your posts."],
+  },
+  {
+    slug: "your-voice",
+    group: "plan",
+    soon: true,
+    name: "Posts that sound like you",
+    line: "It learns how you write from your own posts, or from a voice guide.",
+    points: ["Upload PDF, Markdown or text files, paste your posts, or answer five questions.", "Read what it learned and change any of it. Nothing is used until you say so.", "Then new posts, topics and ideas follow your voice."],
+    note: IN_PRO,
+  },
+  {
     slug: "3d-web-pages",
     group: "make",
     soon: true,
@@ -269,7 +312,7 @@ const ALL: Feature[] = [
     soon: true,
     name: "Creators and trends",
     line: "People worth following, and the posts that did better than is usual for them.",
-    points: ["Creators are found on public pages, from the words of your field.", "A post is compared with what its own maker usually gets, not with everyone.", "Add a post yourself by its link."],
+    points: ["Creators are found on public pages, from the words of your field.", "A post is compared with what its own maker usually gets, not with everyone.", "It looks by itself on the days and at the time you choose, while LaunchXd is open, and tells you when a post goes viral.", "Add a post yourself by its link."],
     note: `${IN_PRO} X, LinkedIn, Instagram and TikTok are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account.`,
   },
   {
@@ -296,9 +339,18 @@ const ALL: Feature[] = [
     group: "plan",
     soon: true,
     name: "A calendar for every channel",
-    line: "It plans, prepares and reminds you. You post it yourself.",
-    points: ["For YouTube, X, LinkedIn, Instagram and TikTok, by month or week.", "Move a plan by dragging it, or with the keyboard.", "When it is time, copy the text and open the site."],
-    note: `${IN_PRO} LaunchXd never posts for you. It reminds you while it is open.`,
+    line: "One plan for each idea, with its film or post, its text and its time.",
+    points: ["For YouTube, X, LinkedIn, Instagram and TikTok, by month or week.", "Move a plan by dragging it, or with the keyboard.", "When it is time, copy the text and open the site, or let Postiz post it."],
+    note: `${IN_PRO} It reminds you while it is open.`,
+  },
+  {
+    slug: "schedule-posts",
+    group: "plan",
+    soon: true,
+    name: "Schedule it with Postiz",
+    line: "Connect your Postiz account, and a plan goes out at its time.",
+    points: ["You see the account, the time, the text and the files first. Nothing goes out until you say yes.", "Change your mind before its time, and take it back.", "The calendar shows what was posted, with its link, and says why when a post failed."],
+    note: `${IN_PRO} Needs your own Postiz account, in its cloud or on your server.`,
   },
   {
     slug: "library-and-sounds",

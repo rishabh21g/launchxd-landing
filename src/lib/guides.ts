@@ -80,7 +80,7 @@ export const GUIDES = today<Guide>([
     steps: [
       { do: "Get the three things it needs", how: "Install Node.js 22 or later, FFmpeg, and Claude Code, and sign in to Claude Code with your own plan. On a Mac, brew install ffmpeg does the second one." },
       { do: "Open the editor", how: "This installs the agents and opens the editor in your browser. Choose to edit a video on the start screen.", say: "npx launchxd" },
-      { do: "Add your video", how: "Drop in one MP4, MOV, WebM, M4V or MKV of up to 4 GB. It is copied, and your own file is never changed. Speech is written down on your computer." },
+      { do: "Add your video", how: `Drop in one MP4, MOV, WebM, M4V or MKV of up to ${RELEASED ? "2 GB and 30 minutes" : "4 GB"}. It is copied, and your own file is never changed. Speech is written down on your computer.` },
       { do: "Ask for the whole edit, or one thing", how: "Press Edit it for me for cuts, captions, titles, zooms and sound in one go. Or type a single change.", say: "Cut the pauses. Zoom in when I say the price." },
       { do: "Correct it by hand", how: "Drag over words in the transcript and press Delete to cut them. Split with S, trim by dragging an edge, and undo with Cmd or Ctrl and Z. This part uses no agent." },
       { do: "Export", how: "Press Export, or type it with a size and a folder.", say: "Export in 4K to ~/Desktop as launch" },
@@ -208,7 +208,7 @@ export const GUIDES = today<Guide>([
     ],
     facts: {
       name: "What you can make",
-      line: "The same brand style works for LinkedIn and for X.",
+      line: "The same brand style works for LinkedIn, Instagram and X.",
       rows: [
         ["LinkedIn carousel", "5 to 10 slides, 1080 by 1350 pixels, in one PDF. Each slide is also saved as a picture."],
         ["LinkedIn image", "One picture, 4:5 or square."],
@@ -219,8 +219,8 @@ export const GUIDES = today<Guide>([
       ],
     },
     not: [
-      "It never posts for you, never signs in to LinkedIn or X, and never asks for your password.",
-      "It does not schedule posts on either site, and has no analytics.",
+      "It never signs in to LinkedIn or X, never asks for your password, and posts nothing without your yes.",
+      "It has no analytics. Scheduling is in the calendar, through your own Postiz account, and is part of LaunchXd Pro.",
       "It does not make up numbers, customers or quotes.",
       "Designing styles and posts uses your own Claude or Codex plan.",
     ],
@@ -275,7 +275,7 @@ export const GUIDES = today<Guide>([
     name: "Keep a content calendar you can finish",
     title: "Content calendar for founders and small teams | LaunchXd",
     description: "Plan one idea for each channel, with its film, text and time in one place. A simple weekly rhythm, and what LaunchXd's calendar does and does not do.",
-    answer: "Plan fewer posts, and give each one a date, a channel, a file and its text. LaunchXd's calendar keeps those together and says when it is time. You post by hand. It lives on one computer, so in a small team one person keeps it.",
+    answer: "Plan fewer posts, and give each one a date, a channel, a file and its text. LaunchXd's calendar keeps those together and says when it is time. You post by hand, or schedule it with your own Postiz account. It lives on one computer, so in a small team one person keeps it.",
     mood: "ready",
     steps: [
       { do: "Decide what you can keep up", how: "Count the hours you really have, not the posts you wish for. One good film, used on several channels, is a fair week for one person." },
@@ -283,7 +283,7 @@ export const GUIDES = today<Guide>([
       { do: "Fill it from ideas", how: "Open Calendar. Ideas that have no date yet wait at the side. Drag one to a day, or press New plan to start your own." },
       { do: "Give each channel its own text", how: "One plan can go to several channels. Use the same text and time everywhere, or write each one by itself. It warns you when a text is too long for a channel." },
       { do: "Attach what is finished", how: "Pick the film or the post it belongs to. When the day comes, the calendar hands over the shape that suits the channel, and holds back a video from before your last change." },
-      { do: "Post it, then mark it", how: "While LaunchXd is open, it tells you when it is time. Copy the text, open the site, add the file and post. Then press Mark as posted." },
+      { do: "Post it, then mark it", how: "While LaunchXd is open, it tells you when it is time. Copy the text, open the site, add the file and post. Then press Mark as posted. Or connect Postiz and press Schedule with Postiz: you see the account, time, text and files, and say yes." },
     ],
     facts: {
       name: "A week for one person",
@@ -297,7 +297,7 @@ export const GUIDES = today<Guide>([
       ],
     },
     not: [
-      "It never publishes. No post goes out unless you post it yourself.",
+      "Nothing goes out by itself. You post it, or say yes to each post that Postiz sends.",
       "It has no shared logins, comments or approvals. For several editors in one calendar, use a shared sheet or a scheduling service.",
       "It has no analytics, so it cannot tell you the best time to post.",
       "Reminders show while LaunchXd is open, not on your phone.",
@@ -305,7 +305,7 @@ export const GUIDES = today<Guide>([
     asks: [
       { ask: "Is the calendar free?", tell: `No. It is part of LaunchXd Pro, which is ${PRO_PRICE}. Making the films you plan is free.` },
       { ask: "How far ahead should I plan?", tell: "One or two weeks is enough for most small teams. Keep later ideas without a date, so moving them costs nothing." },
-      { ask: "Can it post to Instagram or LinkedIn for me?", tell: "No. It saves the files, copies the text and opens the site. You press the button there, so it never needs access to your accounts." },
+      { ask: "Can it post to Instagram or LinkedIn for me?", tell: "Through Postiz, yes. Connect your own Postiz account, and it posts at the time you planned once you have said yes. Without it, LaunchXd saves the files, copies the text and opens the site, and you press the button there." },
       { ask: "Does the calendar use my Claude plan?", tell: "Planning, moving and marking posts does not. Asking for ideas, films or posts does." },
     ],
     features: ["what-to-post", "export", "thumbnails", "your-account"],

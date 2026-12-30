@@ -19,7 +19,7 @@ const STEPS: Step[] = [
   { view: "creators", look: "20% 36%", title: "Find a creator", text: "People worth following in your field, found on public pages.", icon: "creators", carry: "Small Rooms" },
   { view: "pattern", look: "20% 66%", title: "See why a post works", text: "Its hook, its beats and its pace. Never its words or pictures.", icon: "patterns", carry: "One question, one take" },
   { view: "ideas", look: "18% 28%", title: "Turn it into your idea", text: "The same shape, about your own product, with an opening line.", icon: "ideas", carry: "The tab you never closed" },
-  { view: "calendar", look: "36% 26%", title: "Plan it in the calendar", text: "LaunchXd prepares the post and reminds you. You post it yourself.", icon: "calendar", carry: "The 3rd, 09:00" },
+  { view: "calendar", look: "36% 26%", title: "Plan it in the calendar", text: "LaunchXd prepares the post. Post it yourself, or schedule it with Postiz.", icon: "calendar", carry: "The 3rd, 09:00" },
   { view: "home", look: "50% 50%", title: "Then make the film", text: "The idea becomes the brief, and you change what you like.", icon: "home", carry: "Your next film" },
 ];
 const NAMES = STEPS.map(({ title }) => title);
@@ -30,7 +30,7 @@ const MOVE = 0.55;
 const startOf = (i: number) => i * HOLD;
 const LENGTH = STEPS.length * HOLD;
 
-const REST = ["workspaces", "library-and-sounds", "3d-web-pages"].flatMap((slug) => [...FEATURES, ...COMING].filter((feature) => feature.slug === slug));
+const REST = ["clips-from-long-videos", "carousels", "schedule-posts", "your-voice", "workspaces", "library-and-sounds", "3d-web-pages"].flatMap((slug) => [...FEATURES, ...COMING].filter((feature) => feature.slug === slug));
 
 /** One thing followed through the app: each page comes up over the last, the camera leans in, and what was found there is carried on. */
 function Flow() {
