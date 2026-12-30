@@ -7,7 +7,7 @@ import { Viewfinder } from "@/components/brand";
 import { Command } from "@/components/command";
 import { GooeyTextReveal } from "@/components/ui/gooey-text-reveal";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
-import { BUYING, FREE, FREE_TODAY, OWN_PLAN, PLANS, PRO, STAYS_FREE } from "@/lib/pricing";
+import { BUYING, FREE, OWN_PLAN, PLANS, PRO, STAYS_FREE } from "@/lib/pricing";
 import { RELEASED } from "@/lib/release";
 import { SITE } from "@/lib/site";
 
@@ -57,14 +57,14 @@ export function Pricing() {
     <section ref={root} id="pricing" className="ground-ink gutter py-24 sm:py-36">
       <div className="mx-auto max-w-7xl">
         <GooeyTextReveal mode="scroll">
-          <h2 className="font-heading font-medium text-title">{RELEASED ? "Free to make, Pro to plan" : "LaunchXd Pro is coming"}</h2>
+          <h2 className="font-heading font-medium text-title">{RELEASED ? "Free to edit, Pro to post" : "LaunchXd Pro is coming"}</h2>
         </GooeyTextReveal>
-        {!RELEASED && <p className="mt-4 max-w-[52ch] text-lede text-muted-foreground">Know what to make next, and when to post it. {STAYS_FREE}</p>}
+        {!RELEASED && <p className="mt-4 max-w-[52ch] text-lede text-muted-foreground">An app of its own for posts: what to make next, and when it goes out. {STAYS_FREE}</p>}
         <div className="mt-10 grid gap-4 sm:mt-14 lg:grid-cols-2">
           <div className="rounded-xl bg-fill p-6 sm:p-8">
-            <h3 className="text-lg font-medium">{RELEASED ? "Free" : "LaunchXd today"}</h3>
-            <Price amount={FREE.price} per={RELEASED ? undefined : "free and open source"} />
-            <Has things={RELEASED ? FREE.has : FREE_TODAY} />
+            <h3 className="text-lg font-medium">LaunchXd</h3>
+            <Price amount={FREE.price} per="free and open source" />
+            <Has things={FREE.has} />
           </div>
           <div data-pro className="relative rounded-xl bg-fill-strong p-6 sm:p-8">
             {!RELEASED && (
@@ -74,7 +74,7 @@ export function Pricing() {
             )}
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <h3 className="text-lg font-medium">Pro, {LEAD.name.toLowerCase()}</h3>
-              {!RELEASED && <Badge className="h-7 px-2.5 text-sm">Coming in the next version</Badge>}
+              {!RELEASED && <Badge className="h-7 px-2.5 text-sm">Coming next</Badge>}
             </div>
             <Price amount={LEAD.price} per={RELEASED ? `${LEAD.per}, ${LEAD.note}` : `${LEAD.per} (${LEAD.note}), planned price`} />
             <Has things={PRO} />

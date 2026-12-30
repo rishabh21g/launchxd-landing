@@ -30,7 +30,7 @@ const MOVE = 0.55;
 const startOf = (i: number) => i * HOLD;
 const LENGTH = STEPS.length * HOLD;
 
-const REST = ["clips-from-long-videos", "carousels", "schedule-posts", "your-voice", "workspaces", "library-and-sounds", "3d-web-pages"].flatMap((slug) => [...FEATURES, ...COMING].filter((feature) => feature.slug === slug));
+const REST = ["clips-from-long-videos", "what-to-post", "carousels", "schedule-posts", "your-voice", "workspaces", "library-and-sounds"].flatMap((slug) => [...FEATURES, ...COMING].filter((feature) => feature.slug === slug));
 
 /** One thing followed through the app: each page comes up over the last, the camera leans in, and what was found there is carried on. */
 function Flow() {
@@ -85,7 +85,7 @@ function Flow() {
         <div className="gutter relative mx-auto flex h-full max-w-[104rem] flex-col justify-center gap-8 pt-18 pb-4 sm:gap-10 sm:pt-20 sm:pb-8 lg:grid lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-center lg:gap-14 lg:pb-24">
           <div>
             <h2 className="font-heading font-medium text-title">{RELEASED ? "Know what to make next" : "Coming next"}</h2>
-            {!RELEASED && <p className="mt-3 max-w-[40ch] text-muted-foreground motion-safe:max-sm:hidden">These parts are being finished for the next version. You cannot use them yet.</p>}
+            {!RELEASED && <p className="mt-3 max-w-[40ch] text-muted-foreground motion-safe:max-sm:hidden">These parts are being finished for LaunchXd Pro, an app of its own. You cannot use them yet.</p>}
             <div className="mt-5 grid gap-8 motion-safe:items-start motion-safe:gap-0 sm:mt-12">
               {STEPS.map(({ title, text }, i) => (
                 <div key={title} data-step={i} className="motion-safe:[grid-area:1/1]">
@@ -128,7 +128,7 @@ function Flow() {
   );
 }
 
-/** From somebody else's post to a film of your own, told by the scroll. Then the other parts of the next version. */
+/** From somebody else's post to a film of your own, told by the scroll. Then the other parts of Pro. */
 export function Tour() {
   return (
     <section id="next" className="ground-ink relative">

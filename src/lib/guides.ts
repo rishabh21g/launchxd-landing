@@ -1,9 +1,9 @@
-import { CLAIMS, IDEAS_AND_LOOKS, PRO_PRICE } from "./pricing";
-import { RELEASED, today } from "./release";
+import { CLAIMS, PRO_PRICE } from "./pricing";
+import { today } from "./release";
 import type { Mood } from "./site";
 
 /** When the guides were last read against LaunchXd's own code. */
-export const WRITTEN = "2026-12-29";
+export const WRITTEN = "2026-12-30";
 
 export type Guide = {
   slug: string;
@@ -24,7 +24,7 @@ export type Guide = {
   asks: { ask: string; tell: string }[];
   /** features this leans on, by slug */
   features: string[];
-  /** about something that is not on npm yet */
+  /** about something that is only in LaunchXd Pro */
   soon?: boolean;
 };
 
@@ -80,7 +80,7 @@ export const GUIDES = today<Guide>([
     steps: [
       { do: "Get the three things it needs", how: "Install Node.js 22 or later, FFmpeg, and Claude Code, and sign in to Claude Code with your own plan. On a Mac, brew install ffmpeg does the second one." },
       { do: "Open the editor", how: "This installs the agents and opens the editor in your browser. Choose to edit a video on the start screen.", say: "npx launchxd" },
-      { do: "Add your video", how: `Drop in one MP4, MOV, WebM, M4V or MKV of up to ${RELEASED ? "2 GB and 30 minutes" : "4 GB"}. It is copied, and your own file is never changed. Speech is written down on your computer.` },
+      { do: "Add your video", how: "Drop in one MP4, MOV, WebM, M4V or MKV of up to 4 GB. It is copied, and your own file is never changed. Speech is written down on your computer." },
       { do: "Ask for the whole edit, or one thing", how: "Press Edit it for me for cuts, captions, titles, zooms and sound in one go. Or type a single change.", say: "Cut the pauses. Zoom in when I say the price." },
       { do: "Correct it by hand", how: "Drag over words in the transcript and press Delete to cut them. Split with S, trim by dragging an edge, and undo with Cmd or Ctrl and Z. This part uses no agent." },
       { do: "Export", how: "Press Export, or type it with a size and a folder.", say: "Export in 4K to ~/Desktop as launch" },
@@ -121,7 +121,7 @@ export const GUIDES = today<Guide>([
     demo: "thumbnails",
     steps: [
       { do: "Write the promise", how: "Finish this sentence: someone who wants this clicks, and gets that. If the video does not deliver it, choose another promise." },
-      { do: "Save your brand once", how: "Give your website and press Research my brand. It measures your colours and type and collects your logos. Check them, and change what is wrong. New films start from this kit." },
+      { do: "Save your brand once", how: "Give your website and press Read my website. It measures your colours and type and collects your logos. Check them, and change what is wrong. New films start from this kit." },
       { do: "Ask for three options", how: "Open the thumbnails from the Export window and press Make 3 options, or type the command in the chat. Each option starts from a different idea, not the same idea in three colours.", say: "/launchxd-thumbnail" },
       { do: "Judge them small", how: "Look at each one as wide as two thumbs. You should see one subject and read the words at once. The agent makes the same check." },
       { do: "Pick one, then the other shapes", how: "Press Make other sizes. The picture is laid out again for wide, tall, square and 4:5, not just cropped. Then save it and upload it yourself." },
@@ -185,7 +185,6 @@ export const GUIDES = today<Guide>([
     asks: [
       { ask: "Does resizing lower the quality?", tell: "A filled shape is drawn from the source, not cut from a finished export. Filling a tall shape from a wide recording does use a smaller part of the picture, so start with 4K footage when you can." },
       { ask: "Does each shape take extra time?", tell: "Yes. Each filled shape is drawn by itself and adds its own time. Backdrops add little." },
-      ...(RELEASED ? [{ ask: "Can one video also become a text post?", tell: "Yes. In Posts, say what the video is about, and the agent designs images for X or a carousel for LinkedIn, with the text to go with them. It works from what you write, not from the video file." }] : []),
     ],
     features: ["export", "captions-titles-zooms", "cut-by-words", "thumbnails"],
   },
@@ -233,6 +232,7 @@ export const GUIDES = today<Guide>([
   },
   {
     slug: "competitor-content-research",
+    soon: true,
     name: "See what your competitors post",
     title: "Competitor content research for small teams | LaunchXd",
     description: "Pick a few competitors, look at what they post and how often, and answer it with your own angle. The steps by hand, and what LaunchXd can read for you.",
@@ -243,7 +243,7 @@ export const GUIDES = today<Guide>([
       { do: "Start from your own site", how: "Run LaunchXd, add your website and press Research my brand. It reads your site, then searches the web for your customers and for up to six competitors.", say: "npx launchxd" },
       { do: "Choose who counts", how: "Add the competitors that your customers would really compare you with, and turn down the rest. You can add others yourself, with their website and channels." },
       { do: "Look at how they post", how: "How you all post shows how often each of you posts and what does well. Look for a subject they return to, and one they leave out." },
-      { do: "Read the ideas", how: `Press Check now, or ${RELEASED ? "with Pro " : ""}let it look once a day when you open LaunchXd. Each idea has an opening line, the text to post, and links to the posts it answers. Open those links before you trust the idea.` },
+      { do: "Read the ideas", how: "Press Check now, or let it look once a day when you open LaunchXd. Each idea has an opening line, the text to post, and links to the posts it answers. Open those links before you trust the idea." },
       { do: "Make the one you believe in", how: "Press Make this to start a film or a post from it. The brief is yours to change. Take the question your competitor raised, and give your own answer." },
     ],
     facts: {
@@ -263,9 +263,9 @@ export const GUIDES = today<Guide>([
       "With Codex, the research goes by your own site and finds no competitors.",
     ],
     asks: [
-      { ask: "Is it free?", tell: `${RELEASED ? `Up to a limit. ${IDEAS_AND_LOOKS} It is ${PRO_PRICE}.` : "Yes for now. Competitors and ideas are a preview of LaunchXd Pro, open to everyone. Reading websites and YouTube costs nothing."} The research and the ideas use your own Claude plan.` },
+      { ask: "Is it free?", tell: `No. It is part of LaunchXd Pro, which is ${PRO_PRICE}. The research and the ideas use your own Claude plan.` },
       { ask: "How many competitors should I follow?", tell: "Few enough that you read their posts yourself. Three to six is a good start for a small team." },
-      { ask: "Does it run when LaunchXd is closed?", tell: `The look at your competitors does not. It waits until you open LaunchXd${RELEASED ? ". With Pro it then" : ", then"} looks at most once a day by itself. Check now looks at once.` },
+      { ask: "Does it run when LaunchXd is closed?", tell: "The look at your competitors does not. It waits until you open LaunchXd, then looks at most once a day by itself. Check now looks at once." },
     ],
     features: ["what-to-post", "brand-research", "launch-films"],
   },

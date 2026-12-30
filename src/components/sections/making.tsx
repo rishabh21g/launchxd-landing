@@ -19,7 +19,7 @@ const ROOMS = [
   { icon: Clapperboard, slug: "launch-films", name: "Launch trailers", text: "Describe the product, add its link, and watch the film appear scene by scene." },
   { icon: Sparkles, slug: "inspiration", name: "Inspiration", text: "Paste a post from X, YouTube, LinkedIn or Instagram. Its pace and layout carry over, never its frames." },
   { icon: WandSparkles, slug: "edit-it-for-me", name: "Edit it for me", text: "One press cuts your video and adds captions, titles, zooms, music and sound. One undo takes it back." },
-  { icon: Palette, slug: "brand-research", name: "Your brand", text: "Give your website. It learns your look, your customers and your competitors, and suggests what to post next." },
+  { icon: Palette, slug: "brand-research", name: "Your brand", text: "Give your website. It learns your colours, type, logo and pictures, and every new film starts from them." },
   { icon: AudioLines, slug: "sound", name: "Sound", text: "Effects land on the cut, music stays under the voice, and loudness is checked." },
   { icon: Download, slug: "export", name: "Export", text: "Up to 4K and 120 fps, with motion blur, saved to any folder on your computer." },
 ];

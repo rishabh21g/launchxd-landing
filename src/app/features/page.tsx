@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 
 const card = {
   title: `Everything the ${SITE.name} AI video editor can do`,
-  description: `All ${FEATURES.length} features of ${SITE.name}: launch films, text-based editing, captions, sound design, brand research, post ideas, thumbnails and 4K export.`,
+  description: `All ${FEATURES.length} features of ${SITE.name}: launch films, text-based editing, captions, sound design, your brand's look, thumbnails and 4K export.`,
 };
 
 export const metadata: Metadata = {

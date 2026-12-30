@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { feature as find, FEATURES } from "@/lib/features";
 import { type Art, OG, ogImage } from "@/lib/og";
 
-export const alt = "A feature of LaunchXd, the AI video editor and content studio, beside a picture of what it makes";
+export const alt = "A feature of LaunchXd, the AI video editor, beside a picture of what it makes";
 export const size = OG.size;
 export const contentType = OG.contentType;
 

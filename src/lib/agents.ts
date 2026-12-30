@@ -1,9 +1,9 @@
 import type { Mood } from "./site";
 
 /** `job` is the line over the name in the credits, and `mood` what Cue does there. */
-export type Agent = { job: string; name: string; skill: string; mood: Mood; soon?: boolean };
+export type Agent = { job: string; name: string; skill: string; mood: Mood; /** only in LaunchXd Pro */ soon?: boolean };
 
-/** The crew. Each has its skill in the launchxd repo. */
+/** The crew. Those without `soon` have their skill in the launchxd repo. */
 export const AGENTS: Agent[] = [
   { job: "Directed and animated by", name: "Director", skill: "launchxd", mood: "rolling" },
   { job: "After a post you love, studied by", name: "Inspire", skill: "launchxd-inspire", mood: "curious" },

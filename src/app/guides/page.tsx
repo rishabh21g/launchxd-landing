@@ -7,12 +7,13 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { GUIDES } from "@/lib/guides";
+import { RELEASED } from "@/lib/release";
 import { guidesSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
 const card = {
-  title: `Guides to video, thumbnails, posts and planning | ${SITE.name}`,
-  description: "Short guides: make a launch video, edit with Claude, keep thumbnails on brand, reuse one video and follow competitors.",
+  title: `Guides to video and thumbnails${RELEASED ? ", posts and planning" : ""} | ${SITE.name}`,
+  description: `Short guides: make a launch video, edit with Claude, keep thumbnails on brand and reuse one video${RELEASED ? ", make a carousel and follow competitors" : " everywhere"}.`,
 };
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default function Guides() {
             <div className="mx-auto flex max-w-7xl flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h1 data-title className="max-w-[12ch] font-heading font-medium text-display">
-                  From idea to post
+                  {RELEASED ? "From idea to post" : "From idea to video"}
                 </h1>
                 <p data-rise className="mt-6 max-w-[46ch] text-lede text-muted-foreground">
                   Short guides, with the real steps and what {SITE.name} cannot do.

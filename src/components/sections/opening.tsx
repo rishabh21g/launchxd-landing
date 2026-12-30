@@ -11,8 +11,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { still, video } from "@/lib/films";
 import { gsap, MOTION, ScrollTrigger, STILL, useGSAP } from "@/lib/gsap";
 import { SITE } from "@/lib/site";
-import { today } from "@/lib/release";
+import { RELEASED, today } from "@/lib/release";
 import { cn } from "@/lib/utils";
+
+const STUDIO = RELEASED ? "content studio" : "video studio";
 
 /** What the headline's chip rolls through. `crops` are stills, one or two; without any it shows a waveform. */
 const MAKES = today<{ word: string; crops: { film: string; crop?: string }[]; soon?: boolean }>([
@@ -293,12 +295,12 @@ export function Opening() {
           <div data-words className="gutter pointer-events-auto relative z-10 flex flex-col items-center pt-[max(6.5rem,13svh)] text-center">
             <h1 className="font-heading font-medium text-[clamp(2.375rem,6.4vw,5.75rem)] leading-[1.1] tracking-[-0.022em]">
               <span className="sr-only">
-                Your AI content studio and video editor, for {MAKES.map(({ word }) => word).join(", ")}.
+                Your AI {STUDIO}, for {MAKES.map(({ word }) => word).join(", ")}.
               </span>
               <span aria-hidden className="block whitespace-nowrap">
                 <span className="block">
                   Your AI <br className="sm:hidden" />
-                  content studio
+                  {STUDIO}
                 </span>
                 <span className="block">
                   for <Chip />
@@ -306,7 +308,7 @@ export function Opening() {
               </span>
             </h1>
             <p className="mt-4 max-w-[64ch] text-lede text-balance text-muted-foreground sm:mt-5">
-              Go from an idea to a finished post. Describe it, watch it get made, and ask for any change. Runs on the Claude subscription you already have.
+              {SITE.promise}. Describe it, watch it get made, and ask for any change. Runs on the Claude subscription you already have.
             </p>
             <Tabs defaultValue="browser" className="mt-6 w-full items-center gap-3 sm:mt-8">
               <TabsList aria-label="Where it runs">

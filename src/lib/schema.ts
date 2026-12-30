@@ -13,22 +13,23 @@ const crumbs = (...pages: [name: string, path: string][]) => ({
 });
 
 const offer = (price: number, more?: object) => ({ "@type": "Offer", price: String(price), priceCurrency: "USD", ...more });
-/** Before Pro all of it is free, under MIT. After, there is a free part and three ways to pay, and the licence has no page of its own to link to. */
-const terms = () =>
-  RELEASED
-    ? {
-        offers: [
-          offer(FREE.price, { name: "Free", description: `${FREE.has.join(". ")}.` }),
-          ...PLANS.map(({ name, price, per, note, every }) =>
-            offer(price, {
-              name: `Pro, ${name.toLowerCase()}`,
-              description: `$${price} ${per}${note ? `, ${note}` : ""}.`,
-              ...(every && { priceSpecification: { "@type": "UnitPriceSpecification", price: String(price), priceCurrency: "USD", referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: every } } }),
-            }),
-          ),
-        ],
-      }
-    : { license: `${SITE.repo}/blob/main/LICENSE`, isAccessibleForFree: true, offers: offer(0) };
+/** The app is free, under MIT. Once Pro is out, there are three ways to pay for that beside it. */
+const terms = () => ({
+  license: `${SITE.repo}/blob/main/LICENSE`,
+  isAccessibleForFree: true,
+  offers: [
+    offer(FREE.price, { name: "Free", description: `${FREE.has.join(". ")}.` }),
+    ...(RELEASED
+      ? PLANS.map(({ name, price, per, note, every }) =>
+          offer(price, {
+            name: `Pro, ${name.toLowerCase()}`,
+            description: `$${price} ${per}${note ? `, ${note}` : ""}.`,
+            ...(every && { priceSpecification: { "@type": "UnitPriceSpecification", price: String(price), priceCurrency: "USD", referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: every } } }),
+          }),
+        )
+      : []),
+  ],
+});
 
 export const homeSchema = () =>
   graph(

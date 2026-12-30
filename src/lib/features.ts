@@ -1,6 +1,6 @@
 import { AGENTS } from "./agents";
-import { FREE_CLIPS, IDEAS_AND_LOOKS, IN_PRO } from "./pricing";
-import { coming, RELEASED, today } from "./release";
+import { IN_PRO } from "./pricing";
+import { coming, today } from "./release";
 
 const ALL_GROUPS = [
   { id: "make", name: "Make", line: "Start from a sentence, a link or a post." },
@@ -24,7 +24,7 @@ export type Feature = {
   say?: string;
   /** what it needs, or cannot do */
   note?: string;
-  /** not in the published version yet: see lib/release.ts */
+  /** only in LaunchXd Pro, which is not out yet: see lib/release.ts */
   soon?: boolean;
   /** a film in lib/films.ts of this kind */
   film?: string;
@@ -66,18 +66,19 @@ const ALL: Feature[] = [
     slug: "brand-research",
     group: "make",
     name: "It learns your brand",
-    line: "Give your website. It finds your look, your customers and your competitors.",
-    points: ["It measures your colours, borders, corners and type, and collects your logos, pictures and share card.", "Then it searches the web for the problem you solve, your ideal customers, and whom you compete with.", "Every claim shows its source or says it is a guess. Change anything, and it stays changed.", "New films start with your brand in them."],
-    note: "Takes a few minutes and uses your Claude plan. With Codex it goes by your site alone.",
+    line: "Give your website, and it finds your look.",
+    points: ["It measures your colours, borders, corners and type, and collects your logos, pictures and share card.", "Then it looks at the pages and describes your style, what you make and whom it is for.", "Change anything, and it stays changed.", "New films start with your brand in them."],
+    note: "Takes a minute or two and uses your Claude plan. It reads your own website and nothing else.",
     film: "godraw",
   },
   {
     slug: "what-to-post",
-    group: "make",
+    group: "plan",
+    soon: true,
     name: "Know what to post next",
     line: "It looks at what your competitors post, and brings you ideas of your own.",
-    points: ["Each idea has an opening line, the text to post, and links to what is behind it.", "Press Make this, and the brief for the film is written for you to change.", RELEASED ? "It looks at their websites and YouTube when you ask. With Pro it also looks by itself, once a day when you open LaunchXd." : "It looks at their websites and YouTube once a day when you open LaunchXd, or when you ask."],
-    note: `X, LinkedIn and Instagram are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account. ${RELEASED ? IDEAS_AND_LOOKS : "A preview of LaunchXd Pro, open to everyone for now."}`,
+    points: ["Each idea has an opening line, the text to post, and links to what is behind it.", "Press Make this, and the brief for the film is written for you to change.", "It looks at their websites and YouTube once a day when you open LaunchXd, or when you ask."],
+    note: "X, LinkedIn and Instagram are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account.",
   },
   {
     slug: "motion-and-type",
@@ -239,9 +240,9 @@ const ALL: Feature[] = [
   {
     slug: "any-agent",
     group: "run",
-    name: `${RELEASED ? "Twelve" : "Eight"} agents, wherever you work`,
+    name: "Eight agents, wherever you work",
     line: "Call them from Claude Code, Codex, Cursor and others.",
-    points: [`${new Intl.ListFormat("en-GB").format(today(AGENTS).map(({ name }) => name))}.`, "Call one by name, or just ask and the right one is found.", "Changes made from another terminal show up in the editor too."],
+    points: [`${new Intl.ListFormat("en-GB").format(AGENTS.filter(({ soon }) => !soon).map(({ name }) => name))}.`, "Call one by name, or just ask and the right one is found.", "Changes made from another terminal show up in the editor too."],
     say: "Use $launchxd-studio to make a launch film for this app.",
     film: "godraw",
   },
@@ -252,7 +253,7 @@ const ALL: Feature[] = [
     name: "Clips from a long video",
     line: "Give it a talk or a podcast, and get short clips that stand by themselves.",
     points: ["Say how many, how long and in which shape. Each clip starts and ends on a whole sentence.", "The crop looks for the people, and captions keep clear of faces.", "Play them, move their edges, tick the ones you want, and export them together.", "Edit clips gives each one a full edit in your brand, with its own chat and timeline."],
-    note: `From a video of up to 30 minutes. ${FREE_CLIPS} LaunchXd Pro has no limit.`,
+    note: "From a video of up to 30 minutes.",
   },
   {
     slug: "carousels",
@@ -286,7 +287,6 @@ const ALL: Feature[] = [
     name: "Posts that sound like you",
     line: "It learns how you write from your own posts, or from a voice guide.",
     points: ["Upload PDF, Markdown or text files, paste your posts, or answer five questions.", "Read what it learned and change any of it. Nothing is used until you say so.", "Then new posts, topics and ideas follow your voice."],
-    note: IN_PRO,
   },
   {
     slug: "3d-web-pages",
@@ -304,7 +304,6 @@ const ALL: Feature[] = [
     name: "A workspace for each brand",
     line: "Its look, audience, competitors, ideas and posts, kept in one place.",
     points: ["Give a name and a website, and the rest is researched. Every other step can be skipped.", "It can measure the look of your own videos. Nothing is used until you approve it.", "It is kept on your computer."],
-    note: "One workspace is free. More are part of LaunchXd Pro.",
   },
   {
     slug: "creators-and-trends",
@@ -313,7 +312,7 @@ const ALL: Feature[] = [
     name: "Creators and trends",
     line: "People worth following, and the posts that did better than is usual for them.",
     points: ["Creators are found on public pages, from the words of your field.", "A post is compared with what its own maker usually gets, not with everyone.", "It looks by itself on the days and at the time you choose, while LaunchXd is open, and tells you when a post goes viral.", "Add a post yourself by its link."],
-    note: `${IN_PRO} X, LinkedIn, Instagram and TikTok are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account.`,
+    note: "X, LinkedIn, Instagram and TikTok are read in your own Chrome, only if you turn that on. These sites restrict automated reading and could limit your account.",
   },
   {
     slug: "patterns",
@@ -323,7 +322,6 @@ const ALL: Feature[] = [
     line: "Its hook, beats, pace and sound, written down as a pattern to use again.",
     points: ["The post is measured first, then described.", "Its words, pictures and music are never taken.", "Save a pattern, and start a film of your own from it."],
     say: "/launchxd-decode",
-    note: IN_PRO,
   },
   {
     slug: "ideas-from-patterns",
@@ -332,7 +330,6 @@ const ALL: Feature[] = [
     name: "Ideas from what works",
     line: "Turn a pattern or a trend into an idea about your own product.",
     points: ["Each idea has an opening line, and says what it came from.", "Put it in the calendar, or make the film."],
-    note: "Trends, patterns and the calendar are part of LaunchXd Pro.",
   },
   {
     slug: "calendar",
@@ -341,7 +338,7 @@ const ALL: Feature[] = [
     name: "A calendar for every channel",
     line: "One plan for each idea, with its film or post, its text and its time.",
     points: ["For YouTube, X, LinkedIn, Instagram and TikTok, by month or week.", "Move a plan by dragging it, or with the keyboard.", "When it is time, copy the text and open the site, or let Postiz post it."],
-    note: `${IN_PRO} It reminds you while it is open.`,
+    note: "It reminds you while it is open.",
   },
   {
     slug: "schedule-posts",
@@ -350,7 +347,7 @@ const ALL: Feature[] = [
     name: "Schedule it with Postiz",
     line: "Connect your Postiz account, and a plan goes out at its time.",
     points: ["You see the account, the time, the text and the files first. Nothing goes out until you say yes.", "Change your mind before its time, and take it back.", "The calendar shows what was posted, with its link, and says why when a post failed."],
-    note: `${IN_PRO} Needs your own Postiz account, in its cloud or on your server.`,
+    note: "Needs your own Postiz account, in its cloud or on your server.",
   },
   {
     slug: "library-and-sounds",
@@ -363,9 +360,11 @@ const ALL: Feature[] = [
   },
 ];
 
-/** What is out today, and what comes with the next version. Pages, search data and counts use only the first. */
-export const FEATURES = today(ALL);
-export const COMING = coming(ALL);
+/** What is marked says that it is in Pro, before anything else it needs. */
+const MARKED = ALL.map((f) => (f.soon ? { ...f, note: [IN_PRO, f.note].filter(Boolean).join(" ") } : f));
+/** What is out today, and what comes with Pro. Pages, search data and counts use only the first. */
+export const FEATURES = today(MARKED);
+export const COMING = coming(MARKED);
 /** The groups that have something in them today. */
 export const GROUPS = ALL_GROUPS.filter(({ id }) => FEATURES.some(({ group }) => group === id));
 

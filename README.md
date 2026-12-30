@@ -1,6 +1,6 @@
 # LaunchXd landing page
 
-The website of [LaunchXd](https://github.com/rishabh21g/launchxd), the AI video editor and content studio that runs on your own Claude subscription. It goes from idea to finished post: launch films, video edits, thumbnails, carousels and ideas for what to post next.
+The website of [LaunchXd](https://github.com/rishabh21g/launchxd), the free, open-source AI video editor that runs on your own Claude subscription, and of LaunchXd Pro, an app of its own that adds the content studio.
 
 The page is a film you scrub. Cue, the play wedge from the logo, reacts all the way down, and the timeline at the bottom is the navigation. It has the look of the app: flat charcoal, one soft fill, Schibsted Grotesk with headlines in Source Serif 4. `/features` shows everything LaunchXd can do, with a page for each feature.
 
@@ -15,9 +15,9 @@ bun run dev
 
 Set `NEXT_PUBLIC_SITE_URL` to the site's address when you deploy, so links in search results and social cards are right. On Vercel it is found by itself.
 
-## At a release
+## When LaunchXd Pro is out
 
-What is not on npm yet is marked `soon` in `src/lib/features.ts` and `src/lib/agents.ts`, and is shown only as "Coming next". When the version is out, set `RELEASED` to `true` in `src/lib/release.ts`: everything marked moves to the rest and gets its pages. Until then the pricing section shows Pro as coming, with its planned prices and nothing to buy. The switch changes every word about price and licence: 0.15.0 is free and MIT, and the next version has LaunchXd Pro and its own licence. Those facts are in `src/lib/pricing.ts`.
+What is only in LaunchXd Pro is marked `soon` in `src/lib/features.ts` and `src/lib/agents.ts`, and is shown only as "Coming next". When Pro is out, set `RELEASED` to `true` in `src/lib/release.ts`: everything marked moves to the rest, gets its pages and a Pro mark, and the two redirects in `next.config.ts` end. Until then the pricing section shows Pro as coming, with its planned prices and nothing to buy. LaunchXd stays free and MIT either way. Those facts are in `src/lib/pricing.ts`.
 
 ## Where things are
 

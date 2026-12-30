@@ -6,8 +6,10 @@ const host = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_PROJECT_PROD
 export const SITE = {
   url: host ? (host.startsWith("http") ? host : `https://${host}`) : "http://localhost:3000",
   name: "LaunchXd",
-  title: "LaunchXd: AI video editor and content studio",
-  description: `From idea to finished post on your own Claude plan: launch films, video edits, thumbnails${RELEASED ? ", carousels" : ""} and post ideas. ${CLAIMS.summary}`,
+  title: `LaunchXd: AI video editor${RELEASED ? " and content studio" : " for launch films"}`,
+  /** the promise, as a headline */
+  promise: RELEASED ? "From idea to finished post" : "From idea to finished video",
+  description: `From idea to finished ${RELEASED ? "post" : "video"} on your own Claude plan: launch films, video edits, ${RELEASED ? "thumbnails, carousels and post ideas" : "captions, sound and thumbnails"}. ${CLAIMS.summary}`,
   command: "npx launchxd",
   macCommand: "npx launchxd@latest app",
   repo: "https://github.com/rishabh21g/launchxd",
@@ -34,8 +36,6 @@ export const KEYWORDS = [
   "talking head editing",
   "podcast clip editor",
   "brand kit video editor",
-  "competitor content research",
-  "social media post ideas",
   "AI thumbnail maker",
   "AI color grading",
   "motion design",
@@ -47,7 +47,7 @@ export const KEYWORDS = [
   "edit video with Claude",
   "Remotion",
   "4K video export",
-  ...(RELEASED ? [] : ["open source video editor"]),
+  "open source video editor",
   "Codex",
   "Descript alternative",
   "CapCut alternative",
@@ -57,7 +57,7 @@ export const KEYWORDS = [
   "edit video with Claude Code",
   "YouTube thumbnail maker for brands",
   "resize video for social media",
-  ...(RELEASED ? ["LinkedIn carousel PDF maker", "content calendar for small teams"] : []),
+  ...(RELEASED ? ["competitor content research", "social media post ideas", "LinkedIn carousel PDF maker", "content calendar for small teams"] : []),
   "LaunchXd",
 ];
 

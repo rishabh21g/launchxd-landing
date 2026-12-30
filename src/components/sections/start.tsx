@@ -6,7 +6,6 @@ import { ImageTrail } from "@/components/ui/image-trail";
 import { FILMS, still } from "@/lib/films";
 import { gsap, MOTION, SplitText, useGSAP } from "@/lib/gsap";
 import { CLAIMS } from "@/lib/pricing";
-import { RELEASED } from "@/lib/release";
 import { SITE } from "@/lib/site";
 
 const STILLS = FILMS.filter((f) => !f.square).map((f) => still(f.slug));
@@ -60,7 +59,7 @@ export function Start() {
           <Command className="shrink-0" />
           <div>
             <p className="max-w-[60ch] text-lede">
-              It installs the agents and opens the studio in your browser. {RELEASED ? `${CLAIMS.films} Your own Claude plan does the work.` : "LaunchXd is free and open source; your own Claude plan does the work."}
+              It installs the agents and opens the editor in your browser. {CLAIMS.films} Your own Claude plan does the work.
             </p>
             <p className="mt-3 max-w-[60ch] text-muted-foreground">
               Want it in your Dock? <code className="font-mono text-foreground">{SITE.macCommand}</code> installs the Mac app.

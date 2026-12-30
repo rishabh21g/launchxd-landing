@@ -21,14 +21,14 @@ export function GET() {
   const text = [
     `# ${SITE.name}`,
     `> ${SITE.description}`,
-    `Start it with \`${SITE.command}\`. It ${RELEASED ? "" : "is free, open source (MIT) and "}needs Node.js 22 or later, FFmpeg and Claude Code, signed in. On a Mac, \`${SITE.macCommand}\` installs it as an app.`,
-    ...(RELEASED ? [`## Pricing\n\n- Free, $${FREE.price}: ${FREE.has.join("; ")}.\n- Pro: ${PRO.join("; ")}.\n${PLANS.map(({ name, price, per, note }) => `- Pro, ${name.toLowerCase()}: $${price} ${per}${note ? `, ${note}` : ""}.`).join("\n")}\n\n${BUYING} ${OWN_PLAN}\n\n${LICENCE}`] : []),
+    `Start it with \`${SITE.command}\`. It is free, open source (MIT) and needs Node.js 22 or later, FFmpeg and Claude Code, signed in. On a Mac, \`${SITE.macCommand}\` installs it as an app.`,
+    ...(RELEASED ? [`## Pricing\n\n- Free, $${FREE.price}: ${FREE.has.join("; ")}.\n- Pro, an app of its own: ${PRO.join("; ")}.\n${PLANS.map(({ name, price, per, note }) => `- Pro, ${name.toLowerCase()}: $${price} ${per}${note ? `, ${note}` : ""}.`).join("\n")}\n\n${BUYING} ${OWN_PLAN}\n\n${LICENCE}`] : []),
     ...features,
     `## Guides\n\n${guides}`,
-    ...(COMING.length ? [`## Coming in the next version, not available yet\n\n${COMING.map((f) => `- ${f.name}: ${f.line}`).join("\n")}`] : []),
+    ...(COMING.length ? [`## Coming in LaunchXd Pro, not available yet\n\n${COMING.map((f) => `- ${f.name}: ${f.line}`).join("\n")}`] : []),
     ...comparisons,
     `## Questions\n\n${QUESTIONS.map(({ ask, tell }) => `### ${ask}\n\n${tell}`).join("\n\n")}`,
-    `## Links\n\n- [${RELEASED ? "Source code of the agents, and of versions up to 0.15.0" : "Source code"}](${SITE.repo})\n- [npm package](${SITE.npm})\n- [Guide](${SITE.repo}/blob/main/docs/GUIDE.md)`,
+    `## Links\n\n- [Source code](${SITE.repo})\n- [npm package](${SITE.npm})\n- [Guide](${SITE.repo}/blob/main/docs/GUIDE.md)`,
   ].join("\n\n");
   return new Response(`${text}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
