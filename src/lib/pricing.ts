@@ -1,8 +1,8 @@
 import { RELEASED } from "./release";
 
 /** What LaunchXd Pro costs, in US dollars, and what is in it and in the free app. Until Pro is out, the site gives its prices as planned. Prices and licences are said here and nowhere else. */
-const MONTH = 15;
-const YEAR = 99;
+const MONTH = 59;
+const YEAR = 599;
 const FOUNDING = 149;
 const FOUNDERS = "first 100 buyers";
 const FILMS = "without a limit or a watermark";
