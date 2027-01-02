@@ -13,7 +13,7 @@ const crumbs = (...pages: [name: string, path: string][]) => ({
 });
 
 const offer = (price: number, more?: object) => ({ "@type": "Offer", price: String(price), priceCurrency: "USD", ...more });
-/** The app is free, under MIT. Once Pro is out, there are three ways to pay for that beside it. */
+/** The app is free, under MIT. Once Pro is out, there are two ways to pay for that beside it. */
 const terms = () => ({
   license: `${SITE.repo}/blob/main/LICENSE`,
   isAccessibleForFree: true,
@@ -24,7 +24,7 @@ const terms = () => ({
           offer(price, {
             name: `Pro, ${name.toLowerCase()}`,
             description: `$${price} ${per}${note ? `, ${note}` : ""}.`,
-            ...(every && { priceSpecification: { "@type": "UnitPriceSpecification", price: String(price), priceCurrency: "USD", referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: every } } }),
+            priceSpecification: { "@type": "UnitPriceSpecification", price: String(price), priceCurrency: "USD", referenceQuantity: { "@type": "QuantitativeValue", value: "1", unitCode: every } },
           }),
         )
       : []),

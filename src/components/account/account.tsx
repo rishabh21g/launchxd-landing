@@ -16,7 +16,6 @@ export type View = {
   limit: number;
 };
 
-const SOLD = PLANS.filter((p) => p.every);
 const state = ({ on, plan }: View) => {
   if (!plan) return "You have no plan yet.";
   const name = plan.name === "yearly" ? "Yearly" : "Monthly";
@@ -82,7 +81,7 @@ export function Account({ view, paid }: { view: View; paid: "waiting" | "failed"
           <p className="mt-1 text-sm text-muted-foreground">{paid === "waiting" && !view.on ? "Your payment is not confirmed yet. Look here again in a few minutes before you pay again." : state(view)}</p>
         )}
         <div className="mt-4 flex flex-wrap gap-2">
-          {!view.on && !held && !waiting && SOLD.map((p, i) => (
+          {!view.on && !held && !waiting && PLANS.map((p, i) => (
             <Button key={p.name} variant={i ? "secondary" : "default"} disabled={busy} onClick={() => void open("/api/checkout", { plan: p.name.toLowerCase() })}>
               ${p.price} {p.per}
             </Button>
