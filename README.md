@@ -46,3 +46,23 @@ What is only in LaunchXd Pro is marked `soon` in `src/lib/features.ts` and `src/
 Next.js, Tailwind CSS, Base UI, GSAP and Motion, with free MIT components: `gooey-text-reveal` and `image-trail` from [Vengeance UI](https://www.vengeanceui.com), `infinite-marquee` from [Wensity UI](https://ui.wensity.com), and buttons, dialog and accordion after [shadcn/ui](https://ui.shadcn.com). The colour icons in `public/icons` are [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), MIT, Copyright (c) 2020 Microsoft Corporation.
 
 The painting is [Twilight in the Wilderness](https://www.clevelandart.org/art/1965.233) by Frederic Edwin Church, 1860, The Cleveland Museum of Art, CC0. The films' names and logos belong to their owners. The fonts in `assets/fonts` are Instrument Sans, Schibsted Grotesk and Source Serif 4, under the SIL Open Font License.
+
+## Accounts and LaunchXd Pro
+
+Sign-in, payments with Dodo and the download of LaunchXd Pro, in `src/server`. Without its settings only the site runs: the API answers 503 and the account pages are not found.
+
+```bash
+docker compose up -d          # Postgres on 127.0.0.1:5439
+cp .env.example .env.local    # says where each value comes from
+bun run keys                  # makes the two keys, and the public one for cli/editor/pro-server.json of the apps
+bun run db:migrate
+bun run fakes                 # stand-ins for Dodo, email and GitHub. Shows the sign-in links
+bun dev
+bun run test                  # needs the Postgres above, and uses databases of its own
+```
+
+To use a real service, take its name out of `FAKES` and fill in its settings. For Dodo's webhooks on this computer, open a tunnel: `cloudflared tunnel --url http://localhost:3000`.
+
+In production the `Dockerfile` runs it on Node. Run `node migrate.mjs` in the container before the first start and after an update with new migrations. It does not start with a setting missing, and says which.
+
+`/terms`, `/privacy` and `/refunds` are drafts for the owner to read, and no page links to them yet.

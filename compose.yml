@@ -1,0 +1,15 @@
+# The database for development: docker compose up -d
+services:
+  db:
+    image: postgres:18.6-bookworm
+    environment:
+      POSTGRES_USER: launchxd
+      POSTGRES_PASSWORD: launchxd
+      POSTGRES_DB: launchxd
+    ports: ["127.0.0.1:5439:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "launchxd"]
+      interval: 2s
+volumes:
+  db:
